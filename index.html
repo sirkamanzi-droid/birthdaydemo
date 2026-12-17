@@ -52,11 +52,69 @@ function show(n){n=Math.max(0,Math.min(5,n));scenes[at].classList.remove('active
 document.querySelector('#tune').addEventListener('click',()=>{startAudio();show(1)});document.querySelector('#prev').addEventListener('click',()=>show(at-1));document.querySelector('#next').addEventListener('click',()=>show(at===5?0:at+1));
 document.querySelectorAll('.future-card').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('revealed')));
 async function share(){const d={title:'A Birthday Transmission for Amara',text:'A little birthday experience, made with care.',url:location.href};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);alert('Link copied.')}}catch(e){if(e.name!=='AbortError')alert('Copy the page address to share this sample.')}}document.querySelector('#share').addEventListener('click',share);
-// Original generative ambient score, composed in-browser. No external recording.
-let ctx=null,gain=null,playing=false,timer=null,bar=0;const progression=[[146.83,220,293.66,369.99],[130.81,196,261.63,329.63],[164.81,220,277.18,369.99],[110,164.81,220,293.66]];
-function tone(f,t,d,v,wave='sine'){const o=ctx.createOscillator(),g=ctx.createGain();o.type=wave;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+1.1);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(gain);o.start(t);o.stop(t+d+.1)}
-function sequence(){if(!playing)return;const t=ctx.currentTime,ch=progression[Math.floor(bar/4)%4];ch.forEach((f,i)=>tone(f,t,5,.009));const notes=[ch[2]*2,ch[3]*2,ch[1]*2,ch[2]*2,ch[0]*2,ch[2]*2,ch[3]*2,ch[1]*2];tone(notes[bar%8],t+.2,2.3,.018,'triangle');bar++;timer=setTimeout(sequence,2600)}
-async function startAudio(){try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();await ctx.resume();if(playing)return;gain=ctx.createGain();gain.gain.value=.65;gain.connect(ctx.destination);playing=true;document.querySelector('#audio').classList.add('on');document.querySelector('#audioLabel').textContent='Sound on';sequence()}catch(e){document.querySelector('#audioLabel').textContent='Sound unavailable'}}
-function stopAudio(){playing=false;clearTimeout(timer);if(gain)gain.gain.setTargetAtTime(.0001,ctx.currentTime,.2);document.querySelector('#audio').classList.remove('on');document.querySelector('#audioLabel').textContent='Enable sound'}
+// Gentle instrumental arrangement of the traditional public-domain
+// "Happy Birthday to You" melody. Starts only after a user gesture.
+let ctx=null, master=null, playing=false, timers=[];
+const beat=.43;
+function pianoNote(freq,when,duration,volume=.075){
+  const fundamental=ctx.createOscillator(), overtone=ctx.createOscillator();
+  const body=ctx.createBiquadFilter(), env=ctx.createGain();
+  fundamental.type='sine'; fundamental.frequency.setValueAtTime(freq,when);
+  overtone.type='triangle'; overtone.frequency.setValueAtTime(freq*2,when);
+  body.type='lowpass'; body.frequency.setValueAtTime(1800,when); body.Q.value=.55;
+  env.gain.setValueAtTime(.0001,when);
+  env.gain.exponentialRampToValueAtTime(volume,when+.018);
+  env.gain.exponentialRampToValueAtTime(volume*.34,when+.13);
+  env.gain.exponentialRampToValueAtTime(.0001,when+duration);
+  fundamental.connect(body); overtone.connect(body); body.connect(env); env.connect(master);
+  fundamental.start(when); overtone.start(when);
+  fundamental.stop(when+duration+.03); overtone.stop(when+duration+.03);
+}
+const hz={G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99};
+const melody=[
+ ['G4',1],['G4',1],['A4',2],['G4',2],['C5',2],['B4',3],
+ ['G4',1],['G4',1],['A4',2],['G4',2],['D5',2],['C5',3],
+ ['G4',1],['G4',1],['G5',2],['E5',2],['C5',2],['B4',2],['A4',3],
+ ['F5',1],['F5',1],['E5',2],['C5',2],['D5',2],['C5',4]
+];
+function playBirthday(){
+  if(!playing)return;
+  let cursor=ctx.currentTime+.12;
+  melody.forEach(([note,beats],i)=>{
+    const duration=beats*beat;
+    pianoNote(hz[note],cursor,Math.max(.18,duration*.88),.068);
+    if(i===0||i===6||i===12||i===19){
+      const root=[196,196,196,174.61][Math.floor(i/6)]||196;
+      pianoNote(root,cursor,.95,.025);
+      pianoNote(root*1.25,cursor,.95,.018);
+      pianoNote(root*1.5,cursor,.95,.016);
+    }
+    cursor+=duration;
+  });
+  const total=melody.reduce((sum,item)=>sum+item[1],0)*beat;
+  timers.push(setTimeout(()=>{if(playing)playBirthday()},(total+1.2)*1000));
+}
+async function startAudio(){
+  try{
+    ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();
+    await ctx.resume();
+    if(playing)return;
+    master=ctx.createGain(); master.gain.value=.72;
+    const limiter=ctx.createDynamicsCompressor();
+    limiter.threshold.value=-20; limiter.knee.value=18;
+    limiter.ratio.value=3; limiter.attack.value=.008; limiter.release.value=.22;
+    master.connect(limiter); limiter.connect(ctx.destination);
+    playing=true;
+    document.querySelector('#audio').classList.add('on');
+    document.querySelector('#audioLabel').textContent='Sound on';
+    playBirthday();
+  }catch(e){document.querySelector('#audioLabel').textContent='Sound unavailable'}
+}
+function stopAudio(){
+  playing=false; timers.forEach(clearTimeout); timers=[];
+  if(master&&ctx)master.gain.setTargetAtTime(.0001,ctx.currentTime,.12);
+  document.querySelector('#audio').classList.remove('on');
+  document.querySelector('#audioLabel').textContent='Enable sound';
+}
 document.querySelector('#audio').addEventListener('click',()=>playing?stopAudio():startAudio());
 </script></body></html>
