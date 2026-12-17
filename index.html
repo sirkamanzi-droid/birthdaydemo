@@ -34,7 +34,7 @@
 <body>
 <div id="world">
 <video id="backdrop" autoplay muted loop playsinline><source src="/models/christmas/Festive__Happy_Birthday__text_with_colorful_flying_confetti_on_a_bright_blue_sky_background___Happy_birthday_video_for_10_year,_Happy_birthday_video_f(414P).mp4" type="video/mp4"></video><div class="shade"></div><div class="ambient"></div>
-<div class="topline"><div class="wordmark">A LITTLE SOMETHING <b>✦</b></div><button class="sound" id="sound">♫ Sound off</button></div><div class="confetti" id="confetti"></div>
+<div class="confetti" id="confetti"></div>
 <main>
 <section class="stage active enter" id="stage0"><div class="inner"><p class="kicker">A surprise has been waiting for you</p><div class="gift-wrap" id="giftWrap" role="button" tabindex="0" aria-label="Open your birthday gift"><div class="gift-base"></div><div class="gift-lid" id="giftLid"></div><div class="gift-ribbon"></div><div class="gift-tag">For you</div></div><h1 class="display" style="font-size:clamp(2.5rem,8vw,5.5rem)">Something<br>special.</h1><p class="subcopy">Not just another birthday message. A little experience, made to celebrate you.</p><button class="cta" id="openGift">Unwrap your surprise&nbsp; ↗</button><div class="tiny">Take your time · This one's yours</div></div></section>
 <section class="stage" id="stage1"><div class="inner"><div class="progress"><i class="dot on"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></div><p class="kicker">Today is all about you</p><h2 class="display">HAPPY<br>BIRTHDAY</h2><div class="name">Amara.</div><p class="subcopy">Some people deserve more than a quick message. They deserve a moment that makes them stop, smile, and feel celebrated.</p><div class="photo-art"><div class="caption">A little moment, just for today.</div></div><button class="cta next" data-next="2">There's more&nbsp; ↓</button></div></section>
@@ -56,6 +56,6 @@ document.querySelectorAll('.next').forEach(b=>b.addEventListener('click',()=>sho
 document.querySelectorAll('.note').forEach(n=>n.addEventListener('click',()=>n.classList.toggle('open')));
 document.getElementById('envelope').addEventListener('click',()=>{const l=document.getElementById('letter');l.classList.toggle('open');document.getElementById('letterHint').textContent=l.classList.contains('open')?'A little note, just for you. ✨':'There’s one more little note — tap the envelope.';if(l.classList.contains('open'))burst()});
 document.getElementById('replay').addEventListener('click',()=>{document.getElementById('letter').classList.remove('open');document.getElementById('letterHint').textContent='There’s one more little note — tap the envelope.';stages.forEach((s,i)=>{s.classList.remove('active','enter','fadeout','opening');if(i===0)s.classList.add('active')});current=0;window.scrollTo({top:0,behavior:'smooth'})});
-const video=document.getElementById('backdrop');let soundOn=false;document.getElementById('sound').addEventListener('click',async()=>{soundOn=!soundOn;video.muted=!soundOn;document.getElementById('sound').textContent=soundOn?'♫ Sound on':'♫ Sound off';if(soundOn){try{await video.play()}catch(e){}}});
+
 </script>
 </body></html>
