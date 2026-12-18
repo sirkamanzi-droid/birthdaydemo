@@ -38,7 +38,7 @@
 .globe-stage{position:relative;width:min(480px,88vw);height:min(390px,45vh);min-height:250px;margin:14px auto 0;display:grid;place-items:center}
 model-viewer{width:100%;height:100%;background:transparent;--poster-color:transparent;--progress-bar-color:var(--gold);--progress-mask:transparent}
 .globe-fallback{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}.globe-fallback .orb{width:min(240px,60vw);aspect-ratio:1;border-radius:50%;border:8px solid #d5c08a88;background:radial-gradient(circle at 36% 28%,#ffffff77,#c7e6ed22 34%,#153c39 72%);box-shadow:inset -18px -20px 35px #06110d88,0 25px 55px #0008;display:grid;place-items:center;font-size:76px}
-.model-ready .globe-fallback{opacity:0}
+.model-ready .globe-fallback,.model-ready .tree-fallback{opacity:0;visibility:hidden}
 .snowburst{position:absolute;inset:0;pointer-events:none;overflow:hidden}.snowburst b{position:absolute;top:-12px;color:#fff9eb;animation:snowfall linear infinite;text-shadow:0 0 8px #fff}.snowburst.swirl b{animation-name:swirl}
 @keyframes snowfall{to{transform:translate3d(var(--x),110%,0) rotate(260deg)}}@keyframes swirl{to{transform:translate3d(var(--x),110%,0) rotate(900deg) scale(1.4)}}
 .hint{margin-top:7px;color:#f1e3c8;font-size:9px;letter-spacing:.18em;text-transform:uppercase;opacity:.8}
@@ -199,7 +199,7 @@ const scenes=ids.map(id=>document.getElementById(id));
 const progress=[...document.querySelectorAll('#progress i')];
 const stepLabel=document.getElementById('stepLabel');
 const back=document.getElementById('back');
-function show(n){current=Math.max(0,Math.min(ids.length-1,n));scenes.forEach((s,i)=>s.classList.toggle('active',i===current));progress.forEach((p,i)=>p.classList.toggle('active',i===Math.min(current,5)));stepLabel.textContent=steps[current];back.classList.toggle('hidden',current===0||current===6);if(current===1)document.getElementById('globeModel').classList.remove('model-ready');if(current===2)document.getElementById('treeModel').classList.remove('model-ready');}
+function show(n){current=Math.max(0,Math.min(ids.length-1,n));scenes.forEach((s,i)=>s.classList.toggle('active',i===current));progress.forEach((p,i)=>p.classList.toggle('active',i===Math.min(current,5)));stepLabel.textContent=steps[current];back.classList.toggle('hidden',current===0||current===6);if(current===1)document.getElementById('globeStage').classList.remove('model-ready');if(current===2)document.querySelector('.tree-stage').classList.remove('model-ready');}
 function toast(message){const t=document.getElementById('toast');t.textContent=message;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2400);}
 document.getElementById('begin').addEventListener('click',()=>show(1));
 document.getElementById('toTree').addEventListener('click',()=>show(2));
@@ -209,8 +209,8 @@ document.getElementById('finish').addEventListener('click',()=>show(6));
 back.addEventListener('click',()=>show(current-1));
 document.getElementById('replay').addEventListener('click',()=>show(0));
 const globe=document.getElementById('globeModel'),tree=document.getElementById('treeModel');
-globe.addEventListener('load',()=>globe.classList.add('model-ready'));
-tree.addEventListener('load',()=>tree.classList.add('model-ready'));
+globe.addEventListener('load',()=>globe.parentElement.classList.add('model-ready'));
+tree.addEventListener('load',()=>tree.parentElement.classList.add('model-ready'));
 function particles(target,count,kind){const root=document.getElementById(target);for(let i=0;i<count;i++){const p=document.createElement('b');p.textContent=kind==='star'?'✦':(i%7===0?'✧':'•');p.style.left=Math.random()*100+'%';p.style.fontSize=(5+Math.random()*11)+'px';p.style.animationDuration=(5+Math.random()*9)+'s';p.style.animationDelay=(-Math.random()*12)+'s';p.style.setProperty('--x',(Math.random()*160-80)+'px');root.appendChild(p)}}
 particles('snowburst',34,'snow');particles('stars',22,'star');
 document.getElementById('swirl').addEventListener('click',()=>{const s=document.getElementById('snowburst');s.classList.remove('swirl');void s.offsetWidth;s.classList.add('swirl');if(globe.modelIsVisible)globe.cameraOrbit='0deg 65deg 1.6m';document.getElementById('globeHint').textContent='A little winter magic, just for you';toast('A little wish of winter magic ✧')});
