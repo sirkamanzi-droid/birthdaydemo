@@ -24,17 +24,16 @@
 .primary{min-height:49px;padding:0 24px;border:1px solid #f0d9a7;border-radius:99px;background:linear-gradient(135deg,#f1dfbb,#c69d60);color:#1b281e;font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 12px 38px #0005;transition:transform .22s,filter .22s}.primary:hover{transform:translateY(-2px);filter:brightness(1.06)}.primary:active{transform:scale(.98)}
 .ghost{min-height:45px;padding:0 19px;border:1px solid var(--line);border-radius:99px;background:#0b171288;color:var(--cream);font-size:9px;letter-spacing:.14em;text-transform:uppercase}
 .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:29px}
-.cover{background:radial-gradient(ellipse at 50% 63%,#31543d 0%,#142c20 43%,#09140f 78%)}
-.cover-art{position:relative;width:min(280px,68vw);height:230px;margin:0 auto 24px;display:grid;place-items:center;perspective:800px}
-.giftbox{position:relative;width:144px;height:112px;transform:rotate(-7deg);filter:drop-shadow(0 25px 24px #0009);animation:float 5s ease-in-out infinite}
-.giftbox .base{position:absolute;bottom:0;left:0;width:144px;height:89px;background:linear-gradient(135deg,#9a2828,#5d171d);clip-path:polygon(0 0,100% 0,100% 100%,0 100%);border:1px solid #e0b976}
-.giftbox .lid{position:absolute;top:9px;left:-8px;width:160px;height:26px;background:linear-gradient(135deg,#d9b879,#98713c);border:1px solid #f3dba8;z-index:2}
-.giftbox .ribbon-v{position:absolute;z-index:3;left:62px;top:9px;width:20px;height:112px;background:linear-gradient(90deg,#f1d89f,#a77c42,#f0d59a)}
-.giftbox .bow{position:absolute;z-index:4;top:-20px;left:55px;width:35px;height:27px;border:7px solid #d8b879;border-radius:50% 50% 8% 50%;transform:rotate(-28deg)}
-.giftbox .bow:after{content:"";position:absolute;left:15px;top:-7px;width:35px;height:27px;border:7px solid #d8b879;border-radius:50% 50% 50% 8%;transform:rotate(60deg)}
-.orbit{position:absolute;border:1px solid #e4c88b33;border-radius:50%;width:235px;height:100px;transform:rotate(-18deg)}.orbit:after{content:"✦";position:absolute;top:3px;right:24px;color:var(--gold);font-size:17px}
-@keyframes float{50%{transform:translateY(-10px) rotate(-4deg)}}
-.cover .inner{padding-top:120px}
+.cover{background:#050907}
+.cover .inner{padding:0;min-height:100%;justify-content:center}
+.cover .eyebrow,.cover .title,.cover .lead,.cover .actions,.cover .hint,.cover-art{display:none!important}
+.cover-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:radial-gradient(ellipse at 50% 45%,#203b2b,#07100b 72%)}
+.cover-shade{position:absolute;inset:0;background:linear-gradient(180deg,#02060422,#02060420 55%,#02060477);pointer-events:none}
+.box-arrival{position:absolute;z-index:4;left:0;right:0;bottom:8%;height:min(76vh,690px);display:grid;place-items:center;opacity:0;transform:translateY(115vh) scale(.88);filter:drop-shadow(0 32px 35px #000b);pointer-events:none}
+.box-arrival.ready{animation:box-rise 1.55s cubic-bezier(.18,.82,.22,1) forwards}
+.box-arrival model-viewer{width:min(88vw,590px);height:min(74vh,650px);background:transparent;--poster-color:transparent;--progress-bar-color:transparent;pointer-events:none}
+@keyframes box-rise{0%{opacity:0;transform:translateY(115vh) scale(.88)}72%{opacity:1;transform:translateY(-2.5vh) scale(1.015)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.box-arrival.ready{animation:none;opacity:1;transform:none}}
 .globe-stage{position:relative;width:min(480px,88vw);height:min(390px,45vh);min-height:250px;margin:14px auto 0;display:grid;place-items:center}
 model-viewer{width:100%;height:100%;background:transparent;--poster-color:transparent;--progress-bar-color:var(--gold);--progress-mask:transparent}
 .globe-fallback{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}.globe-fallback .orb{width:min(240px,60vw);aspect-ratio:1;border-radius:50%;border:8px solid #d5c08a88;background:radial-gradient(circle at 36% 28%,#ffffff77,#c7e6ed22 34%,#153c39 72%);box-shadow:inset -18px -20px 35px #06110d88,0 25px 55px #0008;display:grid;place-items:center;font-size:76px}
@@ -72,12 +71,11 @@ model-viewer{width:100%;height:100%;background:transparent;--poster-color:transp
 
   <section class="scene cover active" id="cover">
     <div class="inner">
-      <div class="cover-art" aria-hidden="true"><div class="orbit"></div><div class="giftbox"><div class="base"></div><div class="lid"></div><div class="ribbon-v"></div><div class="bow"></div></div></div>
-      <p class="eyebrow">A Christmas keepsake · 2026</p>
-      <h1 class="title">A little winter world,<br><em>made just for you.</em></h1>
-      <p class="lead">Every ornament holds a memory. Every little corner has something from the heart.</p>
-      <div class="actions"><button class="primary" id="begin">Unwrap your keepsake&nbsp; ✦</button></div>
-      <p class="hint">A quiet little world is waiting</p>
+      <video class="cover-video" id="coverVideo" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+      <div class="cover-shade" aria-hidden="true"></div>
+      <div class="box-arrival" id="boxArrival" aria-label="A 3D Christmas gift box">
+        <model-viewer id="openingGift" src="/public/models/christmas/gift-boxes.glb" alt="A wrapped Christmas gift box" camera-controls="false" interaction-prompt="none" shadow-intensity="1.2" exposure="1.05" environment-image="neutral" disable-zoom></model-viewer>
+      </div>
     </div>
   </section>
 
@@ -201,7 +199,11 @@ const stepLabel=document.getElementById('stepLabel');
 const back=document.getElementById('back');
 function show(n){current=Math.max(0,Math.min(ids.length-1,n));scenes.forEach((s,i)=>s.classList.toggle('active',i===current));progress.forEach((p,i)=>p.classList.toggle('active',i===Math.min(current,5)));stepLabel.textContent=steps[current];back.classList.toggle('hidden',current===0||current===6);if(current===1)document.getElementById('globeStage').classList.remove('model-ready');if(current===2)document.querySelector('.tree-stage').classList.remove('model-ready');}
 function toast(message){const t=document.getElementById('toast');t.textContent=message;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2400);}
-document.getElementById('begin').addEventListener('click',()=>show(1));
+const boxArrival=document.getElementById('boxArrival');
+setTimeout(()=>boxArrival.classList.add('ready'),2000);
+const openingGift=document.getElementById('openingGift');
+openingGift.addEventListener('load',()=>{openingGift.cameraOrbit='0deg 70deg 2.5m';openingGift.fieldOfView='30deg';});
+
 document.getElementById('toTree').addEventListener('click',()=>show(2));
 document.getElementById('toPhotos').addEventListener('click',()=>show(3));
 document.getElementById('toWish').addEventListener('click',()=>show(4));
