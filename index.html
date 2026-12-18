@@ -3,254 +3,225 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#07130f">
-<meta name="description" content="A Christmas story, made just for you.">
-<title>A Christmas Story — A little magic, just for you</title>
+<meta name="theme-color" content="#0b1712">
+<meta name="description" content="A little winter world, made just for you. A personal Christmas keepsake.">
+<title>A Christmas Keepsake — A little winter world</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Cormorant+Garamond:ital,wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 <style>
-:root{--night:#07130f;--gold:#e2c58c;--cream:#fff6e7;--muted:#e4dfd1}
-*{box-sizing:border-box}
-html,body{width:100%;height:100%;margin:0;background:var(--night);color:var(--cream);font-family:'DM Sans',sans-serif;overflow:hidden}
-button{font:inherit;cursor:pointer}
-button:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
-#experience{position:fixed;inset:0;overflow:hidden;background:#07130f}
-.scene{position:absolute;inset:0;display:none;overflow:hidden;isolation:isolate;background:#07130f}
-.scene.active{display:block;animation:sceneIn .9s ease both}
-@keyframes sceneIn{from{opacity:0}to{opacity:1}}
-.film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;background:#07130f}
-.shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(4,12,8,.18) 0%,rgba(4,12,8,.02) 36%,rgba(4,12,8,.68) 100%)}
-.scene-copy{position:absolute;z-index:3;left:50%;bottom:max(8vh,58px);transform:translateX(-50%);width:min(760px,90vw);text-align:center;pointer-events:none;text-shadow:0 2px 24px #000b}
-.kicker{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin:0 0 17px}
-.headline{font:400 clamp(42px,8vw,88px)/.98 'Playfair Display',serif;letter-spacing:-.035em;margin:0}
-.headline em{color:var(--gold);font-weight:400}
-.copy{font:italic clamp(17px,2.3vw,22px)/1.55 'Playfair Display',serif;color:#f0eadc;max-width:620px;margin:17px auto 0}
-.action{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:28px;min-height:52px;padding:0 26px;border:1px solid #f0d9a7;border-radius:99px;background:linear-gradient(135deg,#f2dfb7,#c29a5d);color:#1b281e;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 12px 40px #0006;transition:transform .25s,filter .25s}
-.action:hover{transform:translateY(-2px);filter:brightness(1.06)}
-.action:active{transform:scale(.98)}
-.tap-prompt{display:inline-block;margin-top:17px;color:#fff4d9;font-size:9px;letter-spacing:.22em;text-transform:uppercase;animation:pulse 2s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.55}}
-.corner-mark{position:absolute;z-index:5;top:max(20px,env(safe-area-inset-top));left:22px;color:#f4e8cf;font-size:9px;letter-spacing:.23em;text-transform:uppercase;text-shadow:0 2px 12px #000}
-.corner-mark b{color:var(--gold);font-size:14px;margin-right:8px}
-.recipient{position:absolute;z-index:5;right:22px;top:max(22px,env(safe-area-inset-top));font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);text-shadow:0 2px 12px #000}
-.film-hit{position:absolute;inset:0;z-index:2;border:0;background:transparent;color:transparent}
-.film-hit:focus-visible{outline:2px solid var(--gold);outline-offset:-8px}
-.gift-instruction{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);padding:15px 21px;border:1px solid #f0d9a7aa;border-radius:99px;background:#07130f99;backdrop-filter:blur(8px);color:#fff4d9;font-size:10px;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;pointer-events:none;box-shadow:0 8px 32px #0008}
-.gift-instruction span{color:var(--gold);font-size:16px;margin-right:8px}
-.scene-note{position:absolute;z-index:4;left:50%;bottom:max(7vh,52px);transform:translateX(-50%);width:min(700px,88vw);text-align:center;font:italic clamp(18px,2.5vw,25px)/1.5 'Playfair Display',serif;color:#fff5e4;text-shadow:0 2px 22px #000;pointer-events:none}
-.scene-note small{display:block;margin-bottom:12px;font:9px 'DM Sans',sans-serif;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
-.letter-scene{background:radial-gradient(ellipse at 50% 35%,#294333,#08160f 75%)}
-.letter-wrap{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;padding:80px 20px 35px;overflow:auto}
-.letter{position:relative;width:min(590px,100%);padding:clamp(27px,5vw,52px);background:linear-gradient(135deg,#fff7e6,#e7d7b7);color:#3c3023;box-shadow:0 25px 90px #0009;animation:letterIn 1.1s cubic-bezier(.2,.75,.2,1) both}
-@keyframes letterIn{from{opacity:0;transform:translateY(25px) scale(.97)}to{opacity:1;transform:none}}
-.letter:before{content:"";position:absolute;inset:12px;border:1px solid #a17b4d66;pointer-events:none}
+:root{--night:#0b1712;--forest:#10271d;--forest2:#183628;--gold:#d8b879;--cream:#fff6e8;--muted:#c9c1b2;--line:#d8b87944;--serif:'Playfair Display',Georgia,serif;--body:'DM Sans',sans-serif}
+*{box-sizing:border-box}html,body{margin:0;width:100%;min-height:100%;background:var(--night);color:var(--cream);font-family:var(--body)}body{overflow:hidden}button,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+#app{position:relative;width:100%;height:100svh;min-height:600px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#203e30 0%,#10251b 43%,#08120e 100%)}
+#app:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.17;background-image:radial-gradient(#f8e8c8 0.65px,transparent .65px);background-size:29px 29px;mask-image:linear-gradient(transparent,black 35%,transparent)}
+.topbar{position:absolute;z-index:30;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:calc(17px + env(safe-area-inset-top)) clamp(16px,4vw,42px) 12px}
+.brand{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:#f0e4ce}.brand b{color:var(--gold);font-size:15px;margin-right:8px}.top-meta{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.progress{position:absolute;z-index:31;left:50%;top:calc(61px + env(safe-area-inset-top));transform:translateX(-50%);display:flex;gap:7px}.progress i{display:block;width:5px;height:5px;border-radius:50%;background:#fff4d044;transition:.3s}.progress i.active{background:var(--gold);box-shadow:0 0 10px #d8b87988}
+.scene{position:absolute;inset:0;display:none;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none}.scene::-webkit-scrollbar{display:none}.scene.active{display:flex;animation:appear .7s ease both}@keyframes appear{from{opacity:0}to{opacity:1}}
+.inner{position:relative;z-index:2;width:min(100%,1050px);min-height:100%;margin:auto;padding:112px 24px 92px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.eyebrow{font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin:0 0 17px}.title{font:400 clamp(42px,7.5vw,82px)/.99 var(--serif);letter-spacing:-.035em;margin:0}.title em{font-weight:400;color:var(--gold)}.lead{max-width:570px;margin:19px auto 0;font:italic clamp(17px,2.3vw,21px)/1.55 var(--serif);color:#e9dfce}.muted{color:var(--muted)}
+.primary{min-height:49px;padding:0 24px;border:1px solid #f0d9a7;border-radius:99px;background:linear-gradient(135deg,#f1dfbb,#c69d60);color:#1b281e;font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 12px 38px #0005;transition:transform .22s,filter .22s}.primary:hover{transform:translateY(-2px);filter:brightness(1.06)}.primary:active{transform:scale(.98)}
+.ghost{min-height:45px;padding:0 19px;border:1px solid var(--line);border-radius:99px;background:#0b171288;color:var(--cream);font-size:9px;letter-spacing:.14em;text-transform:uppercase}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:29px}
+.cover{background:radial-gradient(ellipse at 50% 63%,#31543d 0%,#142c20 43%,#09140f 78%)}
+.cover-art{position:relative;width:min(280px,68vw);height:230px;margin:0 auto 24px;display:grid;place-items:center;perspective:800px}
+.giftbox{position:relative;width:144px;height:112px;transform:rotate(-7deg);filter:drop-shadow(0 25px 24px #0009);animation:float 5s ease-in-out infinite}
+.giftbox .base{position:absolute;bottom:0;left:0;width:144px;height:89px;background:linear-gradient(135deg,#9a2828,#5d171d);clip-path:polygon(0 0,100% 0,100% 100%,0 100%);border:1px solid #e0b976}
+.giftbox .lid{position:absolute;top:9px;left:-8px;width:160px;height:26px;background:linear-gradient(135deg,#d9b879,#98713c);border:1px solid #f3dba8;z-index:2}
+.giftbox .ribbon-v{position:absolute;z-index:3;left:62px;top:9px;width:20px;height:112px;background:linear-gradient(90deg,#f1d89f,#a77c42,#f0d59a)}
+.giftbox .bow{position:absolute;z-index:4;top:-20px;left:55px;width:35px;height:27px;border:7px solid #d8b879;border-radius:50% 50% 8% 50%;transform:rotate(-28deg)}
+.giftbox .bow:after{content:"";position:absolute;left:15px;top:-7px;width:35px;height:27px;border:7px solid #d8b879;border-radius:50% 50% 50% 8%;transform:rotate(60deg)}
+.orbit{position:absolute;border:1px solid #e4c88b33;border-radius:50%;width:235px;height:100px;transform:rotate(-18deg)}.orbit:after{content:"✦";position:absolute;top:3px;right:24px;color:var(--gold);font-size:17px}
+@keyframes float{50%{transform:translateY(-10px) rotate(-4deg)}}
+.cover .inner{padding-top:120px}
+.globe-stage{position:relative;width:min(480px,88vw);height:min(390px,45vh);min-height:250px;margin:14px auto 0;display:grid;place-items:center}
+model-viewer{width:100%;height:100%;background:transparent;--poster-color:transparent;--progress-bar-color:var(--gold);--progress-mask:transparent}
+.globe-fallback{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}.globe-fallback .orb{width:min(240px,60vw);aspect-ratio:1;border-radius:50%;border:8px solid #d5c08a88;background:radial-gradient(circle at 36% 28%,#ffffff77,#c7e6ed22 34%,#153c39 72%);box-shadow:inset -18px -20px 35px #06110d88,0 25px 55px #0008;display:grid;place-items:center;font-size:76px}
+.model-ready .globe-fallback{opacity:0}
+.snowburst{position:absolute;inset:0;pointer-events:none;overflow:hidden}.snowburst b{position:absolute;top:-12px;color:#fff9eb;animation:snowfall linear infinite;text-shadow:0 0 8px #fff}.snowburst.swirl b{animation-name:swirl}
+@keyframes snowfall{to{transform:translate3d(var(--x),110%,0) rotate(260deg)}}@keyframes swirl{to{transform:translate3d(var(--x),110%,0) rotate(900deg) scale(1.4)}}
+.hint{margin-top:7px;color:#f1e3c8;font-size:9px;letter-spacing:.18em;text-transform:uppercase;opacity:.8}
+.tree-stage{position:relative;width:min(550px,92vw);height:min(470px,54vh);min-height:300px;margin:0 auto}
+.tree-stage model-viewer{position:absolute;inset:0;z-index:0}.tree-fallback{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font-size:clamp(150px,32vw,290px);filter:drop-shadow(0 18px 25px #0008)}
+.ornament{position:absolute;z-index:3;width:39px;height:39px;border-radius:50%;border:2px solid #f3dca7;background:radial-gradient(circle at 32% 25%,#fff5d4,#d5a653 38%,#78451f 100%);box-shadow:0 5px 18px #0008,0 0 18px #e4c27a55;color:#302115;font:600 11px var(--serif);display:grid;place-items:center;transition:transform .2s}.ornament:after{content:"";position:absolute;width:1px;height:16px;background:#d8b879;top:-16px}.ornament:hover{transform:scale(1.13)}.o1{left:24%;top:26%}.o2{left:64%;top:21%}.o3{left:40%;top:47%}.o4{left:70%;top:53%}.o5{left:27%;top:67%}
+.memory-card{position:fixed;z-index:50;inset:0;background:#030906bb;backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:22px}.memory-card.open{display:flex}.memory-panel{width:min(420px,100%);padding:36px 28px;border:1px solid var(--line);background:linear-gradient(145deg,#203b2d,#0d1b14);box-shadow:0 25px 80px #0009;text-align:center;animation:appear .25s}.memory-panel .number{color:var(--gold);font-size:10px;letter-spacing:.2em;text-transform:uppercase}.memory-panel h3{font:400 32px var(--serif);margin:13px 0}.memory-panel p{font:italic 18px/1.55 var(--serif);color:#e7ddca;margin:0}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;width:min(760px,100%);margin:34px auto 0}
+.photo{position:relative;background:#f7f0e3;padding:9px 9px 31px;box-shadow:0 12px 26px #0007;transform:rotate(var(--tilt));min-width:0;transition:transform .25s}.photo:nth-child(2){transform:rotate(3deg) translateY(12px)}.photo:nth-child(3){transform:rotate(-2deg) translateY(-3px)}.photo img{width:100%;aspect-ratio:1/1.05;object-fit:cover;background:linear-gradient(145deg,#c5d7cb,#526f5c);display:block}.photo span{position:absolute;left:0;right:0;bottom:8px;color:#534535;font:italic 15px var(--serif)}.photo input{display:none}.photo label{position:absolute;inset:9px 9px 31px;display:grid;place-items:center;color:#fff;background:#0b171222;font-size:9px;letter-spacing:.12em;text-transform:uppercase;opacity:0;transition:opacity .2s}.photo:hover label,.photo:focus-within label{opacity:1}
+.wish-stage{position:relative;width:220px;height:250px;margin:22px auto 12px;display:grid;place-items:center}
+.candle{position:absolute;bottom:15px;width:76px;height:145px;border-radius:8px 8px 14px 14px;background:linear-gradient(90deg,#b9a17b,#fff1d2 35%,#d6c29e 85%);box-shadow:0 18px 30px #0007}.candle:before{content:"";position:absolute;top:9px;left:50%;width:2px;height:12px;background:#45372a}.flame{position:absolute;top:-53px;left:50%;width:28px;height:48px;transform:translateX(-50%);border-radius:50% 50% 45% 45%;background:radial-gradient(ellipse at 50% 70%,#fff7c4 0 18%,#ffd36b 38%,#e88736 72%,transparent 74%);filter:drop-shadow(0 0 18px #ffc15a);animation:flicker .9s ease-in-out infinite alternate;transform-origin:50% 100%}@keyframes flicker{to{transform:translateX(-50%) rotate(5deg) scale(.94)}}
+.wish-input{width:min(460px,100%);min-height:84px;resize:vertical;border:1px solid var(--line);border-radius:12px;background:#07130f88;color:var(--cream);padding:14px 16px;text-align:center;font:italic 17px var(--serif)}.wish-input::placeholder{color:#c9c1b277}
+.letter-wrap{width:min(650px,100%);max-height:58vh;overflow:auto;padding:4px 5px 15px;scrollbar-width:thin;scrollbar-color:#b9985f44 transparent}
+.letter{position:relative;padding:clamp(27px,5vw,48px);background:linear-gradient(135deg,#fff8e9,#e8d8b9);color:#403324;text-align:left;box-shadow:0 25px 70px #0008}
+.letter:before{content:"";position:absolute;inset:11px;border:1px solid #a17b4d66;pointer-events:none}
 .letter .to{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#8c6940}
-.letter p{font:italic clamp(17px,2.2vw,20px)/1.72 'Cormorant Garamond',serif;margin:22px 0}
-.letter .sign{font:italic 24px 'Cormorant Garamond',serif;color:#8d6339;margin-top:20px}
-.letter-actions{text-align:center;margin-top:25px}
-.finale-scene{background:radial-gradient(ellipse at 50% 35%,#294333,#08160f 75%)}
-.finale-content{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px 22px}
-.finale-inner{width:min(760px,100%)}
-.studio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:28px auto;max-width:620px}
-.studio-item{border:1px solid #d8b87966;background:#10271dbb;padding:16px 9px}
-.studio-item span{display:block;font:italic 18px 'Playfair Display',serif;color:#f5e8ce}
-.studio-item small{display:block;margin-top:7px;font-size:8px;letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}
-.wa{text-decoration:none}
-.snow{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
-.flake{position:absolute;top:-20px;color:#fff8eb;text-shadow:0 0 9px #fff;animation:fall linear infinite;opacity:.65}
-@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(240deg)}}
+.letter p{font:italic clamp(18px,2.3vw,21px)/1.78 'Cormorant Garamond',serif;margin:24px 0}.letter .sign{font:italic 25px 'Cormorant Garamond',serif;color:#8d6339;margin-top:24px}
+.keep-card{width:min(530px,100%);padding:32px 24px;border:1px solid var(--line);background:linear-gradient(145deg,#183729cc,#0b1912dd);box-shadow:0 25px 70px #0007}.keep-card .seal{width:66px;height:66px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;margin:0 auto 20px;color:var(--gold);font-size:28px}
+.footer-note{position:absolute;z-index:20;bottom:calc(14px + env(safe-area-inset-bottom));left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,42px);pointer-events:none}.footer-note button{pointer-events:auto}.step-label{font-size:8px;letter-spacing:.17em;text-transform:uppercase;color:#d8c9ad99}
+#toast{position:fixed;z-index:80;bottom:calc(75px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,12px);padding:12px 17px;border:1px solid var(--line);border-radius:99px;background:#0b1712ee;color:var(--cream);font-size:11px;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap}#toast.show{opacity:1;transform:translate(-50%,0)}
 .hidden{display:none!important}
-@media(max-width:600px){
- .corner-mark{left:15px;top:max(16px,env(safe-area-inset-top));font-size:8px}
- .recipient{right:15px;top:max(17px,env(safe-area-inset-top));font-size:8px}
- .scene-copy{bottom:max(7vh,48px);width:90vw}
- .headline{font-size:clamp(43px,12vw,67px)}
- .copy{font-size:17px}
- .film{object-fit:cover}
- .gift-instruction{font-size:9px;padding:13px 16px}
- .studio-grid{grid-template-columns:repeat(2,1fr);gap:8px}
- .letter-wrap{padding:65px 14px 22px}
- .letter p{font-size:17px}
-}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(max-width:650px){#app{min-height:540px}.inner{padding:105px 18px 92px}.cover-art{height:195px;margin-bottom:14px}.globe-stage{height:36vh;min-height:230px}.tree-stage{height:42vh;min-height:270px}.ornament{width:35px;height:35px}.gallery{gap:8px;margin-top:27px}.photo{padding:6px 6px 26px}.photo label{inset:6px 6px 26px}.photo span{font-size:12px;bottom:7px}.letter-wrap{max-height:55vh}.footer-note{bottom:calc(12px + env(safe-area-inset-bottom))}.title{font-size:clamp(41px,11vw,62px)}}
+@media(max-height:700px){.inner{padding-top:95px;padding-bottom:82px}.globe-stage{height:33vh;min-height:190px}.tree-stage{height:38vh;min-height:230px}.cover-art{height:155px}.giftbox{transform:scale(.82) rotate(-7deg)}.letter-wrap{max-height:48vh}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div id="experience">
-  <div class="corner-mark"><b>✦</b>A LITTLE CHRISTMAS STORY</div>
-  <div class="recipient">A GIFT FOR AMARA</div>
+<div id="app">
+  <header class="topbar"><div class="brand"><b>✦</b> A WINTER WORLD</div><div class="top-meta" id="recipientLabel">MADE FOR AMARA</div></header>
+  <div class="progress" id="progress" aria-label="Keepsake progress"><i class="active"></i><i></i><i></i><i></i><i></i><i></i></div>
 
-  <section class="scene active" id="village" aria-label="Christmas village">
-    <video class="film" id="villageVideo" autoplay muted loop playsinline preload="auto" poster="/models/christmas/e907bf2926be1f266a9b32a35c47bd95.jpg">
-      <source src="/models/christmas/Christmas%20Village%20Opening.mp4" type="video/mp4">
-    </video>
-    <div class="shade"></div>
-    <div class="scene-copy">
-      <p class="kicker">A quiet little wonder · Christmas 2026</p>
-      <h1 class="headline">Some moments<br>deserve <em>magic.</em></h1>
-      <p class="copy">Some gifts are not wrapped in paper. They are made of memories, kindness, and the people who make life brighter.</p>
-      <button class="action" id="enterStory">Enter the Christmas story <span>✦</span></button>
-      <div class="tap-prompt">Your story is waiting</div>
+  <section class="scene cover active" id="cover">
+    <div class="inner">
+      <div class="cover-art" aria-hidden="true"><div class="orbit"></div><div class="giftbox"><div class="base"></div><div class="lid"></div><div class="ribbon-v"></div><div class="bow"></div></div></div>
+      <p class="eyebrow">A Christmas keepsake · 2026</p>
+      <h1 class="title">A little winter world,<br><em>made just for you.</em></h1>
+      <p class="lead">Every ornament holds a memory. Every little corner has something from the heart.</p>
+      <div class="actions"><button class="primary" id="begin">Unwrap your keepsake&nbsp; ✦</button></div>
+      <p class="hint">A quiet little world is waiting</p>
     </div>
   </section>
 
-  <section class="scene" id="giftScene" aria-label="The enchanted Christmas gift">
-    <video class="film" id="giftVideo" playsinline preload="auto" poster="/models/christmas/e907bf2926be1f266a9b32a35c47bd95.jpg">
-      <source src="/models/christmas/Enchanted%20Christmas%20Gift.mp4" type="video/mp4">
-    </video>
-    <div class="shade"></div>
-    <div class="scene-note" id="giftMessage"><small>A little something, wrapped with care</small>Amara, there's a little magic waiting inside.</div>
-    <button class="film-hit" id="openGift" aria-label="Tap the gift to open it"></button>
-    <div class="gift-instruction" id="giftPrompt"><span>✧</span>Tap anywhere to open your gift</div>
-    <div class="scene-copy hidden" id="giftAfter">
-      <p class="kicker">A little wonder, made for you</p>
-      <h2 class="headline">A gift full of <em>wonder.</em></h2>
-      <p class="copy">And this is only the beginning.</p>
-      <button class="action" id="toSanta">Continue to Santa <span>→</span></button>
-    </div>
-  </section>
-
-  <section class="scene" id="santaScene" aria-label="Santa's special delivery">
-    <video class="film" id="santaVideo" playsinline preload="auto" poster="/models/christmas/e907bf2926be1f266a9b32a35c47bd95.jpg">
-      <source src="/models/christmas/Santa%20Gift%20Presentation.mp4" type="video/mp4">
-    </video>
-    <div class="shade"></div>
-    <div class="scene-note" id="santaMessage"><small>A special delivery</small>Santa has one more thing to share with you, Amara.</div>
-    <button class="film-hit hidden" id="receiveGift" aria-label="Tap Santa's present to receive your message"></button>
-    <div class="gift-instruction hidden" id="santaPrompt"><span>✧</span>Tap Santa's gift to receive it</div>
-    <div class="scene-copy hidden" id="santaAfter">
-      <p class="kicker">A message, from the heart</p>
-      <h2 class="headline">This one is <em>for you.</em></h2>
-      <button class="action" id="revealLetter">Receive your letter <span>✦</span></button>
-    </div>
-  </section>
-
-  <section class="scene letter-scene" id="letterScene" aria-label="A personal Christmas letter">
-    <div class="letter-wrap">
-      <article class="letter">
-        <div class="to">To Amara · With warmth this Christmas</div>
-        <p>Dear Amara,<br><br>Some people make the world feel a little kinder just by being in it. Your laughter, your thoughtfulness, and the way you bring light to ordinary days are worth celebrating.<br><br>I hope this season gives you time to rest, reasons to smile, and new memories to carry with you. Whatever the coming year brings, may it meet you with good things and beautiful possibilities.<br><br>Thank you for being you. This little surprise is a reminder that you are appreciated.</p>
-        <div class="sign">With warm wishes,<br>Daniel ✦</div>
-        <div class="letter-actions"><button class="action" id="toFinale">One last little thing <span>→</span></button></div>
-      </article>
-    </div>
-  </section>
-
-  <section class="scene finale-scene" id="finaleScene" aria-label="Christmas story ending">
-    <div class="finale-content">
-      <div class="finale-inner">
-        <p class="kicker">And that's the little story</p>
-        <h2 class="headline">Keep a little<br><em>magic.</em></h2>
-        <p class="copy">Merry Christmas, Amara. May the days ahead be full of good people, kind moments, and wonderful new beginnings.</p>
-        <button class="action" id="replay" style="margin-top:25px">Experience it again</button>
-        <div style="margin:45px auto 0;max-width:650px;border-top:1px solid #d8b87966;padding-top:28px">
-          <p class="kicker">A little studio for big feelings</p>
-          <h3 style="font:400 clamp(27px,5vw,42px) 'Playfair Display';margin:0">Make someone feel <em style="color:var(--gold)">remembered.</em></h3>
-          <p class="copy" style="font-size:16px;margin-top:10px">Personalised digital gifts, made into little interactive stories.</p>
-          <div class="studio-grid">
-            <div class="studio-item"><span>Birthday</span><small>A day to remember</small></div>
-            <div class="studio-item"><span>Anniversary</span><small>Moments together</small></div>
-            <div class="studio-item"><span>Christmas</span><small>Seasonal magic</small></div>
-            <div class="studio-item"><span>Graduation</span><small>A new chapter</small></div>
-            <div class="studio-item"><span>Appreciation</span><small>Just because</small></div>
-            <div class="studio-item"><span>Your story</span><small>Made for anyone</small></div>
-          </div>
-          <a class="action wa" href="https://wa.me/?text=Hi%2C%20I%27d%20love%20to%20create%20a%20personalised%20digital%20gift%20story." target="_blank" rel="noopener">Create a gift story ↗</a>
-        </div>
+  <section class="scene" id="globe">
+    <div class="inner">
+      <p class="eyebrow">01 · A world of your own</p>
+      <h2 class="title">A little world<br><em>inside a globe.</em></h2>
+      <p class="lead" id="globeCopy">A whole winter world, held just for you. Give the globe a little touch.</p>
+      <div class="globe-stage" id="globeStage">
+        <div class="globe-fallback"><div class="orb">❄</div></div>
+        <model-viewer id="globeModel" src="/models/christmas/snow-globe.glb" alt="A miniature Christmas snow globe" camera-controls auto-rotate rotation-per-second="12deg" interaction-prompt="none" shadow-intensity="1" exposure="1.1"></model-viewer>
+        <div class="snowburst" id="snowburst"></div>
       </div>
+      <p class="hint" id="globeHint">Tap the glass to swirl the snow</p>
+      <div class="actions"><button class="primary" id="swirl">Swirl the snow ✧</button><button class="ghost" id="toTree">Explore the memories →</button></div>
     </div>
   </section>
-  <div class="snow" id="snow"></div>
+
+  <section class="scene" id="tree">
+    <div class="inner">
+      <p class="eyebrow">02 · Little things that mean everything</p>
+      <h2 class="title">The memory<br><em>tree.</em></h2>
+      <p class="lead">Each ornament keeps a reason, a moment, or a little reminder close.</p>
+      <div class="tree-stage">
+        <div class="tree-fallback" aria-hidden="true">🎄</div>
+        <model-viewer id="treeModel" src="/models/christmas/christmas-tree.glb" alt="A decorated Christmas tree" camera-controls auto-rotate rotation-per-second="8deg" interaction-prompt="none" shadow-intensity="1"></model-viewer>
+        <button class="ornament o1" data-memory="0" aria-label="Open memory one">01</button>
+        <button class="ornament o2" data-memory="1" aria-label="Open memory two">02</button>
+        <button class="ornament o3" data-memory="2" aria-label="Open memory three">03</button>
+        <button class="ornament o4" data-memory="3" aria-label="Open memory four">04</button>
+        <button class="ornament o5" data-memory="4" aria-label="Open memory five">05</button>
+      </div>
+      <p class="hint">Choose an ornament to open its memory</p>
+      <div class="actions"><button class="ghost" id="toPhotos">See the photographs →</button></div>
+    </div>
+  </section>
+
+  <section class="scene" id="photos">
+    <div class="inner">
+      <p class="eyebrow">03 · Your story, all in one place</p>
+      <h2 class="title">Little moments.<br><em>Forever yours.</em></h2>
+      <p class="lead">A few snapshots from a story worth keeping. Tap a frame to add your own photo.</p>
+      <div class="gallery">
+        <div class="photo" style="--tilt:-4deg"><img id="photo1" alt="Memory photograph one" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 320'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='1' y2='1'%3E%3Cstop stop-color='%2394ad9a'/%3E%3Cstop offset='1' stop-color='%232b4938'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='300' height='320' fill='url(%23a)'/%3E%3Ccircle cx='150' cy='120' r='65' fill='%23f0d9aa' opacity='.4'/%3E%3Cpath d='M0 250Q80 170 150 245T300 225V320H0' fill='%2313261c'/%3E%3C/svg%3E"><span>One lovely day</span><label for="upload1">Add a photo</label><input id="upload1" type="file" accept="image/*" data-target="photo1"></div>
+        <div class="photo" style="--tilt:3deg"><img id="photo2" alt="Memory photograph two" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 320'%3E%3Cdefs%3E%3ClinearGradient id='b' x2='1' y2='1'%3E%3Cstop stop-color='%23d4b987'/%3E%3Cstop offset='1' stop-color='%23604436'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='300' height='320' fill='url(%23b)'/%3E%3Cpath d='M0 240L90 140 160 220 220 120 300 230V320H0' fill='%23263e30'/%3E%3Ccircle cx='220' cy='70' r='34' fill='%23fff0c9' opacity='.6'/%3E%3C/svg%3E"><span>A favourite memory</span><label for="upload2">Add a photo</label><input id="upload2" type="file" accept="image/*" data-target="photo2"></div>
+        <div class="photo" style="--tilt:-2deg"><img id="photo3" alt="Memory photograph three" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 320'%3E%3Cdefs%3E%3ClinearGradient id='c' x2='1' y2='1'%3E%3Cstop stop-color='%23839b9b'/%3E%3Cstop offset='1' stop-color='%23304740'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='300' height='320' fill='url(%23c)'/%3E%3Cpath d='M0 270Q90 200 150 250T300 240V320H0' fill='%2313221b'/%3E%3Cpath d='M40 170Q150 70 260 170' stroke='%23f0d9aa' stroke-width='8' fill='none' opacity='.5'/%3E%3C/svg%3E"><span>Just because</span><label for="upload3">Add a photo</label><input id="upload3" type="file" accept="image/*" data-target="photo3"></div>
+      </div>
+      <div class="actions"><button class="primary" id="toWish">Make a Christmas wish ✧</button></div>
+    </div>
+  </section>
+
+  <section class="scene" id="wish">
+    <div class="inner">
+      <p class="eyebrow">04 · A moment just for you</p>
+      <h2 class="title">Make a Christmas<br><em>wish.</em></h2>
+      <p class="lead">Close your eyes for a moment. Think of something beautiful you hope the world brings your way.</p>
+      <div class="wish-stage"><div class="candle"><div class="flame"></div></div><div class="snowburst" id="stars"></div></div>
+      <textarea class="wish-input" id="wishText" maxlength="180" placeholder="A little wish for the year ahead…"></textarea>
+      <div class="actions"><button class="primary" id="releaseWish">Send my wish to the stars ✦</button></div>
+      <p class="hint" id="wishHint">Your wish belongs to this little moment</p>
+    </div>
+  </section>
+
+  <section class="scene" id="letterScene">
+    <div class="inner">
+      <p class="eyebrow">05 · Something from the heart</p>
+      <h2 class="title">A letter<br><em>for you.</em></h2>
+      <p class="lead">Some things are better said slowly. Take your time.</p>
+      <div class="letter-wrap"><article class="letter">
+        <div class="to">To <span id="letterTo">Amara</span> · Christmas 2026</div>
+        <p id="letterBody">Dear Amara,<br><br>Every ornament in this little world holds a thought I wanted you to keep. The photographs hold moments that deserve another look. And this letter holds the words that don't always find their way into an ordinary day.<br><br>I hope you remember how much warmth you bring into the lives around you. I hope the coming year gives you new places to go, new things to learn, and plenty of reasons to smile.<br><br>Thank you for being part of my story. May this Christmas remind you that you are loved, appreciated, and worth celebrating — today and in all the ordinary days that follow.<br><br>Keep a little magic with you.</p>
+        <div class="sign">With love,<br><span id="letterFrom">Daniel</span> ✦</div>
+      </article></div>
+      <div class="actions"><button class="primary" id="finish">Keep this Christmas forever ✦</button></div>
+    </div>
+  </section>
+
+  <section class="scene" id="finale">
+    <div class="inner">
+      <div class="keep-card">
+        <div class="seal">✦</div>
+        <p class="eyebrow">A little world, made for you</p>
+        <h2 class="title">One link.<br><em>One unforgettable gift.</em></h2>
+        <p class="lead">May this little Christmas world remind you of the memories, people and moments that make life beautiful.</p>
+        <p class="eyebrow" style="margin-top:25px;margin-bottom:7px">A keepsake from</p>
+        <div style="font:italic 25px var(--serif);color:var(--gold)" id="signoff">Daniel</div>
+        <div class="actions"><button class="primary" id="share">Share this keepsake ↗</button><button class="ghost" id="save">Save on this device</button></div>
+      </div>
+      <p class="hint" style="margin-top:25px">Merry Christmas, <span id="finalName">Amara</span> · Come back whenever you want</p>
+      <div class="actions"><button class="ghost" id="replay">Visit your winter world again</button></div>
+      <p class="step-label" style="margin-top:25px">A little studio for big feelings · Personalised digital gifts</p>
+    </div>
+  </section>
+
+  <div class="footer-note"><span class="step-label" id="stepLabel">THE INVITATION</span><button class="ghost hidden" id="back">← Back</button></div>
+  <div class="memory-card" id="memoryModal" role="dialog" aria-modal="true" aria-labelledby="memoryTitle"><div class="memory-panel"><div class="number" id="memoryNumber">A LITTLE MEMORY</div><h3 id="memoryTitle">A reason to smile</h3><p id="memoryText">You make ordinary moments feel special.</p><div class="actions"><button class="primary" id="closeMemory">Keep this close</button></div></div></div>
+  <div id="toast" role="status" aria-live="polite"></div>
 </div>
 <script>
-const byId=id=>document.getElementById(id);
-const scenes=['village','giftScene','santaScene','letterScene','finaleScene'].map(byId);
-const villageVideo=byId('villageVideo');
-const giftVideo=byId('giftVideo');
-const santaVideo=byId('santaVideo');
-let giftStarted=false;
-let santaReady=false;
-
-function showScene(id){
-  scenes.forEach(scene=>scene.classList.toggle('active',scene.id===id));
-  if(id!=='village') villageVideo.pause();
-  if(id!=='giftScene') giftVideo.pause();
-  if(id!=='santaScene') santaVideo.pause();
-  window.scrollTo(0,0);
-}
-function safePlay(video){
-  const p=video.play();
-  if(p&&typeof p.catch==='function')p.catch(()=>{});
-}
-byId('enterStory').addEventListener('click',()=>showScene('giftScene'));
-
-function startGift(){
-  if(giftStarted)return;
-  giftStarted=true;
-  byId('giftPrompt').classList.add('hidden');
-  byId('giftMessage').classList.add('hidden');
-  safePlay(giftVideo);
-}
-byId('openGift').addEventListener('click',startGift);
-giftVideo.addEventListener('click',startGift);
-giftVideo.addEventListener('ended',()=>{
-  byId('giftAfter').classList.remove('hidden');
-});
-byId('toSanta').addEventListener('click',()=>{
-  showScene('santaScene');
-  santaReady=false;
-  byId('santaPrompt').classList.add('hidden');
-  byId('receiveGift').classList.add('hidden');
-  byId('santaAfter').classList.add('hidden');
-  byId('santaMessage').classList.remove('hidden');
-  santaVideo.currentTime=0;
-  safePlay(santaVideo);
-});
-santaVideo.addEventListener('ended',()=>{
-  santaReady=true;
-  byId('santaMessage').classList.add('hidden');
-  byId('santaPrompt').classList.remove('hidden');
-  byId('receiveGift').classList.remove('hidden');
-});
-function receiveSantaGift(){
-  if(!santaReady)return;
-  byId('santaPrompt').classList.add('hidden');
-  byId('receiveGift').classList.add('hidden');
-  byId('santaAfter').classList.remove('hidden');
-}
-byId('receiveGift').addEventListener('click',receiveSantaGift);
-byId('revealLetter').addEventListener('click',()=>showScene('letterScene'));
-byId('toFinale').addEventListener('click',()=>showScene('finaleScene'));
-byId('replay').addEventListener('click',()=>{
-  giftStarted=false;
-  santaReady=false;
-  giftVideo.pause();giftVideo.currentTime=0;
-  santaVideo.pause();santaVideo.currentTime=0;
-  byId('giftPrompt').classList.remove('hidden');
-  byId('giftMessage').classList.remove('hidden');
-  byId('giftAfter').classList.add('hidden');
-  byId('santaPrompt').classList.add('hidden');
-  byId('receiveGift').classList.add('hidden');
-  byId('santaAfter').classList.add('hidden');
-  byId('santaMessage').classList.remove('hidden');
-  showScene('village');
-  safePlay(villageVideo);
-});
-const snow=byId('snow');
-for(let i=0;i<45;i++){
-  const f=document.createElement('i');
-  f.className='flake';f.textContent=i%8===0?'✦':'•';
-  f.style.left=Math.random()*100+'%';
-  f.style.fontSize=(6+Math.random()*9)+'px';
-  f.style.animationDuration=(12+Math.random()*17)+'s';
-  f.style.animationDelay=(-Math.random()*24)+'s';
-  f.style.setProperty('--drift',(Math.random()*80-40)+'px');
-  snow.appendChild(f);
-}
-[villageVideo,giftVideo,santaVideo].forEach(video=>{
-  video.addEventListener('error',()=>console.warn('A Christmas film could not be loaded:',video.currentSrc));
-});
+(function(){
+const params=new URLSearchParams(location.search);
+const recipient=params.get('to')||'Amara';
+const sender=params.get('from')||'Daniel';
+const safeName=s=>String(s).replace(/[<>]/g,'').slice(0,45);
+const to=safeName(recipient),from=safeName(sender);
+document.title='A Christmas Keepsake for '+to;
+document.getElementById('recipientLabel').textContent='MADE FOR '+to.toUpperCase();
+document.getElementById('letterTo').textContent=to;
+document.getElementById('letterFrom').textContent=from;
+document.getElementById('signoff').textContent=from;
+document.getElementById('finalName').textContent=to;
+document.getElementById('letterBody').innerHTML='Dear '+to+',<br><br>Every ornament in this little world holds a thought I wanted you to keep. The photographs hold moments that deserve another look. And this letter holds the words that do not always find their way into an ordinary day.<br><br>I hope you remember how much warmth you bring into the lives around you. I hope the coming year gives you new places to go, new things to learn, and plenty of reasons to smile.<br><br>Thank you for being part of my story. May this Christmas remind you that you are loved, appreciated, and worth celebrating — today and in all the ordinary days that follow.<br><br>Keep a little magic with you.';
+const names=['A reason to smile','The way you show up','A moment worth keeping','Your one-of-a-kind heart','All the little things'];
+const memories=['You have a way of making ordinary moments feel special. That is a kind of magic all by itself.','Your kindness stays with people long after the moment has passed. Never underestimate it.','Some of the best memories are made in the simplest moments. I hope we make many more.','There is nobody quite like you. The world is better with your particular light in it.','For every laugh, every conversation, and every little thing that makes you you.'];
+const steps=['THE INVITATION','THE SNOW GLOBE','THE MEMORY TREE','YOUR PHOTOGRAPHS','THE CHRISTMAS WISH','A LETTER FOR YOU','YOUR KEEPSAKE'];
+const ids=['cover','globe','tree','photos','wish','letterScene','finale'];
+let current=0;
+const scenes=ids.map(id=>document.getElementById(id));
+const progress=[...document.querySelectorAll('#progress i')];
+const stepLabel=document.getElementById('stepLabel');
+const back=document.getElementById('back');
+function show(n){current=Math.max(0,Math.min(ids.length-1,n));scenes.forEach((s,i)=>s.classList.toggle('active',i===current));progress.forEach((p,i)=>p.classList.toggle('active',i===Math.min(current,5)));stepLabel.textContent=steps[current];back.classList.toggle('hidden',current===0||current===6);if(current===1)document.getElementById('globeModel').classList.remove('model-ready');if(current===2)document.getElementById('treeModel').classList.remove('model-ready');}
+function toast(message){const t=document.getElementById('toast');t.textContent=message;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2400);}
+document.getElementById('begin').addEventListener('click',()=>show(1));
+document.getElementById('toTree').addEventListener('click',()=>show(2));
+document.getElementById('toPhotos').addEventListener('click',()=>show(3));
+document.getElementById('toWish').addEventListener('click',()=>show(4));
+document.getElementById('finish').addEventListener('click',()=>show(6));
+back.addEventListener('click',()=>show(current-1));
+document.getElementById('replay').addEventListener('click',()=>show(0));
+const globe=document.getElementById('globeModel'),tree=document.getElementById('treeModel');
+globe.addEventListener('load',()=>globe.classList.add('model-ready'));
+tree.addEventListener('load',()=>tree.classList.add('model-ready'));
+function particles(target,count,kind){const root=document.getElementById(target);for(let i=0;i<count;i++){const p=document.createElement('b');p.textContent=kind==='star'?'✦':(i%7===0?'✧':'•');p.style.left=Math.random()*100+'%';p.style.fontSize=(5+Math.random()*11)+'px';p.style.animationDuration=(5+Math.random()*9)+'s';p.style.animationDelay=(-Math.random()*12)+'s';p.style.setProperty('--x',(Math.random()*160-80)+'px');root.appendChild(p)}}
+particles('snowburst',34,'snow');particles('stars',22,'star');
+document.getElementById('swirl').addEventListener('click',()=>{const s=document.getElementById('snowburst');s.classList.remove('swirl');void s.offsetWidth;s.classList.add('swirl');if(globe.modelIsVisible)globe.cameraOrbit='0deg 65deg 1.6m';document.getElementById('globeHint').textContent='A little winter magic, just for you';toast('A little wish of winter magic ✧')});
+document.querySelectorAll('.ornament').forEach(btn=>btn.addEventListener('click',()=>{const i=Number(btn.dataset.memory);document.getElementById('memoryNumber').textContent='MEMORY '+String(i+1).padStart(2,'0');document.getElementById('memoryTitle').textContent=names[i];document.getElementById('memoryText').textContent=memories[i];document.getElementById('memoryModal').classList.add('open')}));
+document.getElementById('closeMemory').addEventListener('click',()=>document.getElementById('memoryModal').classList.remove('open'));
+document.getElementById('memoryModal').addEventListener('click',e=>{if(e.target.id==='memoryModal')e.currentTarget.classList.remove('open')});
+document.querySelectorAll('input[type=file]').forEach(input=>input.addEventListener('change',()=>{const file=input.files&&input.files[0];if(!file)return;if(!file.type.startsWith('image/')){toast('Choose an image file');return}const img=document.getElementById(input.dataset.target);const reader=new FileReader();reader.onload=()=>{img.src=reader.result;img.dataset.custom='true';toast('Your memory photo is in place')};reader.readAsDataURL(file)}));
+document.getElementById('releaseWish').addEventListener('click',()=>{const wish=document.getElementById('wishText').value.trim();if(!wish){toast('Write a little wish first');document.getElementById('wishText').focus();return}document.getElementById('wishHint').textContent='Your wish is now part of this little Christmas moment ✦';const stars=document.getElementById('stars');stars.classList.add('swirl');toast('A wish sent to the stars ✨')});
+document.getElementById('share').addEventListener('click',async()=>{const url=location.origin+location.pathname+'?to='+encodeURIComponent(to)+'&from='+encodeURIComponent(from);if(navigator.share){try{await navigator.share({title:'A Christmas keepsake for '+to,text:'A little winter world, made just for you.',url})}catch(e){}}else if(navigator.clipboard){try{await navigator.clipboard.writeText(url);toast('Keepsake link copied')}catch(e){toast('Copy this link from your browser address bar')}}else toast('Copy this page link to share your keepsake')});
+document.getElementById('save').addEventListener('click',()=>{try{localStorage.setItem('christmas-keepsake-'+to.toLowerCase(),JSON.stringify({recipient:to,sender:from,savedAt:new Date().toISOString(),url:location.href}));toast('Saved in this browser on this device')}catch(e){toast('This browser could not save the keepsake')}})
+})();
 </script>
 </body>
 </html>
