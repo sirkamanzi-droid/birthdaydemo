@@ -83,6 +83,46 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
 @keyframes reveal-snow-drift{from{transform:translate3d(0,-2%,0)}to{transform:translate3d(-3%,5%,0)}}
 @media(prefers-reduced-motion:reduce){.reveal-kicker,.reveal-title,.reveal-subtitle,.memory-envelope-wrap{animation:none;opacity:1}#christmas-page::after{animation:none}.memory-envelope,#christmas-letter .letter-paper{transition:none}}
 
+/* The final surprise is layered over the SAME Christmas background; it never replaces the image. */
+.finale-invitation{margin:64px auto 18px;padding:28px 18px 8px;border-top:1px solid rgba(225,193,137,.3);max-width:520px}
+.finale-kicker{margin:0 0 12px;color:#e7c88e;font:600 9px Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase}
+.finale-invite-copy{margin:0 auto 22px;color:#f1e2c7;font:italic 17px/1.6 Georgia,serif}
+.finale-start{padding:14px 22px;border:1px solid rgba(237,207,151,.8);border-radius:99px;background:rgba(10,24,15,.58);color:#f8e8c8;font:600 10px Arial,sans-serif;letter-spacing:.17em;text-transform:uppercase;box-shadow:0 0 28px rgba(220,174,93,.15);backdrop-filter:blur(8px);cursor:pointer;transition:transform .3s,box-shadow .3s}
+.finale-start:hover{transform:translateY(-3px);box-shadow:0 0 38px rgba(220,174,93,.3)}
+.finale-start span{margin-left:9px;color:#e8c98d}
+.finale-stage{position:fixed;inset:0;z-index:30;display:grid;place-items:center;overflow:hidden;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 1.1s ease,visibility 1.1s}
+.finale-stage.active{opacity:1;visibility:visible;pointer-events:auto}
+.finale-dim{position:absolute;inset:0;background:rgba(0,0,0,.91);opacity:0;transition:opacity 1.3s ease}
+.finale-stage.active .finale-dim{opacity:.82}
+.finale-content{position:relative;z-index:1;width:min(100% - 38px,540px);min-height:min(82svh,700px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 14px;color:#fff1d5}
+.finale-content>.finale-kicker{opacity:0;transform:translateY(12px);transition:opacity .8s .6s,transform .8s .6s}
+.finale-stage.active .finale-content>.finale-kicker{opacity:1;transform:none}
+.final-envelope{position:relative;width:clamp(190px,54vw,250px);height:148px;margin:22px auto 0;border:1px solid rgba(245,220,174,.8);border-radius:3px;background:linear-gradient(145deg,#e9d4ac,#b78c51);box-shadow:0 25px 70px #000b,0 0 45px rgba(228,184,103,.17);cursor:pointer;perspective:700px;transition:transform .5s}
+.final-envelope:hover{transform:translateY(-5px)}
+.final-envelope-paper{position:absolute;left:10%;right:10%;bottom:9px;height:112px;display:grid;place-items:start center;padding-top:24px;background:linear-gradient(135deg,#fff8e9,#e9d9bb);color:#6a4d2d;font:italic 17px Georgia,serif;transition:transform .9s cubic-bezier(.2,.75,.2,1);box-shadow:0 0 12px #5b3d1b55}
+.final-envelope-flap{position:absolute;inset:0 0 auto;height:76%;z-index:3;background:linear-gradient(145deg,#f4e2bd,#c69d65);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s cubic-bezier(.2,.75,.2,1);filter:drop-shadow(0 2px 3px #60431f66)}
+.final-envelope-front{position:absolute;inset:0;z-index:2;background:linear-gradient(35deg,transparent 49.5%,#f0dfbf 50%,transparent 50.8%),linear-gradient(145deg,transparent 49.5%,#a77b43 50%,transparent 50.8%);pointer-events:none}
+.final-envelope-seal{position:absolute;z-index:4;left:50%;top:51%;transform:translate(-50%,-50%);width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#f9e8c4,#9b652e);color:#fff4d7;box-shadow:0 3px 10px #68401888}
+.final-envelope.open .final-envelope-flap{transform:rotateX(180deg)}
+.final-envelope.open .final-envelope-paper{transform:translateY(-88px)}
+.finale-hint{margin:20px 0 0;color:#e7cc9c;font:600 9px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;transition:opacity .4s}
+.final-message{display:none;width:min(100%,460px);margin-top:18px;padding:27px 20px 20px;border:1px solid rgba(239,211,164,.32);background:rgba(8,15,10,.55);box-shadow:0 20px 65px #0007;backdrop-filter:blur(9px);animation:final-rise .9s ease both}
+.final-message.visible{display:block}
+.final-message-small{margin:0 0 18px;color:#e5c487;font:600 9px Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase}
+.final-message-quote{margin:0;color:#fff2d8;font:italic clamp(22px,5.6vw,31px)/1.55 Georgia,serif;text-shadow:0 3px 22px #0008}
+.final-message-sign{margin:21px 0 0;color:#d9c29b;font:italic 14px Georgia,serif}
+.final-star{display:grid;place-items:center;width:47px;height:47px;margin:24px auto 0;border:1px solid rgba(239,207,145,.75);border-radius:50%;background:rgba(215,171,91,.12);color:#ffe5a9;font:25px Georgia,serif;box-shadow:0 0 25px rgba(235,191,108,.25);cursor:pointer;animation:star-pulse 2.2s ease-in-out infinite}
+.final-star-hint{margin:10px 0 0;color:#d9c29b;font:9px Arial,sans-serif;letter-spacing:.12em}
+.final-hidden-note{display:none;width:min(100%,470px);padding:22px 12px;animation:final-rise 1s ease both}
+.final-hidden-note.visible{display:block}
+.final-hidden-copy{max-width:410px;margin:0 auto 28px;color:#fff0d2;font:italic clamp(17px,4.4vw,22px)/1.8 Georgia,serif}
+.final-hidden-note h2{margin:0;color:#fff4df;font:400 clamp(38px,10vw,64px)/1.1 Georgia,serif;text-shadow:0 0 35px rgba(238,193,111,.38)}
+.final-heart{display:block;margin-top:18px;color:#e7c78e;font:32px Georgia,serif;animation:star-pulse 2.2s ease-in-out infinite}
+.finale-stage.finished .final-envelope,.finale-stage.finished .finale-hint,.finale-stage.finished .final-message{display:none}
+@keyframes final-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes star-pulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 4px rgba(244,203,127,.3))}50%{transform:scale(1.12);filter:drop-shadow(0 0 13px rgba(244,203,127,.85))}}
+@media(prefers-reduced-motion:reduce){.finale-stage,.final-envelope,.final-envelope-flap,.final-envelope-paper,.final-star{transition:none;animation:none}.final-message,.final-hidden-note{animation:none}}
+
 /* Part 2: a scrollable Christmas memory page, layered after the original letter. */
 #part-two{position:fixed;inset:0;z-index:99999;display:none;overflow-y:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;pointer-events:none;background-color:#090b08;background-image:linear-gradient(180deg,rgba(2,5,3,.30),rgba(2,5,3,.60) 60%,rgba(2,5,3,.82)),url('/public/models/christmas/c008da4792f01ef06c3bbfa3d284a31c.jpg');background-position:center;background-size:cover;background-repeat:no-repeat;color:#fff4df;text-align:center;scrollbar-width:thin;scrollbar-color:#c9a56b #101710;transition:opacity .7s ease,visibility .7s ease}
 #part-two.active{display:block;opacity:1;visibility:visible;pointer-events:auto}
@@ -191,6 +231,36 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
       <div class="part-two-closing">
         <p>“May this Christmas leave you with a heart full of joy, a camera roll full of memories, and a year ahead full of beautiful beginnings.”</p>
         <p class="part-two-greeting">Merry Christmas ✦</p>
+      </div>
+      <div class="finale-invitation">
+        <p class="finale-kicker">Before you go…</p>
+        <p class="finale-invite-copy">There’s one last little thing, saved just for you.</p>
+        <button class="finale-start" id="start-finale" type="button">One last gift <span>✦</span></button>
+      </div>
+    </div>
+    <div class="finale-stage" id="finale-stage" aria-hidden="true">
+      <div class="finale-dim" aria-hidden="true"></div>
+      <div class="finale-content" id="finale-content">
+        <p class="finale-kicker">A little something more</p>
+        <div class="final-envelope" id="final-envelope">
+          <div class="final-envelope-paper"><span>For you, with care</span></div>
+          <div class="final-envelope-flap"></div>
+          <div class="final-envelope-front"></div>
+          <div class="final-envelope-seal">✦</div>
+        </div>
+        <p class="finale-hint">Tap the envelope to open</p>
+        <article class="final-message" id="final-message" aria-hidden="true">
+          <p class="final-message-small">A note to keep</p>
+          <p class="final-message-quote">Some gifts are opened.<br>Others become memories.<br>This one was made just for you.</p>
+          <p class="final-message-sign">With warmest wishes, this Christmas.</p>
+          <button class="final-star" id="final-star" type="button" aria-label="Reveal one last hidden message">✦</button>
+          <p class="final-star-hint">There’s a little more. Tap the star.</p>
+        </article>
+        <div class="final-hidden-note" id="final-hidden-note" aria-hidden="true">
+          <p class="final-hidden-copy">Wherever the coming year takes you, may you always find reasons to smile, people who make you feel valued, and moments worth keeping.</p>
+          <h2>Merry Christmas</h2>
+          <span class="final-heart">♡</span>
+        </div>
       </div>
     </div>
   </section>
@@ -369,7 +439,39 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
     },420);
   }
   closeLetter.addEventListener('click',showPartTwo);
-  backToLetter.addEventListener('click',hidePartTwo);
+
+  const finale=document.getElementById('finale-stage');
+  const startFinale=document.getElementById('start-finale');
+  const finalEnvelope=document.getElementById('final-envelope');
+  const finalMessage=document.getElementById('final-message');
+  const finalStar=document.getElementById('final-star');
+  const finalHiddenNote=document.getElementById('final-hidden-note');
+  const finaleHint=document.querySelector('.finale-hint');
+  startFinale.addEventListener('click',()=>{
+    finale.classList.add('active');
+    finale.setAttribute('aria-hidden','false');
+    finale.scrollTop=0;
+    // Let the existing Christmas soundtrack breathe during the final moment.
+    try{music.volume=.42;}catch(error){}
+  });
+  finalEnvelope.addEventListener('click',()=>{
+    if(finalEnvelope.classList.contains('open'))return;
+    finalEnvelope.classList.add('open');
+    finaleHint.textContent='A little message, just for you';
+    window.setTimeout(()=>{
+      finalMessage.classList.add('visible');
+      finalMessage.setAttribute('aria-hidden','false');
+    },650);
+  });
+  finalStar.addEventListener('click',()=>{
+    finalMessage.classList.remove('visible');
+    finalMessage.setAttribute('aria-hidden','true');
+    finale.classList.add('finished');
+    finalHiddenNote.classList.add('visible');
+    finalHiddenNote.setAttribute('aria-hidden','false');
+  });
+
+    backToLetter.addEventListener('click',hidePartTwo);
 
   letter.addEventListener('click',(event)=>{
     if(event.target===letter)showPartTwo();
