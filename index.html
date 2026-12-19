@@ -159,6 +159,48 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
 .date-confirmation{min-height:24px;margin:0;color:#496c59;font:italic 16px/1.5 Georgia,serif}
 @media(prefers-reduced-motion:reduce){#date-choice-page::before,.date-choice-title{animation:none}}
 
+
+/* ANHA GOOO closing showcase — editorial black, ivory and champagne gold. */
+#date-continue{display:none;width:100%;max-width:260px;margin:8px auto 0;padding:15px 22px;border:1px solid #b9975b;border-radius:999px;background:linear-gradient(135deg,#315d46,#183b2a);color:#fff9eb;font:600 10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;box-shadow:0 12px 28px rgba(34,72,51,.18);cursor:pointer}
+#anha-page{position:fixed;inset:0;z-index:100006;overflow-y:auto;overscroll-behavior:contain;background:#0b0d0b;color:#f5efdf;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .8s ease,visibility .8s ease;scrollbar-width:thin;scrollbar-color:#9b7a45 #111}
+#anha-page.active{opacity:1;visibility:visible;pointer-events:auto}
+.anha-wrap{width:min(100%,900px);margin:0 auto;padding:0 22px 34px}
+.anha-topline{display:flex;align-items:center;justify-content:space-between;padding:23px 0;border-bottom:1px solid rgba(218,190,137,.2);color:#c6a66d;font:600 9px Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase}
+.anha-mark{color:#f6edda;font:600 13px Georgia,serif;letter-spacing:.28em}
+.anha-hero{position:relative;min-height:68svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:74px 0 66px;isolation:isolate}
+.anha-hero::before{content:"";position:absolute;z-index:-1;inset:0 -22px;background:radial-gradient(ellipse at 78% 36%,rgba(172,132,65,.22),transparent 38%),radial-gradient(ellipse at 12% 85%,rgba(32,79,54,.3),transparent 42%),linear-gradient(135deg,#101510,#0b0d0b 65%);border-bottom:1px solid rgba(218,190,137,.18)}
+.anha-eyebrow{margin:0 0 22px;color:#c9a96e;font:600 9px Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase}
+.anha-title{max-width:760px;margin:0;color:#f8f0df;font:400 clamp(45px,10vw,88px)/.98 Georgia,serif;letter-spacing:-.055em}
+.anha-title em{color:#d3b77e;font-weight:400}
+.anha-lead{max-width:570px;margin:25px 0 0;color:#c5c1b4;font:400 clamp(15px,3.7vw,18px)/1.85 Georgia,serif}
+.anha-hero-note{display:flex;align-items:center;gap:12px;margin-top:35px;color:#d8c7a3;font:600 9px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.anha-hero-note::before{content:"";width:34px;height:1px;background:#b8965c}
+.anha-section{padding:62px 0;border-bottom:1px solid rgba(218,190,137,.17)}
+.anha-section-kicker{margin:0 0 15px;color:#bd9c63;font:600 9px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase}
+.anha-section h2{max-width:650px;margin:0;color:#f5eddd;font:400 clamp(30px,6vw,48px)/1.12 Georgia,serif;letter-spacing:-.035em}
+.anha-copy{max-width:620px;margin:18px 0 0;color:#aaa99e;font:400 15px/1.9 Georgia,serif}
+.anha-services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:30px}
+.anha-service{min-height:130px;padding:20px 17px;border:1px solid rgba(218,190,137,.2);border-radius:14px;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012));}
+.anha-service small{display:block;margin-bottom:22px;color:#bd9c63;font:600 9px Arial,sans-serif;letter-spacing:.2em}
+.anha-service h3{margin:0;color:#eee5d3;font:400 clamp(17px,3.8vw,21px)/1.25 Georgia,serif}
+.anha-process{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.anha-step{padding-top:16px;border-top:1px solid #987849}
+.anha-step b{display:block;margin-bottom:13px;color:#c6a66d;font:400 25px Georgia,serif}
+.anha-step h3{margin:0 0 9px;color:#eee5d3;font:400 18px Georgia,serif}
+.anha-step p{margin:0;color:#a9a99f;font:13px/1.75 Arial,sans-serif}
+.anha-cta{margin:54px 0 34px;padding:clamp(25px,6vw,48px);border:1px solid rgba(213,183,125,.35);border-radius:20px;background:radial-gradient(ellipse at 90% 0%,rgba(173,132,66,.17),transparent 50%),linear-gradient(145deg,#18241b,#111711);text-align:center}
+.anha-cta .anha-section-kicker{margin-bottom:14px}
+.anha-cta h2{margin:0;color:#f8f0df;font:400 clamp(31px,7vw,48px)/1.1 Georgia,serif}
+.anha-cta p{max-width:490px;margin:15px auto 24px;color:#b9b8aa;font:14px/1.8 Georgia,serif}
+.anha-whatsapp{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 25px;border:1px solid #d6bd8c;border-radius:999px;background:#d9c18f;color:#17251b;text-decoration:none;font:700 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 10px 28px #0005}
+.anha-contact-note{margin:13px 0 0!important;color:#8e978b!important;font:11px/1.6 Arial,sans-serif!important}
+.anha-footer{display:flex;flex-direction:column;align-items:center;gap:18px;padding:28px 0 16px;text-align:center}
+.anha-footer p{margin:0;color:#85887e;font:10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase}
+.anha-end{padding:14px 24px;border:1px solid rgba(218,190,137,.5);border-radius:999px;background:transparent;color:#e9ddc4;font:600 9px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+@media(min-width:650px){.anha-services{grid-template-columns:repeat(4,minmax(0,1fr))}.anha-service{min-height:155px}.anha-hero{min-height:76svh}}
+@media(max-width:520px){.anha-process{grid-template-columns:1fr;gap:22px}.anha-step{display:grid;grid-template-columns:38px 1fr;column-gap:10px}.anha-step b{grid-row:span 2}.anha-step h3{margin:0 0 6px}.anha-step p{grid-column:2}.anha-services{gap:9px}.anha-service{min-height:118px;padding:16px 13px}}
+@media(prefers-reduced-motion:reduce){#anha-page{transition:none}}
+
 </style>
 </head>
 <body>
@@ -251,8 +293,57 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
       <button class="date-confirm-button" type="submit">Confirm date</button>
     </form>
     <p class="date-confirmation" id="date-confirmation" role="status" aria-live="polite"></p>
+    <button id="date-continue" type="button">Continue ✦</button>
   </div>
 </section>
+
+<section id="anha-page" aria-label="ANHA GOOO digital gifting studio" aria-hidden="true">
+  <div class="anha-wrap">
+    <div class="anha-topline"><span class="anha-mark">ANHA GOOO</span><span>Digital gifting studio</span></div>
+    <header class="anha-hero">
+      <p class="anha-eyebrow">Make the moment unforgettable</p>
+      <h1 class="anha-title">Some gifts are opened.<br><em>Others are experienced.</em></h1>
+      <p class="anha-lead">A gift should feel like it was made for one person — because it was. ANHA GOOO turns your thoughts, photos and memories into personalised digital experiences people remember.</p>
+      <div class="anha-hero-note">Thoughtful by design. Made around them.</div>
+    </header>
+    <section class="anha-section">
+      <p class="anha-section-kicker">More than a message</p>
+      <h2>Give them a moment they can step into.</h2>
+      <p class="anha-copy">Forget the ordinary greeting. Imagine a surprise that opens with a little mystery, reveals your words, brings your favourite memories to life and ends with a moment they never saw coming. Every experience is shaped around your story.</p>
+    </section>
+    <section class="anha-section">
+      <p class="anha-section-kicker">Made for the moments that matter</p>
+      <h2>One studio. A hundred reasons to make someone feel special.</h2>
+      <div class="anha-services">
+        <article class="anha-service"><small>01 / CELEBRATE</small><h3>Birthdays & milestones</h3></article>
+        <article class="anha-service"><small>02 / CONNECT</small><h3>Anniversaries & love notes</h3></article>
+        <article class="anha-service"><small>03 / SEASONAL</small><h3>Christmas & New Year</h3></article>
+        <article class="anha-service"><small>04 / APPRECIATE</small><h3>Graduations, friendship & thank-yous</h3></article>
+      </div>
+    </section>
+    <section class="anha-section">
+      <p class="anha-section-kicker">Simple from the first message</p>
+      <h2>Your idea is the beginning. We make it an experience.</h2>
+      <div class="anha-process">
+        <article class="anha-step"><b>01</b><h3>Tell us the story</h3><p>Share the occasion, who it is for and the feeling you want to create.</p></article>
+        <article class="anha-step"><b>02</b><h3>Make it personal</h3><p>Send your photos, words and favourite details. We shape the experience around them.</p></article>
+        <article class="anha-step"><b>03</b><h3>Send the surprise</h3><p>Receive your digital experience and share its private link with the person you have in mind.</p></article>
+      </div>
+    </section>
+    <section class="anha-cta">
+      <p class="anha-section-kicker">Let's create something meaningful</p>
+      <h2>Have someone in mind?</h2>
+      <p>DM ANHA GOOO on WhatsApp. Tell us what you are celebrating, and let's turn your idea into a one-of-a-kind digital gift.</p>
+      <a class="anha-whatsapp" id="anha-whatsapp-link" href="https://wa.me/?text=Hi%20ANHA%20GOOO%21%20I%27d%20love%20to%20create%20a%20personalised%20digital%20gift." target="_blank" rel="noopener">◉ &nbsp; Chat with us on WhatsApp</a>
+      <p class="anha-contact-note">WhatsApp contact number will be connected to this button.</p>
+    </section>
+    <footer class="anha-footer">
+      <p>ANHA GOOO · Thoughtful digital experiences</p>
+      <button class="anha-end" id="end-experience" type="button">End experience</button>
+    </footer>
+  </div>
+</section>
+
 <script>
 (()=>{
   const scene=document.getElementById('gift-scene');
@@ -504,6 +595,18 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
     const dateLabel=new Date(year,month-1,day).toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
     const timeLabel=new Date('1970-01-01T'+document.getElementById('chosen-time').value+':00').toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
     dateConfirmation.textContent='Lovely choice — '+dateLabel+' at '+timeLabel+'. ✨';
+    document.getElementById('date-continue').style.display='block';
+  });
+  const anhaPage=document.getElementById('anha-page');
+  document.getElementById('date-continue').addEventListener('click',()=>{
+    dateChoicePage.classList.remove('active');
+    dateChoicePage.setAttribute('aria-hidden','true');
+    anhaPage.classList.add('active');
+    anhaPage.setAttribute('aria-hidden','false');
+    anhaPage.scrollTop=0;
+  });
+  document.getElementById('end-experience').addEventListener('click',()=>{
+    window.location.replace('about:blank');
   });
   const noButton=document.getElementById('invitation-no');
   function safeNoButtonPosition(event){
