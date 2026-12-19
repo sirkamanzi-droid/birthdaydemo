@@ -84,9 +84,8 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
 @media(prefers-reduced-motion:reduce){.reveal-kicker,.reveal-title,.reveal-subtitle,.memory-envelope-wrap{animation:none;opacity:1}#christmas-page::after{animation:none}.memory-envelope,#christmas-letter .letter-paper{transition:none}}
 
 /* Part 2: a scrollable Christmas memory page, layered after the original letter. */
-#part-two{position:fixed;inset:0;z-index:30;overflow-y:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 1s ease,visibility 1s ease;color:#fff4df;text-align:center;scrollbar-width:thin;scrollbar-color:#c9a56b #101710}
-#part-two.active{opacity:1;visibility:visible;pointer-events:auto}
-#part-two::before{position:fixed;z-index:0;background:linear-gradient(180deg,rgba(2,5,3,.35),rgba(2,5,3,.68) 70%,rgba(2,5,3,.88))}
+#part-two{position:fixed;inset:0;z-index:99999;display:none;overflow-y:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;pointer-events:none;background-color:#090b08;background-image:linear-gradient(180deg,rgba(2,5,3,.30),rgba(2,5,3,.60) 60%,rgba(2,5,3,.82)),url('/public/models/christmas/c008da4792f01ef06c3bbfa3d284a31c.jpg');background-position:center;background-size:cover;background-repeat:no-repeat;color:#fff4df;text-align:center;scrollbar-width:thin;scrollbar-color:#c9a56b #101710;transition:opacity .7s ease,visibility .7s ease}
+#part-two.active{display:block;opacity:1;visibility:visible;pointer-events:auto}
 .part-two-inner{position:relative;z-index:1;width:min(100% - 34px,900px);margin:0 auto;padding:calc(22px + env(safe-area-inset-top)) 0 calc(70px + env(safe-area-inset-bottom))}
 .part-two-top{display:flex;justify-content:flex-start;margin-bottom:38px}
 .part-two-back{border:1px solid rgba(239,215,173,.45);border-radius:99px;padding:10px 15px;background:rgba(6,17,11,.5);color:#f5dfb7;font:600 9px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;backdrop-filter:blur(9px)}
@@ -145,7 +144,15 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
     </div>
   </section>
 
-  <section id="part-two" class="experience-page" aria-label="Christmas memories" aria-hidden="true">
+
+
+  <button id="open-prompt" type="button">Tap anywhere to open your gift <span>✦</span></button>
+  <div id="status" role="status" aria-live="polite"></div>
+  <div id="gift-light" aria-hidden="true"></div>
+  <canvas id="magic-transition" aria-hidden="true"></canvas>
+</main>
+
+  <section id="part-two"  aria-label="Christmas memories" aria-hidden="true">
     <div class="part-two-inner">
       <div class="part-two-top"><button class="part-two-back" id="part-two-back" type="button">← Back to the letter</button></div>
       <p class="part-two-kicker">A few moments to keep</p>
@@ -187,11 +194,6 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
     </div>
   </section>
 
-  <button id="open-prompt" type="button">Tap anywhere to open your gift <span>✦</span></button>
-  <div id="status" role="status" aria-live="polite"></div>
-  <div id="gift-light" aria-hidden="true"></div>
-  <canvas id="magic-transition" aria-hidden="true"></canvas>
-</main>
 <script>
 (()=>{
   const scene=document.getElementById('gift-scene');
@@ -331,15 +333,15 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
   function showPartTwo(){
     letter.classList.remove('open');
     letter.setAttribute('aria-hidden','true');
-    window.setTimeout(()=>{
-      partTwo.classList.add('active');
-      partTwo.setAttribute('aria-hidden','false');
-      partTwo.scrollTop=0;
-    },420);
+    partTwo.classList.add('active');
+    partTwo.setAttribute('aria-hidden','false');
+    partTwo.scrollTop=0;
+    document.body.style.overflow='hidden';
   }
   function hidePartTwo(){
     partTwo.classList.remove('active');
     partTwo.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
     window.setTimeout(()=>{
       letter.classList.add('open');
       letter.setAttribute('aria-hidden','false');
