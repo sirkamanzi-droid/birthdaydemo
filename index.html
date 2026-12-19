@@ -9,7 +9,7 @@
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:#f7e6c2;font-family:Georgia,serif}
-:root{--christmas-scene-background:url('/models/christmas/c008da4792f01ef06c3bbfa3d284a31c.jpg')}
+:root{--christmas-scene-background:url('/public/models/christmas/c008da4792f01ef06c3bbfa3d284a31c.jpg')}
 /* Shared visual system for every scene/page after the intro. Reuse .experience-page on each new page. */
 .experience-page{position:absolute;inset:0;overflow:hidden;background-color:#090b08;background-image:var(--christmas-scene-background);background-position:center;background-size:cover;background-repeat:no-repeat}
 .experience-page::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(2,5,3,.24),rgba(2,5,3,.48) 55%,rgba(2,5,3,.78)),radial-gradient(ellipse at 50% 55%,transparent 20%,rgba(0,0,0,.38) 100%)}
@@ -86,7 +86,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
 </head>
 <body>
 <main id="gift-scene" aria-label="Your Christmas gift">
-  <video id="gift-video" playsinline preload="auto" aria-label="Christmas gift opening video" src="/models/christmas/Enchanted%20Christmas%20Gift.mp4" muted></video>
+  <video id="gift-video" playsinline preload="auto" aria-label="Christmas gift opening video" src="/public/models/christmas/Enchanted%20Christmas%20Gift.mp4" muted></video>
   <div class="shade" aria-hidden="true"></div>
   <section id="christmas-page" class="experience-page" aria-label="The Christmas scene">
     <div class="reveal-content">
