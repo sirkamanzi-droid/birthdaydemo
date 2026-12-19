@@ -82,6 +82,40 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
 @keyframes reveal-rise{from{opacity:0;transform:translateY(17px)}to{opacity:1;transform:translateY(0)}}
 @keyframes reveal-snow-drift{from{transform:translate3d(0,-2%,0)}to{transform:translate3d(-3%,5%,0)}}
 @media(prefers-reduced-motion:reduce){.reveal-kicker,.reveal-title,.reveal-subtitle,.memory-envelope-wrap{animation:none;opacity:1}#christmas-page::after{animation:none}.memory-envelope,#christmas-letter .letter-paper{transition:none}}
+
+/* Part 2: a scrollable Christmas memory page, layered after the original letter. */
+#part-two{position:fixed;inset:0;z-index:30;overflow-y:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 1s ease,visibility 1s ease;color:#fff4df;text-align:center;scrollbar-width:thin;scrollbar-color:#c9a56b #101710}
+#part-two.active{opacity:1;visibility:visible;pointer-events:auto}
+#part-two::before{position:fixed;z-index:0;background:linear-gradient(180deg,rgba(2,5,3,.35),rgba(2,5,3,.68) 70%,rgba(2,5,3,.88))}
+.part-two-inner{position:relative;z-index:1;width:min(100% - 34px,900px);margin:0 auto;padding:calc(22px + env(safe-area-inset-top)) 0 calc(70px + env(safe-area-inset-bottom))}
+.part-two-top{display:flex;justify-content:flex-start;margin-bottom:38px}
+.part-two-back{border:1px solid rgba(239,215,173,.45);border-radius:99px;padding:10px 15px;background:rgba(6,17,11,.5);color:#f5dfb7;font:600 9px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;backdrop-filter:blur(9px)}
+.part-two-kicker{margin:0 0 13px;color:#e6c58a;font:600 9px Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase}
+.part-two-title{margin:0;color:#fff3d8;font:400 clamp(36px,8vw,68px)/1.05 Georgia,serif;text-shadow:0 5px 32px #000b}
+.part-two-intro{max-width:530px;margin:18px auto 34px;color:#f0e2c9;font:400 15px/1.85 Georgia,serif}
+.part-two-feature{position:relative;width:min(100%,650px);margin:0 auto 52px;padding:12px;border:1px solid rgba(231,199,143,.58);background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.035));box-shadow:0 25px 70px #0008;backdrop-filter:blur(8px)}
+.part-two-feature img{display:block;width:100%;max-height:460px;aspect-ratio:4/3;object-fit:cover;background:#14251a}
+.part-two-photo-caption{padding:16px 10px 10px;color:#f2dfbd;font:italic 16px/1.5 Georgia,serif}
+.part-two-divider{display:flex;align-items:center;gap:14px;justify-content:center;margin:0 auto 18px;color:#d8b878;font:16px Georgia,serif}
+.part-two-divider::before,.part-two-divider::after{content:"";width:52px;height:1px;background:linear-gradient(90deg,transparent,#d8b878)}
+.part-two-divider::after{transform:rotate(180deg)}
+.part-two-section-title{margin:0 0 9px;color:#fff1d5;font:400 clamp(27px,6vw,42px)/1.15 Georgia,serif}
+.part-two-section-copy{margin:0 auto 25px;max-width:460px;color:#e8d9bf;font:13px/1.7 Georgia,serif}
+.memory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;text-align:left}
+.memory-card{min-width:0;padding:9px;border:1px solid rgba(235,207,159,.42);background:rgba(8,20,13,.56);box-shadow:0 15px 38px #0005;backdrop-filter:blur(7px)}
+.memory-card:first-child{grid-column:1/-1}
+.memory-card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#1b2c20}
+.memory-card:first-child img{aspect-ratio:16/8}
+.memory-card-label{margin:11px 4px 3px;color:#f2dfbd;font:italic 14px/1.45 Georgia,serif}
+.memory-card-note{margin:0 4px 5px;color:#cbb995;font:9px/1.5 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.memory-placeholder{display:grid;place-items:center;aspect-ratio:16/10;background:radial-gradient(circle at 50% 45%,rgba(197,154,91,.22),transparent 55%),linear-gradient(145deg,#1c3527,#0b1710);color:#e5c58c;font:28px Georgia,serif}
+.part-two-closing{margin:55px auto 0;max-width:570px;padding:28px 18px 0;border-top:1px solid rgba(225,193,137,.3)}
+.part-two-closing p{margin:0;color:#fff0d3;font:italic clamp(19px,4.8vw,26px)/1.6 Georgia,serif}
+.part-two-greeting{margin:17px 0 0!important;color:#dfbd7d!important;font:600 9px Arial,sans-serif!important;letter-spacing:.25em;text-transform:uppercase}
+@media(min-width:650px){.memory-grid{gap:18px}.part-two-inner{padding-top:34px}.part-two-top{margin-bottom:55px}}
+@media(max-width:420px){.memory-grid{gap:9px}.memory-card{padding:7px}.part-two-feature{padding:8px}}
+@media(prefers-reduced-motion:reduce){#part-two{transition:none}}
+
 </style>
 </head>
 <body>
@@ -110,6 +144,49 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
       </article>
     </div>
   </section>
+
+  <section id="part-two" class="experience-page" aria-label="Christmas memories" aria-hidden="true">
+    <div class="part-two-inner">
+      <div class="part-two-top"><button class="part-two-back" id="part-two-back" type="button">← Back to the letter</button></div>
+      <p class="part-two-kicker">A few moments to keep</p>
+      <h2 class="part-two-title">The magic is<br>in the moments.</h2>
+      <p class="part-two-intro">Christmas is made of little things — the smiles, the surprises, the people who make ordinary days feel special. Here’s a little space for those memories.</p>
+
+      <figure class="part-two-feature">
+        <img src="/public/models/christmas/e907bf2926be1f266a9b32a35c47bd95.jpg" alt="A special Christmas moment">
+        <figcaption class="part-two-photo-caption">One beautiful moment, worth remembering.</figcaption>
+      </figure>
+
+      <div class="part-two-divider" aria-hidden="true">✦</div>
+      <p class="part-two-kicker">Little things. Big memories.</p>
+      <h3 class="part-two-section-title">Photo moments</h3>
+      <p class="part-two-section-copy">The snapshots, the laughter, and the moments you wish could last a little longer.</p>
+
+      <div class="memory-grid">
+        <article class="memory-card">
+          <img src="/public/models/christmas/e907bf2926be1f266a9b32a35c47bd95.jpg" alt="A Christmas memory">
+          <p class="memory-card-label">A moment to remember</p>
+          <p class="memory-card-note">A little piece of the season</p>
+        </article>
+        <article class="memory-card">
+          <div class="memory-placeholder" aria-hidden="true">✧</div>
+          <p class="memory-card-label">The little things</p>
+          <p class="memory-card-note">The moments that matter</p>
+        </article>
+        <article class="memory-card">
+          <div class="memory-placeholder" aria-hidden="true">❄</div>
+          <p class="memory-card-label">A Christmas to keep</p>
+          <p class="memory-card-note">More memories, more magic</p>
+        </article>
+      </div>
+
+      <div class="part-two-closing">
+        <p>“May this Christmas leave you with a heart full of joy, a camera roll full of memories, and a year ahead full of beautiful beginnings.”</p>
+        <p class="part-two-greeting">Merry Christmas ✦</p>
+      </div>
+    </div>
+  </section>
+
   <button id="open-prompt" type="button">Tap anywhere to open your gift <span>✦</span></button>
   <div id="status" role="status" aria-live="polite"></div>
   <div id="gift-light" aria-hidden="true"></div>
@@ -248,24 +325,36 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
     letter.setAttribute('aria-hidden','false');
     closeLetter.focus();
   });
-  closeLetter.addEventListener('click',()=>{
+
+  const partTwo=document.getElementById('part-two');
+  const backToLetter=document.getElementById('part-two-back');
+  function showPartTwo(){
     letter.classList.remove('open');
     letter.setAttribute('aria-hidden','true');
-    openLetter.focus();
-  });
+    window.setTimeout(()=>{
+      partTwo.classList.add('active');
+      partTwo.setAttribute('aria-hidden','false');
+      partTwo.scrollTop=0;
+    },420);
+  }
+  function hidePartTwo(){
+    partTwo.classList.remove('active');
+    partTwo.setAttribute('aria-hidden','true');
+    window.setTimeout(()=>{
+      letter.classList.add('open');
+      letter.setAttribute('aria-hidden','false');
+      closeLetter.focus();
+    },420);
+  }
+  closeLetter.addEventListener('click',showPartTwo);
+  backToLetter.addEventListener('click',hidePartTwo);
+
   letter.addEventListener('click',(event)=>{
-    if(event.target===letter){
-      letter.classList.remove('open');
-      letter.setAttribute('aria-hidden','true');
-      openLetter.focus();
-    }
+    if(event.target===letter)showPartTwo();
   });
   document.addEventListener('keydown',(event)=>{
-    if(event.key==='Escape'&&letter.classList.contains('open')){
-      letter.classList.remove('open');
-      letter.setAttribute('aria-hidden','true');
-      openLetter.focus();
-    }
+    if(event.key==='Escape'&&letter.classList.contains('open'))showPartTwo();
+    else if(event.key==='Escape'&&partTwo.classList.contains('active'))hidePartTwo();
   });
   scene.addEventListener('click',openGift);
   // Begin the light transition about seven seconds before the video ends.
