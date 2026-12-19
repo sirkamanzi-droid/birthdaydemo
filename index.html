@@ -86,11 +86,12 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
 /* Final scene: lightweight still image, replacing the 3D viewer. */
 #part-two{position:fixed;inset:0;z-index:99999;display:none;place-items:center;overflow:hidden;opacity:0;visibility:hidden;pointer-events:none;background-color:#090b08;background-image:linear-gradient(180deg,rgba(2,5,3,.16),rgba(2,5,3,.38) 65%,rgba(2,5,3,.52)),url('/public/models/christmas/c008da4792f01ef06c3bbfa3d284a31c.jpg');background-position:center;background-size:cover;background-repeat:no-repeat;color:#fff4df;text-align:center;transition:opacity .9s ease,visibility .9s ease}
 #part-two.active{display:grid;opacity:1;visibility:visible;pointer-events:auto}
-.scrapbook-scene{position:relative;z-index:1;width:100%;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.5vh,22px);padding:24px 16px calc(24px + env(safe-area-inset-bottom))}
+.scrapbook-scene{position:relative;z-index:1;width:100%;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2vh,17px);padding:34px 16px calc(34px + env(safe-area-inset-bottom))}
 .scrapbook-intro{margin:0;color:#f3dfbb;font:600 9px/1.5 Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase;text-shadow:0 2px 16px #000}
-.scrapbook-message{margin:0;color:#fff4df;font:400 clamp(23px,6vw,36px)/1.2 Georgia,serif;text-shadow:0 3px 22px #000b;letter-spacing:.01em}
-#book-stage{position:relative;top:10px;width:min(88vw,560px);height:min(74svh,660px);display:grid;place-items:center;animation:book-shake 1s ease-in-out .8s both}
+.scrapbook-message{margin:clamp(22px,4vh,42px) 0 0;color:#fff4df;font:400 clamp(23px,5.7vw,34px)/1.2 Georgia,serif;text-shadow:0 3px 22px #000b;letter-spacing:.01em;max-width:92%;}
+#book-stage{position:relative;top:0;width:min(76vw,450px);height:min(56svh,500px);display:grid;place-items:center;animation:book-shake 1s ease-in-out .8s both}
 #book-image{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 22px 35px rgba(0,0,0,.55));animation:book-arrive .8s cubic-bezier(.2,.75,.2,1) both}
+.album-instruction{margin:0;color:#f3dfbb;font:600 10px/1.5 Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-shadow:0 2px 16px #000;opacity:.95}
 @keyframes book-arrive{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes book-shake{0%,100%{transform:translateX(0) rotate(0)}12%{transform:translateX(-5px) rotate(-1deg)}24%{transform:translateX(5px) rotate(1deg)}36%{transform:translateX(-4px) rotate(-.8deg)}48%{transform:translateX(4px) rotate(.8deg)}60%{transform:translateX(-3px) rotate(-.5deg)}72%{transform:translateX(3px) rotate(.5deg)}84%{transform:translateX(-1px) rotate(-.2deg)}}
 @media(max-width:600px){#book-stage{width:94vw;height:70svh}}
@@ -145,10 +146,11 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
   <section id="part-two" aria-label="A Christmas scrapbook" aria-hidden="true">
     <div class="scrapbook-scene">
       <p class="scrapbook-intro">A little something to keep</p>
-      <h1 class="scrapbook-message">Your little Christmas story awaits</h1>
+      <h1 class="scrapbook-message">Every page holds a memory.</h1>
       <div id="book-stage" aria-label="The book you added">
         <img id="book-image" src="/public/models/christmas/1000072983.png" alt="A red Christmas memory book">
       </div>
+      <p class="album-instruction">Tap the album to explore</p>
     </div>
   </section>
 
