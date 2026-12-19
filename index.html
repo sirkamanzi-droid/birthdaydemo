@@ -97,10 +97,16 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
 #album-transition.active{opacity:1;visibility:visible}
 #album-transition.active::before{opacity:1;animation:gold-dust-bloom 1.8s ease both}
 @keyframes gold-dust-bloom{0%{transform:scale(.65);opacity:0}35%{opacity:1}100%{transform:scale(1.35);opacity:0}}
-#paper-memory-page{position:fixed;inset:0;z-index:100001;display:grid;place-items:center;padding:18px 14px;background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.45),transparent 70%),repeating-linear-gradient(0deg,rgba(128,91,49,.035) 0 1px,transparent 1px 5px),linear-gradient(135deg,#ead9b8,#f8efd9 48%,#e5d0aa);color:#4a3425;opacity:0;visibility:hidden;transform:scale(1.025);transition:opacity .85s ease,transform .85s ease,visibility .85s}
+#paper-memory-page{position:fixed;inset:0;z-index:100001;display:grid;place-items:center;padding:18px 14px;background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.45),transparent 70%),repeating-linear-gradient(0deg,rgba(128,91,49,.035) 0 1px,transparent 1px 5px),linear-gradient(135deg,#ead9b8,#f8efd9 48%,#e5d0aa);color:#4a3425;opacity:0;visibility:hidden;transform:scale(1.025);transition:opacity .85s ease,transform .85s ease,visibility .85s;perspective:1800px}
 #paper-memory-page.active{opacity:1;visibility:visible;transform:scale(1)}
-.paper-sheet{position:relative;width:min(100%,560px);height:min(88svh,760px);overflow:hidden;border:1px solid rgba(126,91,52,.24);background:linear-gradient(145deg,rgba(255,255,255,.42),transparent 38%),#f5ead2;box-shadow:0 18px 55px rgba(45,29,13,.22),inset 0 0 45px rgba(155,112,60,.08);}
+.paper-book{position:relative;width:min(100%,560px);height:min(88svh,760px);perspective:1800px;transform-style:preserve-3d;filter:drop-shadow(0 18px 28px rgba(45,29,13,.24))}
+.paper-sheet{position:absolute;inset:0;overflow:hidden;border:1px solid rgba(126,91,52,.24);background:linear-gradient(145deg,rgba(255,255,255,.42),transparent 38%),#f5ead2;box-shadow:inset 0 0 45px rgba(155,112,60,.08);transform-origin:left center;backface-visibility:hidden;transition:transform 1.05s cubic-bezier(.68,-.05,.25,1.02);cursor:pointer}
 .paper-sheet::before{content:"";position:absolute;inset:12px;border:1px solid rgba(156,117,70,.18);pointer-events:none}
+.paper-sheet.turned{transform:rotateY(-180deg)}
+.paper-sheet:nth-child(1){z-index:3}.paper-sheet:nth-child(2){z-index:2}.paper-sheet:nth-child(3){z-index:1}
+.paper-sheet:nth-child(2),.paper-sheet:nth-child(3){background:linear-gradient(145deg,#f9f0dc,#efe0c3 55%,#f6ead2)}
+.paper-page-number{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#a38a66;font:10px Arial,sans-serif;letter-spacing:.18em}
+.paper-turn-hint{position:absolute;bottom:calc(3px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);color:#70523d;font:600 9px Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;white-space:nowrap;opacity:.8}
 .photo-frame{position:absolute;width:31%;height:24%;padding:7px 7px 25px;background:#fffdf6;border:1px solid #d7c7aa;box-shadow:0 7px 16px rgba(69,48,25,.2);display:flex;align-items:center;justify-content:center;color:#8b7659;font:600 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
 .photo-frame::before{content:"✦";position:absolute;top:7px;right:9px;color:#c5a56d;font-size:10px}
 .photo-frame span{display:grid;place-items:center;width:100%;height:100%;border:1px dashed rgba(151,119,77,.45);background:linear-gradient(145deg,#e9dfca,#f4eddf)}
@@ -178,13 +184,27 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
 
   <div id="album-transition" aria-hidden="true"></div>
   <section id="paper-memory-page" aria-label="Memory album page" aria-hidden="true">
-    <div class="paper-sheet">
-      <div class="photo-frame photo-one"><span>Photo 1</span></div>
-      <div class="photo-frame photo-two"><span>Photo 2</span></div>
-      <div class="paper-heart"><div class="heart-symbol">♥</div><p>A little collection of moments, made special by you.</p></div>
-      <div class="photo-frame photo-three"><span>Photo 3</span></div>
-      <div class="photo-frame photo-four"><span>Photo 4</span></div>
+    <div class="paper-book" id="paper-book">
+      <article class="paper-sheet" data-page="1" aria-label="Memory page one. Tap to turn the page.">
+        <div class="photo-frame photo-one"><span>Photo 1</span></div><div class="photo-frame photo-two"><span>Photo 2</span></div>
+        <div class="paper-heart"><div class="heart-symbol">♥</div><p>A little collection of moments, made special by you.</p></div>
+        <div class="photo-frame photo-three"><span>Photo 3</span></div><div class="photo-frame photo-four"><span>Photo 4</span></div>
+        <div class="paper-page-number">01 / 03</div>
+      </article>
+      <article class="paper-sheet" data-page="2" aria-label="Memory page two. Tap to turn the page.">
+        <div class="photo-frame photo-one"><span>Photo 5</span></div><div class="photo-frame photo-two"><span>Photo 6</span></div>
+        <div class="paper-heart"><div class="heart-symbol">♥</div><p>The little things become the sweetest memories.</p></div>
+        <div class="photo-frame photo-three"><span>Photo 7</span></div><div class="photo-frame photo-four"><span>Photo 8</span></div>
+        <div class="paper-page-number">02 / 03</div>
+      </article>
+      <article class="paper-sheet" data-page="3" aria-label="Memory page three. Final page.">
+        <div class="photo-frame photo-one"><span>Photo 9</span></div><div class="photo-frame photo-two"><span>Photo 10</span></div>
+        <div class="paper-heart"><div class="heart-symbol">♥</div><p>Some moments deserve a place in the heart forever.</p></div>
+        <div class="photo-frame photo-three"><span>Photo 11</span></div><div class="photo-frame photo-four"><span>Photo 12</span></div>
+        <div class="paper-page-number">03 / 03</div>
+      </article>
     </div>
+    <p class="paper-turn-hint" id="paper-turn-hint">Tap the page to turn</p>
   </section>
 
 
@@ -355,6 +375,17 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
   const exploreAlbum=document.getElementById('explore-album');
   const albumTransition=document.getElementById('album-transition');
   const paperMemoryPage=document.getElementById('paper-memory-page');
+  const paperSheets=Array.from(document.querySelectorAll('.paper-sheet'));
+  const paperTurnHint=document.getElementById('paper-turn-hint');
+  let currentPaperPage=0;
+  paperSheets.forEach((sheet,index)=>{
+    sheet.addEventListener('click',()=>{
+      if(index!==currentPaperPage||currentPaperPage>=paperSheets.length-1)return;
+      sheet.classList.add('turned');
+      currentPaperPage++;
+      if(currentPaperPage===paperSheets.length-1)paperTurnHint.textContent='Final page';
+    });
+  });
   exploreAlbum.addEventListener('click',()=>{
     if(exploreAlbum.disabled)return;
     exploreAlbum.disabled=true;
