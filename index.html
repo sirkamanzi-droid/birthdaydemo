@@ -141,6 +141,23 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
 .letter-signoff{font:italic 19px "Segoe Print","Bradley Hand","Comic Sans MS",cursive;color:#705638}
 .letter-close{border:1px solid #a98655;background:rgba(255,250,235,.55)}
 #ask-out-page{position:fixed;inset:0;z-index:100004;display:flex;align-items:center;justify-content:center;padding:24px 22px;overflow:hidden;text-align:center;color:#24352d;background:radial-gradient(ellipse at 50% 0%,#fff 0%,#f8fcff 48%,#e8f2f7 100%);opacity:0;visibility:hidden;pointer-events:none;transform:scale(1.025);transition:opacity .9s ease,transform .9s ease,visibility .9s}#ask-out-page.active{opacity:1;visibility:visible;pointer-events:auto;transform:scale(1)}#ask-out-page::before{content:"";position:absolute;inset:-20%;pointer-events:none;opacity:.72;background-image:radial-gradient(3px 3px at 12% 18%,#fff 55%,transparent 70%),radial-gradient(2px 2px at 72% 24%,#c7dce8 55%,transparent 70%),radial-gradient(2.5px 2.5px at 42% 68%,#fff 55%,transparent 70%),radial-gradient(1.5px 1.5px at 88% 82%,#c7dce8 55%,transparent 70%);background-size:190px 190px,240px 240px,210px 210px,170px 170px;animation:invitation-snow 18s linear infinite}#ask-out-page::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 40%,rgba(176,201,214,.18) 100%)}.invitation-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;width:min(100%,520px);gap:clamp(12px,2.4vh,22px)}.invitation-photo{display:block;width:min(58vw,230px);height:clamp(145px,27vh,230px);object-fit:contain;filter:drop-shadow(0 14px 18px rgba(52,77,87,.2));animation:invitation-photo-arrive 1s cubic-bezier(.2,.75,.2,1) both}.invitation-kicker{margin:0;color:#8c9eaa;font:600 9px/1.5 Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase}.invitation-question{margin:0;color:#243d32;font:400 clamp(31px,8.2vw,55px)/1.13 Georgia,serif;letter-spacing:-.035em;text-shadow:0 2px 0 #fff;animation:invitation-type-sway 5s ease-in-out infinite;transform-origin:center}.invitation-actions{display:flex;justify-content:center;gap:14px;width:100%;margin-top:8px}.invitation-choice{min-width:116px;padding:14px 28px;border-radius:999px;font:600 12px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:transform .2s ease}.invitation-choice:active{transform:scale(.96)}.invitation-yes{border:1px solid #294d3b;background:linear-gradient(145deg,#315d46,#183b2a);color:#fff9eb;box-shadow:0 9px 24px rgba(34,72,51,.2)}.invitation-no{position:fixed;z-index:8;left:50%;top:70%;border:1px solid #a9bac2;background:rgba(255,255,255,.82);color:#536773;box-shadow:0 8px 20px rgba(65,91,104,.14);touch-action:manipulation;will-change:left,top;transition:left .22s cubic-bezier(.2,.75,.2,1),top .22s cubic-bezier(.2,.75,.2,1),transform .2s ease}.invitation-response{min-height:24px;margin:2px 0 0;color:#496c59;font:italic 16px/1.5 Georgia,serif}@keyframes invitation-snow{from{transform:translate3d(0,-2%,0)}to{transform:translate3d(-2%,5%,0)}}@keyframes invitation-photo-arrive{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes invitation-type-sway{0%,100%{transform:perspective(700px) rotateY(-5deg) rotateZ(-.5deg)}50%{transform:perspective(700px) rotateY(5deg) rotateZ(.5deg)}}@media(max-height:620px){.invitation-photo{height:clamp(105px,22vh,155px)}.invitation-content{gap:10px}}@media(prefers-reduced-motion:reduce){#ask-out-page::before,.invitation-photo,.invitation-question{animation:none}}
+#date-choice-page{position:fixed;inset:0;z-index:100005;display:flex;align-items:center;justify-content:center;padding:24px 22px;overflow-y:auto;text-align:center;color:#24352d;background:radial-gradient(ellipse at 50% 0%,#fff 0%,#f8fcff 48%,#e8f2f7 100%);opacity:0;visibility:hidden;pointer-events:none;transform:scale(1.025);transition:opacity .9s ease,transform .9s ease,visibility .9s}
+#date-choice-page.active{opacity:1;visibility:visible;pointer-events:auto;transform:scale(1)}
+#date-choice-page::before{content:"";position:fixed;inset:-20%;pointer-events:none;opacity:.72;background-image:radial-gradient(3px 3px at 12% 18%,#fff 55%,transparent 70%),radial-gradient(2px 2px at 72% 24%,#c7dce8 55%,transparent 70%),radial-gradient(2.5px 2.5px at 42% 68%,#fff 55%,transparent 70%),radial-gradient(1.5px 1.5px at 88% 82%,#c7dce8 55%,transparent 70%);background-size:190px 190px,240px 240px,210px 210px,170px 170px;animation:invitation-snow 18s linear infinite}
+.date-choice-content{position:relative;z-index:1;width:min(100%,460px);display:flex;flex-direction:column;align-items:center;gap:clamp(13px,2.5vh,21px);padding:20px 0}
+.date-choice-sparkle{margin:0;color:#a5b6bf;font:24px Georgia,serif;letter-spacing:.5em}
+.date-choice-title{margin:0;color:#243d32;font:400 clamp(35px,9vw,56px)/1.1 Georgia,serif;letter-spacing:-.035em;animation:invitation-type-sway 6s ease-in-out infinite}
+.date-choice-subtitle{max-width:350px;margin:0;color:#70838d;font:400 14px/1.75 Georgia,serif}
+.date-choice-form{display:flex;flex-direction:column;gap:15px;width:100%;margin-top:7px;text-align:left}
+.date-choice-field{display:flex;flex-direction:column;gap:8px}
+.date-choice-field label{color:#71858e;font:600 9px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.date-choice-field input{width:100%;min-height:53px;padding:0 16px;border:1px solid #d4e0e5;border-radius:13px;outline:none;background:rgba(255,255,255,.82);color:#294438;font:16px Georgia,serif;box-shadow:0 7px 22px rgba(77,105,117,.06);color-scheme:light}
+.date-choice-field input:focus{border-color:#7f9e8d;box-shadow:0 0 0 3px rgba(91,133,108,.12)}
+.date-confirm-button{width:100%;margin-top:5px;padding:16px 22px;border:1px solid #294d3b;border-radius:999px;background:linear-gradient(145deg,#315d46,#183b2a);color:#fff9eb;font:600 11px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 9px 24px rgba(34,72,51,.2);cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
+.date-confirm-button:active{transform:scale(.98)}
+.date-confirmation{min-height:24px;margin:0;color:#496c59;font:italic 16px/1.5 Georgia,serif}
+@media(prefers-reduced-motion:reduce){#date-choice-page::before,.date-choice-title{animation:none}}
+
 </style>
 </head>
 <body>
@@ -220,6 +237,20 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
 
 
 <section id="ask-out-page" aria-label="Christmas invitation" aria-hidden="true"><div class="invitation-content"><img class="invitation-photo" src="/public/models/christmas/1000073000-Picsart-BackgroundRemover.jpg.png" alt="A special Christmas portrait"><p class="invitation-kicker">One little question</p><h1 class="invitation-question">Would you go out with me?</h1><div class="invitation-actions"><button class="invitation-choice invitation-yes" id="invitation-yes" type="button">Yes</button><button class="invitation-choice invitation-no" id="invitation-no" type="button">No</button></div><p class="invitation-response" id="invitation-response" role="status" aria-live="polite"></p></div></section>
+<section id="date-choice-page" aria-label="Choose a date and time" aria-hidden="true">
+  <div class="date-choice-content">
+    <p class="date-choice-sparkle" aria-hidden="true">✧ ❄ ✧</p>
+    <p class="invitation-kicker">The next little adventure</p>
+    <h1 class="date-choice-title">It's a date!</h1>
+    <p class="date-choice-subtitle">I'd love to spend some time with you. Pick the day and time that work best for you.</p>
+    <form class="date-choice-form" id="date-choice-form">
+      <div class="date-choice-field"><label for="chosen-date">Choose a date</label><input id="chosen-date" name="date" type="date" required></div>
+      <div class="date-choice-field"><label for="chosen-time">Choose a time</label><input id="chosen-time" name="time" type="time" required></div>
+      <button class="date-confirm-button" type="submit">Confirm date</button>
+    </form>
+    <p class="date-confirmation" id="date-confirmation" role="status" aria-live="polite"></p>
+  </div>
+</section>
 <script>
 (()=>{
   const scene=document.getElementById('gift-scene');
@@ -444,7 +475,27 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
   const oneLastButton=document.getElementById('one-last-button');
   const invitationResponse=document.getElementById('invitation-response');
   oneLastButton.addEventListener('click',()=>{oneLastPage.classList.remove('active');oneLastPage.setAttribute('aria-hidden','true');askOutPage.classList.add('active');askOutPage.setAttribute('aria-hidden','false');});
-  document.getElementById('invitation-yes').addEventListener('click',()=>{invitationResponse.textContent='Yay! That makes this Christmas even more special. ✨';});
+  const dateChoicePage=document.getElementById('date-choice-page');
+  const chosenDate=document.getElementById('chosen-date');
+  const dateChoiceForm=document.getElementById('date-choice-form');
+  const dateConfirmation=document.getElementById('date-confirmation');
+  document.getElementById('invitation-yes').addEventListener('click',()=>{
+    askOutPage.classList.remove('active');
+    askOutPage.setAttribute('aria-hidden','true');
+    dateChoicePage.classList.add('active');
+    dateChoicePage.setAttribute('aria-hidden','false');
+    const now=new Date();
+    const localToday=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+    chosenDate.min=localToday;
+  });
+  dateChoiceForm.addEventListener('submit',(event)=>{
+    event.preventDefault();
+    if(!dateChoiceForm.reportValidity())return;
+    const [year,month,day]=chosenDate.value.split('-').map(Number);
+    const dateLabel=new Date(year,month-1,day).toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+    const timeLabel=new Date('1970-01-01T'+document.getElementById('chosen-time').value+':00').toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
+    dateConfirmation.textContent='Lovely choice — '+dateLabel+' at '+timeLabel+'. ✨';
+  });
   const noButton=document.getElementById('invitation-no');
   function placeNoButton(){
     const rect=noButton.getBoundingClientRect();
