@@ -104,6 +104,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
 .letter-signoff{font:italic 19px "Segoe Print","Bradley Hand","Comic Sans MS",cursive;color:#705638}
 .letter-close{border:1px solid #a98655;background:rgba(255,250,235,.55)}
 </style>
+  <link rel="preload" href="/models/christmas/arunangshubanerjee-red-book-2062.glb" as="fetch" crossorigin="anonymous">
 </head>
 <body>
 <audio id="christmas-music" preload="auto" loop playsinline src="/public/models/christmas/florews-for-christmas-175793.mp3"></audio>
@@ -146,7 +147,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
       <p class="scrapbook-intro">A little something to keep</p>
       <div id="book-stage" aria-label="The book you added">
         <canvas id="book-canvas" aria-label="Three-dimensional red book"></canvas>
-        <p id="book-loading">Preparing your book…</p>
+        <p id="book-loading" aria-live="polite"></p>
       </div>
     </div>
   </section>
@@ -164,16 +165,16 @@ try{
  const key=new THREE.DirectionalLight(0xffe4b8,3.2);key.position.set(-4,7,6);scene.add(key);
  const fill=new THREE.DirectionalLight(0xffffff,1.35);fill.position.set(5,2,4);scene.add(fill);
  let book=null;
- new GLTFLoader().load('/public/models/christmas/arunangshubanerjee-red-book-2062.glb',g=>{
+ new GLTFLoader().load('/models/christmas/arunangshubanerjee-red-book-2062.glb',g=>{
    book=g.scene;const bounds=new THREE.Box3().setFromObject(book),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
    book.position.sub(center);book.scale.setScalar(4.15/Math.max(size.x,size.y,size.z,1));book.rotation.y=-.22;scene.add(book);
    const fitted=new THREE.Box3().setFromObject(book),s=fitted.getSize(new THREE.Vector3()),d=Math.max(s.x,s.y,s.z)*2.35;
    camera.position.set(d*.72,d*.42,d*1.55);camera.lookAt(0,0,0);loading.classList.add('hidden');
- },undefined,e=>{console.error('Book model failed to load',e);loading.textContent='The book model could not load';});
+ },undefined,e=>{console.error('Book model failed to load',e);loading.textContent='';});
  function resize(){const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
  new ResizeObserver(resize).observe(stage);resize();
  const clock=new THREE.Clock();function render(){requestAnimationFrame(render);if(book)book.position.y=Math.sin(clock.elapsedTime*.8)*.025;renderer.render(scene,camera);}render();
-}catch(e){console.error('3D book viewer failed',e);loading.textContent='The book could not be displayed';}
+}catch(e){console.error('3D book viewer failed',e);loading.textContent='';}
 </script>
 
 <script>
