@@ -223,9 +223,11 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
     catch(error){
       started=false;
       scene.classList.remove('playing');
-      status.textContent='Tap again to open your gift';
+      status.textContent='The video could not start. Opening your Christmas scene…';
       status.classList.add('visible');
-      prompt.focus();
+      // Keep the experience moving if a browser blocks or cannot load the video.
+      // Normal successful playback and its existing transition remain unchanged.
+      window.setTimeout(beginMagic,900);
     }
   }
   const letter=document.getElementById('christmas-letter');
@@ -266,8 +268,10 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
   });
   video.addEventListener('ended',beginMagic);
   video.addEventListener('error',()=>{
-    status.textContent='The Christmas video could not load. Please refresh and try again.';
+    status.textContent='The video could not load. Opening your Christmas scene…';
     status.classList.add('visible');
+    // A failed media request must not leave the next scene permanently hidden.
+    window.setTimeout(beginMagic,900);
   });
 })();
 </script>
