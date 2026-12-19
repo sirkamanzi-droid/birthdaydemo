@@ -91,7 +91,29 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
 .scrapbook-message{margin:4px 0 0;color:#fff4df;font:400 clamp(23px,5.7vw,34px)/1.2 Georgia,serif;text-shadow:0 3px 22px #000b;letter-spacing:.01em;max-width:92%;}
 #book-stage{position:relative;top:0;width:min(72vw,420px);height:min(49svh,450px);display:grid;place-items:center;animation:book-shake 1s ease-in-out .8s both}
 #book-image{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 22px 35px rgba(0,0,0,.55));animation:book-arrive .8s cubic-bezier(.2,.75,.2,1) both}
-.album-instruction{display:inline-flex;align-items:center;justify-content:center;margin:0;padding:12px 22px;border:1px solid rgba(232,201,141,.8);border-radius:999px;background:rgba(16,39,29,.82);color:#fff0cf;font:600 10px/1.2 Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;text-shadow:0 2px 12px #000;box-shadow:0 8px 24px #0007, inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(8px);}
+.album-instruction{display:inline-flex;align-items:center;justify-content:center;margin:0;padding:12px 22px;border:1px solid rgba(232,201,141,.8);border-radius:999px;background:rgba(16,39,29,.82);color:#fff0cf;font:600 10px/1.2 Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;text-shadow:0 2px 12px #000;box-shadow:0 8px 24px #0007, inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(8px);cursor:pointer}
+#album-transition{position:fixed;inset:0;z-index:100002;display:grid;place-items:center;pointer-events:none;background:#020302;opacity:0;visibility:hidden;transition:opacity .65s ease,visibility .65s}
+#album-transition::before{content:"";position:absolute;inset:-30%;opacity:0;background:radial-gradient(circle at 50% 50%,rgba(255,228,166,.95) 0 1px,transparent 3px),radial-gradient(circle at 25% 35%,rgba(237,185,91,.9) 0 2px,transparent 4px),radial-gradient(circle at 72% 62%,rgba(255,242,206,.9) 0 1px,transparent 3px),radial-gradient(circle at 65% 20%,rgba(221,167,76,.8) 0 2px,transparent 4px);background-size:90px 90px,130px 130px,110px 110px,160px 160px;transform:scale(.75);filter:drop-shadow(0 0 8px #e6b95f)}
+#album-transition.active{opacity:1;visibility:visible}
+#album-transition.active::before{opacity:1;animation:gold-dust-bloom 1.8s ease both}
+@keyframes gold-dust-bloom{0%{transform:scale(.65);opacity:0}35%{opacity:1}100%{transform:scale(1.35);opacity:0}}
+#paper-memory-page{position:fixed;inset:0;z-index:100001;display:grid;place-items:center;padding:18px 14px;background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.45),transparent 70%),repeating-linear-gradient(0deg,rgba(128,91,49,.035) 0 1px,transparent 1px 5px),linear-gradient(135deg,#ead9b8,#f8efd9 48%,#e5d0aa);color:#4a3425;opacity:0;visibility:hidden;transform:scale(1.025);transition:opacity .85s ease,transform .85s ease,visibility .85s}
+#paper-memory-page.active{opacity:1;visibility:visible;transform:scale(1)}
+.paper-sheet{position:relative;width:min(100%,560px);height:min(88svh,760px);overflow:hidden;border:1px solid rgba(126,91,52,.24);background:linear-gradient(145deg,rgba(255,255,255,.42),transparent 38%),#f5ead2;box-shadow:0 18px 55px rgba(45,29,13,.22),inset 0 0 45px rgba(155,112,60,.08);}
+.paper-sheet::before{content:"";position:absolute;inset:12px;border:1px solid rgba(156,117,70,.18);pointer-events:none}
+.photo-frame{position:absolute;width:31%;height:24%;padding:7px 7px 25px;background:#fffdf6;border:1px solid #d7c7aa;box-shadow:0 7px 16px rgba(69,48,25,.2);display:flex;align-items:center;justify-content:center;color:#8b7659;font:600 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.photo-frame::before{content:"✦";position:absolute;top:7px;right:9px;color:#c5a56d;font-size:10px}
+.photo-frame span{display:grid;place-items:center;width:100%;height:100%;border:1px dashed rgba(151,119,77,.45);background:linear-gradient(145deg,#e9dfca,#f4eddf)}
+.photo-one{top:7%;left:7%;transform:rotate(-7deg)}
+.photo-two{top:7%;right:7%;transform:rotate(6deg)}
+.photo-three{bottom:7%;left:7%;transform:rotate(5deg)}
+.photo-four{bottom:7%;right:7%;transform:rotate(-6deg)}
+.paper-heart{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;width:48%;text-align:center;color:#9b4b4a}
+.paper-heart .heart-symbol{font:clamp(48px,12vw,76px)/1 Georgia,serif;text-shadow:0 5px 12px rgba(139,58,57,.15);animation:heart-beat 2.2s ease-in-out infinite}
+.paper-heart p{margin:9px 0 0;color:#70523d;font:italic clamp(13px,3.5vw,17px)/1.55 Georgia,serif}
+@keyframes heart-beat{0%,100%{transform:scale(1)}8%{transform:scale(1.08)}16%{transform:scale(1)}24%{transform:scale(1.04)}32%{transform:scale(1)}}
+@media(max-width:430px){.paper-sheet{height:min(82svh,700px)}.photo-frame{width:34%;height:22%;padding:5px 5px 21px}.photo-one,.photo-two{top:8%}.photo-three,.photo-four{bottom:8%}.paper-heart{width:55%}}
+@media(prefers-reduced-motion:reduce){#album-transition,#paper-memory-page{transition:none}#album-transition.active::before,.paper-heart .heart-symbol{animation:none}}
 @keyframes book-arrive{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes book-shake{0%,100%{transform:translateX(0) rotate(0)}12%{transform:translateX(-5px) rotate(-1deg)}24%{transform:translateX(5px) rotate(1deg)}36%{transform:translateX(-4px) rotate(-.8deg)}48%{transform:translateX(4px) rotate(.8deg)}60%{transform:translateX(-3px) rotate(-.5deg)}72%{transform:translateX(3px) rotate(.5deg)}84%{transform:translateX(-1px) rotate(-.2deg)}}
 @media(max-width:600px){#book-stage{width:82vw;height:49svh}}
@@ -150,10 +172,20 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
       <div id="book-stage" aria-label="The book you added">
         <img id="book-image" src="/public/models/christmas/1000072983.png" alt="A red Christmas memory book">
       </div>
-      <p class="album-instruction">Tap the album to explore</p>
+      <button class="album-instruction" id="explore-album" type="button">Tap the album to explore</button>
     </div>
   </section>
 
+  <div id="album-transition" aria-hidden="true"></div>
+  <section id="paper-memory-page" aria-label="Memory album page" aria-hidden="true">
+    <div class="paper-sheet">
+      <div class="photo-frame photo-one"><span>Photo 1</span></div>
+      <div class="photo-frame photo-two"><span>Photo 2</span></div>
+      <div class="paper-heart"><div class="heart-symbol">♥</div><p>A little collection of moments, made special by you.</p></div>
+      <div class="photo-frame photo-three"><span>Photo 3</span></div>
+      <div class="photo-frame photo-four"><span>Photo 4</span></div>
+    </div>
+  </section>
 
 
 
@@ -319,6 +351,24 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
     document.body.style.overflow='hidden';
   }
   closeLetter.addEventListener('click',showPartTwo);
+
+  const exploreAlbum=document.getElementById('explore-album');
+  const albumTransition=document.getElementById('album-transition');
+  const paperMemoryPage=document.getElementById('paper-memory-page');
+  exploreAlbum.addEventListener('click',()=>{
+    if(exploreAlbum.disabled)return;
+    exploreAlbum.disabled=true;
+    albumTransition.classList.add('active');
+    partTwo.classList.remove('active');
+    window.setTimeout(()=>{
+      paperMemoryPage.classList.add('active');
+      paperMemoryPage.setAttribute('aria-hidden','false');
+    },1150);
+    window.setTimeout(()=>{
+      albumTransition.classList.remove('active');
+      exploreAlbum.disabled=false;
+    },2050);
+  });
 
   scene.addEventListener('click',openGift);
   // Begin the light transition about seven seconds before the video ends.
