@@ -40,12 +40,28 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
 @keyframes light-emerge{0%{clip-path:circle(0% at 50% 56%);opacity:0}12%{opacity:1}100%{clip-path:circle(150% at 50% 56%);opacity:1}}
 @keyframes light-reveal{0%{clip-path:circle(150% at 50% 56%);opacity:1}100%{clip-path:circle(0% at 50% 56%);opacity:0}}
 @media(prefers-reduced-motion:reduce){#gift-video,#magic-transition,#gift-light{transition:none;animation-duration:.01ms!important;animation-delay:0ms!important}}
+
+/* The second scene sits underneath the golden reveal. */
+#christmas-page{position:absolute;inset:0;z-index:2;display:grid;place-items:center;overflow:hidden;opacity:0;visibility:hidden;background:#090b08 url('/models/christmas/c008da4792f01ef06c3bbfa3d284a31c.jpg') center/cover no-repeat;transition:opacity 2.2s ease,visibility 2.2s}
+#christmas-page::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,5,3,.24),rgba(2,5,3,.48) 55%,rgba(2,5,3,.78)),radial-gradient(ellipse at 50% 55%,transparent 20%,rgba(0,0,0,.38) 100%)}
+#christmas-page .open-gift{position:relative;z-index:1;width:clamp(150px,28vw,230px);height:clamp(130px,24vw,190px);filter:drop-shadow(0 18px 35px rgba(0,0,0,.55));animation:gift-arrive 1.8s cubic-bezier(.2,.75,.25,1) both}
+.open-gift .gift-base{position:absolute;left:12%;right:12%;bottom:0;height:62%;background:linear-gradient(110deg,#8a5b2b,#e4c17a 45%,#9b6c36);border:1px solid #f4d99d;box-shadow:inset 0 0 25px #fff3}
+.open-gift .gift-ribbon{position:absolute;left:46%;top:38%;bottom:0;width:9%;background:linear-gradient(90deg,#fff0c2,#b88b4c,#f9e3ad)}
+.open-gift .gift-lid{position:absolute;left:8%;right:8%;top:21%;height:22%;transform:rotate(-13deg) translate(-9%,-40%);transform-origin:left bottom;background:linear-gradient(110deg,#f0d69b,#a8793e 75%);border:1px solid #f7e4b6;box-shadow:0 8px 20px #0005}
+.open-gift .gift-glow{position:absolute;left:27%;top:0;width:46%;height:58%;background:radial-gradient(ellipse,rgba(255,241,185,.95),rgba(255,196,91,.35) 42%,transparent 72%);filter:blur(8px);animation:gift-pulse 2.6s ease-in-out infinite alternate}
+#gift-scene.magic-complete #christmas-page{opacity:1;visibility:visible}
+#gift-scene.magic-complete::before{opacity:0}
+#gift-scene.magic-complete::after{opacity:1}
+@keyframes gift-arrive{from{opacity:0;transform:translateY(35px) scale(.88)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes gift-pulse{from{opacity:.65;transform:scale(.88)}to{opacity:1;transform:scale(1.13)}}
+
 </style>
 </head>
 <body>
 <main id="gift-scene" aria-label="Your Christmas gift">
-  <video id="gift-video" playsinline preload="auto" aria-label="Christmas gift opening video" src="/public/models/christmas/Enchanted%20Christmas%20Gift.mp4"></video>
+  <video id="gift-video" playsinline preload="auto" aria-label="Christmas gift opening video" src="/models/christmas/Enchanted%20Christmas%20Gift.mp4" muted autoplay></video>
   <div class="shade" aria-hidden="true"></div>
+  <section id="christmas-page" aria-label="The Christmas scene"><div class="open-gift" aria-hidden="true"><div class="gift-glow"></div><div class="gift-base"></div><div class="gift-ribbon"></div><div class="gift-lid"></div></div></section>
   <button id="open-prompt" type="button">Tap anywhere to open your gift <span>✦</span></button>
   <div id="status" role="status" aria-live="polite"></div>
   <div id="gift-light" aria-hidden="true"></div>
@@ -55,6 +71,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
 (()=>{
   const scene=document.getElementById('gift-scene');
   const video=document.getElementById('gift-video');
+  video.muted=true;video.defaultMuted=true;video.volume=0;
   const prompt=document.getElementById('open-prompt');
   const status=document.getElementById('status');
   const canvas=document.getElementById('magic-transition');
@@ -161,6 +178,13 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
     }
   }
   scene.addEventListener('click',openGift);
+  // Begin the light transition about seven seconds before the video ends.
+  video.addEventListener('timeupdate',()=>{
+    if(!magicStarted&&Number.isFinite(video.duration)&&video.duration>0){
+      const triggerAt=Math.max(.8,video.duration-7.2);
+      if(video.currentTime>=triggerAt)beginMagic();
+    }
+  });
   video.addEventListener('ended',beginMagic);
   video.addEventListener('error',()=>{
     status.textContent='The Christmas video could not load. Please refresh and try again.';
