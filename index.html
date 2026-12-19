@@ -9,7 +9,7 @@
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:#f7e6c2;font-family:Georgia,serif}
-:root{--christmas-scene-background:url('/public/models/christmas/c008da4792f01ef06c3bbfa3d284a31c.jpg')}
+:root{--christmas-scene-background:url('/models/christmas/c008da4792f01ef06c3bbfa3d284a31c.jpg')}
 /* Shared visual system for every scene/page after the intro. Reuse .experience-page on each new page. */
 .experience-page{position:absolute;inset:0;overflow:hidden;background-color:#090b08;background-image:var(--christmas-scene-background);background-position:center;background-size:cover;background-repeat:no-repeat}
 .experience-page::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(2,5,3,.24),rgba(2,5,3,.48) 55%,rgba(2,5,3,.78)),radial-gradient(ellipse at 50% 55%,transparent 20%,rgba(0,0,0,.38) 100%)}
@@ -86,7 +86,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
 </head>
 <body>
 <main id="gift-scene" aria-label="Your Christmas gift">
-  <video id="gift-video" playsinline preload="auto" aria-label="Christmas gift opening video" src="/public/models/christmas/Enchanted%20Christmas%20Gift.mp4" muted></video>
+  <video id="gift-video" playsinline preload="auto" aria-label="Christmas gift opening video" src="/models/christmas/Enchanted%20Christmas%20Gift.mp4" muted></video>
   <div class="shade" aria-hidden="true"></div>
   <section id="christmas-page" class="experience-page" aria-label="The Christmas scene">
     <div class="reveal-content">
@@ -124,7 +124,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
   const status=document.getElementById('status');
   const canvas=document.getElementById('magic-transition');
   const ctx=canvas.getContext('2d',{alpha:true});
-  let started=false,magicStarted=false,raf=0,particles=[],w=0,h=0,dpr=1,startTime=0;
+  let started=false,magicStarted=false,raf=0,particles=[],w=0,h=0,dpr=1,startTime=0,playbackWatchdog=0;
   const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function resize(){
@@ -214,20 +214,29 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
     startTime=performance.now();
     raf=requestAnimationFrame(animate);
   }
+  function videoFallback(message){
+    if(magicStarted)return;
+    window.clearTimeout(playbackWatchdog);
+    status.textContent=message;
+    status.classList.add('visible');
+    window.setTimeout(beginMagic,900);
+  }
   async function openGift(){
     if(started||magicStarted)return;
     started=true;
     scene.classList.add('playing');
     video.currentTime=0;
+    // A broken or stalled media request must never leave the visitor on a dead screen.
+    playbackWatchdog=window.setTimeout(()=>{
+      if(video.paused||video.readyState<2){
+        videoFallback('The film is taking too long to load. Revealing your Christmas moment…');
+      }
+    },15000);
     try{await video.play();}
     catch(error){
       started=false;
       scene.classList.remove('playing');
-      status.textContent='The video could not start. Opening your Christmas scene…';
-      status.classList.add('visible');
-      // Keep the experience moving if a browser blocks or cannot load the video.
-      // Normal successful playback and its existing transition remain unchanged.
-      window.setTimeout(beginMagic,900);
+      videoFallback('The film could not start. Revealing your Christmas moment…');
     }
   }
   const letter=document.getElementById('christmas-letter');
@@ -266,13 +275,15 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
       if(video.currentTime>=triggerAt)beginMagic();
     }
   });
-  video.addEventListener('ended',beginMagic);
-  video.addEventListener('error',()=>{
-    status.textContent='The video could not load. Opening your Christmas scene…';
-    status.classList.add('visible');
-    // A failed media request must not leave the next scene permanently hidden.
-    window.setTimeout(beginMagic,900);
+  video.addEventListener('playing',()=>window.clearTimeout(playbackWatchdog));
+  video.addEventListener('waiting',()=>{
+    window.clearTimeout(playbackWatchdog);
+    playbackWatchdog=window.setTimeout(()=>{
+      if(!magicStarted&&video.readyState<3)videoFallback('The film paused while loading. Revealing your Christmas moment…');
+    },12000);
   });
+  video.addEventListener('ended',beginMagic);
+  video.addEventListener('error',()=>videoFallback('The film could not load. Revealing your Christmas moment…'));
 })();
 </script>
 </body>
