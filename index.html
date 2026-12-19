@@ -332,7 +332,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
     <p class="date-choice-subtitle">I'd love to spend some time with you. Pick the day and time that work best for you.</p>
     <form class="date-choice-form" id="date-choice-form">
       <div class="date-choice-field"><label for="chosen-date">Choose a date</label><input id="chosen-date" name="date" type="date" required></div>
-      <div class="date-choice-field"><label for="chosen-time">Choose a time</label><input id="chosen-time" name="time" type="time" required></div>
+      <div class="date-choice-field"><label for="chosen-time">Choose a time (AM / PM)</label><input id="chosen-time" name="time" type="time" required></div>
       <button class="date-confirm-button" type="submit">Confirm date</button>
     </form>
     <p class="date-confirmation" id="date-confirmation" role="status" aria-live="polite"></p>
@@ -629,7 +629,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
     if(!dateChoiceForm.reportValidity())return;
     const [year,month,day]=chosenDate.value.split('-').map(Number);
     const dateLabel=new Date(year,month-1,day).toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
-    const timeLabel=new Date('1970-01-01T'+document.getElementById('chosen-time').value+':00').toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
+    const timeLabel=new Date('1970-01-01T'+document.getElementById('chosen-time').value+':00').toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit',hour12:true});
     dateConfirmation.textContent='Lovely choice — '+dateLabel+' at '+timeLabel+'. ✨';
     document.getElementById('date-continue').style.display='block';
   });
