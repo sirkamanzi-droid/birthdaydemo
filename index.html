@@ -208,6 +208,42 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
 @media(prefers-reduced-motion:reduce){#anha-page,.anha-deck-card{transition:none}}
 
 
+
+/* Moments page — image-led editorial redesign */
+#anha-page{position:fixed;inset:0;z-index:100006;overflow-y:auto;overscroll-behavior:contain;background:#fbfaf7;color:#171914;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .55s ease,visibility .55s ease;scrollbar-width:thin;scrollbar-color:#b6a88f #fbfaf7}
+#anha-page.active{opacity:1;visibility:visible;pointer-events:auto}
+.moments-wrap{width:min(100%,1040px);margin:0 auto;padding:0 24px 26px}
+.moments-hero{padding:clamp(48px,10vh,100px) 0 48px;border-bottom:1px solid #e8e4dc}
+.moments-eyebrow{margin:0 0 15px;color:#9b7950;font:700 9px/1.4 Arial,sans-serif;letter-spacing:.27em}
+.moments-title{margin:0;color:#171914;font:400 clamp(92px,22vw,220px)/.76 Georgia,'Times New Roman',serif;letter-spacing:-.095em}
+.moments-title span{color:#b78b54}
+.moments-lead{margin:25px 0 0;color:#6f6d65;font:italic 17px/1.5 Georgia,serif}
+.moments-gallery{padding:35px 0 20px}
+.moments-gallery-head{display:flex;justify-content:space-between;align-items:center;margin:0 0 17px;color:#898477;font:700 9px Arial,sans-serif;letter-spacing:.19em}
+.moments-gallery-head p{margin:0}
+.moments-gallery-head span{font-variant-numeric:tabular-nums}
+.moments-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.moment-card{position:relative;isolation:isolate;min-height:260px;aspect-ratio: .86;overflow:hidden;background:#ded8cd;border-radius:3px;color:#fff}
+.moment-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .8s}
+.moment-card:active img{transform:scale(1.035)}
+.moment-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,17,14,.02) 20%,rgba(15,17,14,.12) 48%,rgba(15,17,14,.78) 100%);z-index:1}
+.moment-copy{position:absolute;z-index:2;left:17px;right:14px;bottom:19px}
+.moment-copy small{display:block;margin-bottom:8px;color:#f1d5a7;font:700 8px Arial,sans-serif;letter-spacing:.2em}
+.moment-copy h2{margin:0;color:#fff;font:400 clamp(24px,5.6vw,38px)/1.03 Georgia,serif;letter-spacing:-.035em}
+.moment-copy p{margin:8px 0 0;color:rgba(255,255,255,.83);font:12px/1.45 Arial,sans-serif}
+.moments-contact{margin:44px 0 22px;padding:clamp(28px,7vw,62px) clamp(20px,6vw,55px);background:#eeeae1;text-align:center}
+.moments-contact h2{max-width:720px;margin:0 auto 25px;color:#24251f;font:400 clamp(27px,6vw,48px)/1.12 Georgia,serif;letter-spacing:-.045em}
+.moments-whatsapp{display:inline-flex;align-items:center;justify-content:center;gap:22px;min-height:54px;padding:0 27px;background:#202c23;color:#fff;text-decoration:none;font:700 9px Arial,sans-serif;letter-spacing:.17em;text-transform:uppercase;transition:background .2s,transform .2s}
+.moments-whatsapp:active{transform:translateY(2px);background:#344a39}
+.moments-whatsapp span{font-size:17px;font-weight:400}
+.moments-number{margin:15px 0 0;color:#777369;font:11px Arial,sans-serif;letter-spacing:.09em}
+.moments-footer{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:15px 0 5px;color:#969083;font:700 8px Arial,sans-serif;letter-spacing:.18em}
+.moments-footer span{max-width:48%}
+.moments-end{display:inline-flex;align-items:center;gap:10px;padding:12px 15px;border:1px solid #d9d3c8;background:transparent;color:#55544d;font:700 8px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;cursor:pointer}
+.moments-end span{font-size:13px}
+@media(min-width:700px){.moments-wrap{padding-left:42px;padding-right:42px}.moments-grid{gap:20px}.moment-card{min-height:380px}.moment-copy{left:25px;bottom:27px}.moments-gallery{padding-top:48px}}
+@media(max-width:390px){.moments-wrap{padding-left:17px;padding-right:17px}.moments-grid{gap:10px}.moment-card{min-height:225px}.moment-copy{left:12px;right:10px;bottom:13px}.moment-copy p{font-size:10px}.moment-copy h2{font-size:23px}}
+@media(prefers-reduced-motion:reduce){#anha-page,.moment-card img,.moments-whatsapp{transition:none}}
 </style>
 </head>
 <body>
@@ -304,73 +340,46 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
   </div>
 </section>
 
-<section id="anha-page" aria-label="ANHA GOOO moments" aria-hidden="true">
-  <div class="anha-wrap">
-    <div class="anha-topline"><span class="anha-mark">ANHA GOOO</span><span>Made for your moments</span></div>
-    <header class="anha-hero">
-      <p class="anha-eyebrow">A little more personal</p>
-      <h1 class="anha-title">moments</h1>
-      <p class="anha-lead">Make moments feel unforgettable. Always.</p>
+<section id="anha-page" aria-label="Moments" aria-hidden="true">
+  <div class="moments-wrap">
+    <header class="moments-hero">
+      <p class="moments-eyebrow">THE ART OF MAKING IT PERSONAL</p>
+      <h1 class="moments-title">moments<span>.</span></h1>
+      <p class="moments-lead">Little details. Big feelings. Unforgettable experiences.</p>
     </header>
-    <section class="anha-deck-section" aria-label="Explore occasions">
-      <p class="anha-deck-kicker">A reason to make someone smile</p>
-      <h2 class="anha-deck-title">Made for every kind of love.</h2>
-      <button class="anha-deck" id="anha-deck" type="button" aria-label="Show next occasion">
-        <span class="anha-deck-card back-two" aria-hidden="true"><span class="anha-deck-art"><span class="anha-deck-icon">🎓</span></span></span>
-        <span class="anha-deck-card back-one" aria-hidden="true"><span class="anha-deck-art"><span class="anha-deck-icon">🎄</span></span></span>
-        <span class="anha-deck-card front" id="anha-front-card">
-          <span class="anha-deck-art" id="anha-card-art" data-theme="birthday"><span class="anha-deck-icon" id="anha-card-icon">🎂</span></span>
-          <span class="anha-deck-label"><small id="anha-card-kicker">01 / Celebrate</small><strong id="anha-card-title">Birthdays</strong></span>
-        </span>
-      </button>
-      <p class="anha-deck-hint">Tap the frame to explore</p>
-      <p class="anha-deck-count" id="anha-deck-count">01 — 05</p>
-    </section>
-    <section class="anha-contact">
-      <p class="anha-contact-eyebrow">Your idea. Our creativity.</p>
-      <p class="anha-contact-line">Tell us what matters, share your idea, and we'll create a memory they'll never forget.</p>
-      <a class="anha-whatsapp" href="https://wa.me/256700977099?text=Hi%20ANHA%20GOOO%21%20I%27d%20love%20to%20create%20a%20personalised%20digital%20gift." target="_blank" rel="noopener">WhatsApp us&nbsp; ↗</a>
-      <p class="anha-number">+256 700 977 099</p>
-    </section>
-    <footer class="anha-footer">
-      <p>ANHA GOOO · Made to be remembered</p>
-      <button class="anha-end" id="end-experience" type="button">End experience</button>
-    </footer>
-  </div>
-</section>
-    <section class="anha-section">
-      <p class="anha-section-kicker">Made for the moments that matter</p>
-      <h2>One studio. A hundred reasons to make someone feel special.</h2>
-      <div class="anha-services">
-        <article class="anha-service"><small>01 / CELEBRATE</small><h3>Birthdays & milestones</h3></article>
-        <article class="anha-service"><small>02 / CONNECT</small><h3>Anniversaries & love notes</h3></article>
-        <article class="anha-service"><small>03 / SEASONAL</small><h3>Christmas & New Year</h3></article>
-        <article class="anha-service"><small>04 / APPRECIATE</small><h3>Graduations, friendship & thank-yous</h3></article>
+    <section class="moments-gallery" aria-label="Explore occasions">
+      <div class="moments-gallery-head">
+        <p>MADE FOR THE MOMENTS THAT MATTER</p>
+        <span>01 — 04</span>
+      </div>
+      <div class="moments-grid">
+        <article class="moment-card moment-birthday">
+          <img src="/public/models/christmas/Birthdayimage.jpg" alt="Birthday celebration" loading="eager">
+          <div class="moment-shade"></div><div class="moment-copy"><small>01 / CELEBRATE</small><h2>Birthdays</h2><p>Make their day feel like theirs.</p></div>
+        </article>
+        <article class="moment-card moment-festive">
+          <img src="/public/models/christmas/Festiveimage.jpg" alt="Festive season and special occasions" loading="eager">
+          <div class="moment-shade"></div><div class="moment-copy"><small>02 / EVERY SEASON</small><h2>Festive season<br>& any occasion</h2><p>Every reason deserves a little magic.</p></div>
+        </article>
+        <article class="moment-card moment-graduation">
+          <img src="/public/models/christmas/Graduationimage.jpg" alt="Graduation celebration" loading="eager">
+          <div class="moment-shade"></div><div class="moment-copy"><small>03 / BIG ACHIEVEMENTS</small><h2>Graduations</h2><p>Celebrate the work behind the moment.</p></div>
+        </article>
+        <article class="moment-card moment-justbecause">
+          <img src="/public/models/christmas/Justbecauseimage.jpg" alt="A thoughtful just because gift" loading="eager">
+          <div class="moment-shade"></div><div class="moment-copy"><small>04 / NO REASON NEEDED</small><h2>Just because</h2><p>Make an ordinary day mean more.</p></div>
+        </article>
       </div>
     </section>
-    <section class="anha-section">
-      <p class="anha-section-kicker">Simple from the first message</p>
-      <h2>Your idea is the beginning. We make it an experience.</h2>
-      <div class="anha-process">
-        <article class="anha-step"><b>01</b><h3>Tell us the story</h3><p>Share the occasion, who it is for and the feeling you want to create.</p></article>
-        <article class="anha-step"><b>02</b><h3>Make it personal</h3><p>Send your photos, words and favourite details. We shape the experience around them.</p></article>
-        <article class="anha-step"><b>03</b><h3>Send the surprise</h3><p>Receive your digital experience and share its private link with the person you have in mind.</p></article>
-      </div>
+    <section class="moments-contact">
+      <p class="moments-eyebrow">YOUR IDEA, BEAUTIFULLY MADE</p>
+      <h2>Tell us the moment. We'll turn it into something they'll want to experience again.</h2>
+      <a class="moments-whatsapp" href="https://wa.me/256700977099?text=Hi%21%20I%27d%20love%20to%20create%20a%20personalised%20digital%20experience." target="_blank" rel="noopener">Create your moment <span>↗</span></a>
+      <p class="moments-number">WhatsApp · +256 700 977 099</p>
     </section>
-    <section class="anha-cta">
-      <p class="anha-section-kicker">Let's create something meaningful</p>
-      <h2>Have someone in mind?</h2>
-      <p>DM ANHA GOOO on WhatsApp. Tell us what you are celebrating, and let's turn your idea into a one-of-a-kind digital gift.</p>
-      <a class="anha-whatsapp" id="anha-whatsapp-link" href="https://wa.me/?text=Hi%20ANHA%20GOOO%21%20I%27d%20love%20to%20create%20a%20personalised%20digital%20gift." target="_blank" rel="noopener">◉ &nbsp; Chat with us on WhatsApp</a>
-      <p class="anha-contact-note">WhatsApp contact number will be connected to this button.</p>
-    </section>
-    <footer class="anha-footer">
-      <p>ANHA GOOO · Thoughtful digital experiences</p>
-      <button class="anha-end" id="end-experience" type="button">End experience</button>
-    </footer>
+    <footer class="moments-footer"><span>MADE TO BE REMEMBERED</span><button class="moments-end" id="end-experience" type="button">End experience <span>↗</span></button></footer>
   </div>
 </section>
-
 <script>
 (()=>{
   const scene=document.getElementById('gift-scene');
@@ -631,27 +640,6 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
     anhaPage.classList.add('active');
     anhaPage.setAttribute('aria-hidden','false');
     anhaPage.scrollTop=0;
-  });
-  const occasionCards=[
-    {icon:'🎂',title:'Birthdays',kicker:'01 / Celebrate',theme:'birthday'},
-    {icon:'💞',title:'For couples',kicker:'02 / Just the two of you',theme:'couples'},
-    {icon:'🎄',title:'Christmas & holidays',kicker:'03 / Celebrate together',theme:'christmas'},
-    {icon:'🎓',title:'Graduations',kicker:'04 / Big achievements',theme:'graduation'},
-    {icon:'💌',title:'Just because',kicker:'05 / No reason needed',theme:'just-because'}
-  ];
-  let occasionIndex=0;
-  document.getElementById('anha-deck').addEventListener('click',()=>{
-    const card=document.getElementById('anha-front-card');
-    card.animate([{transform:'translate(0,0) rotate(-1deg)',opacity:1},{transform:'translate(-115%,8px) rotate(-9deg)',opacity:0}],{duration:260,easing:'ease-in'}).onfinish=()=>{
-      occasionIndex=(occasionIndex+1)%occasionCards.length;
-      const item=occasionCards[occasionIndex];
-      document.getElementById('anha-card-icon').textContent=item.icon;
-      document.getElementById('anha-card-title').textContent=item.title;
-      document.getElementById('anha-card-kicker').textContent=item.kicker;
-      document.getElementById('anha-card-art').dataset.theme=item.theme;
-      document.getElementById('anha-deck-count').textContent=String(occasionIndex+1).padStart(2,'0')+' — 05';
-      card.animate([{transform:'translate(30px,8px) rotate(5deg)',opacity:0},{transform:'translate(0,0) rotate(-1deg)',opacity:1}],{duration:360,easing:'cubic-bezier(.2,.75,.2,1)'});
-    };
   });
   document.getElementById('end-experience').addEventListener('click',()=>{
     window.history.back();
