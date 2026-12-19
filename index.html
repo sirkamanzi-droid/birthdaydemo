@@ -48,13 +48,62 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
 /* The second scene sits underneath the golden reveal. */
 #christmas-page{z-index:2;display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity 2.2s ease,visibility 2.2s}
 #christmas-page::before{z-index:0}
+
+/* Added reveal experience: layered on top of the existing scene without replacing it. */
+#christmas-page{padding:28px 22px;color:#fff3d6;text-align:center}
+#christmas-page::after{content:"";position:absolute;inset:-20%;z-index:1;pointer-events:none;opacity:.42;background-image:radial-gradient(2px 2px at 12% 18%,#fff8df 45%,transparent 70%),radial-gradient(1.5px 1.5px at 78% 24%,#f4d89d 45%,transparent 70%),radial-gradient(2px 2px at 65% 76%,#fff8df 45%,transparent 70%),radial-gradient(1px 1px at 32% 68%,#f4d89d 45%,transparent 70%),radial-gradient(1.5px 1.5px at 88% 88%,#fff8df 45%,transparent 70%);background-size:310px 310px;animation:reveal-snow-drift 22s linear infinite}
+.reveal-content{position:relative;z-index:2;width:min(100%,560px);display:flex;flex-direction:column;align-items:center;gap:clamp(15px,3.2vh,28px);padding:18px 0 30px}
+.reveal-kicker{margin:0;color:#e8c98d;font:600 9px/1.5 Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase;opacity:0;animation:reveal-rise 1.1s ease .6s forwards}
+.reveal-title{margin:0;color:#fff5df;font:400 clamp(32px,8vw,62px)/1.08 Georgia,serif;text-shadow:0 4px 28px #0009;opacity:0;animation:reveal-rise 1.35s ease 1.25s forwards}
+.reveal-subtitle{max-width:390px;margin:0;color:#f2e4c9;font:400 clamp(13px,3.5vw,16px)/1.8 Georgia,serif;opacity:0;animation:reveal-rise 1.2s ease 2.1s forwards}
+.memory-envelope-wrap{margin-top:clamp(8px,2vh,20px);opacity:0;animation:reveal-rise 1.2s ease 3s forwards}
+.memory-envelope{position:relative;width:clamp(150px,42vw,190px);height:118px;border:1px solid rgba(239,210,157,.8);border-radius:4px;background:linear-gradient(145deg,#e8d3a8,#b78d52);box-shadow:0 18px 55px #0008,0 0 38px #d6a65333;cursor:pointer;overflow:visible;transition:transform .35s ease,box-shadow .35s ease}
+.memory-envelope:hover,.memory-envelope:focus-visible{transform:translateY(-5px);box-shadow:0 24px 65px #000a,0 0 45px #e4bd783d;outline:none}
+.memory-envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49.5%,#9b713e 50%,transparent 50.8%),linear-gradient(35deg,transparent 49.5%,#f4dfb7 50%,transparent 50.8%);z-index:2;pointer-events:none}
+.memory-envelope:after{content:"";position:absolute;left:0;right:0;top:0;height:62%;background:linear-gradient(145deg,#f3dfb9,#c59a5e);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s cubic-bezier(.2,.75,.2,1);z-index:4;filter:drop-shadow(0 2px 2px #70491c55)}
+.memory-envelope .seal{position:absolute;z-index:5;left:50%;top:48%;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#f8e6b9,#9b652e);color:#fff4d7;font:16px Georgia,serif;box-shadow:0 2px 8px #68401877}
+.envelope-caption{margin:13px 0 0;color:#f2d7a5;font:600 9px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase}
+#christmas-letter{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:22px;background:rgba(2,5,3,.78);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .55s ease,visibility .55s}
+#christmas-letter.open{opacity:1;visibility:visible}
+#christmas-letter .letter-paper{position:relative;width:min(100%,470px);max-height:min(78svh,680px);overflow:auto;padding:clamp(27px,7vw,48px) clamp(23px,7vw,48px);border:1px solid #d8bd8b;border-radius:3px;background:linear-gradient(145deg,#fff7e6,#ead8b7);color:#49351f;box-shadow:0 25px 90px #000b;transform:translateY(18px) scale(.97);transition:transform .65s cubic-bezier(.2,.75,.2,1)}
+#christmas-letter.open .letter-paper{transform:translateY(0) scale(1)}
+.letter-eyebrow{margin:0 0 18px;color:#96703e;font:600 9px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase}
+.letter-heading{margin:0 0 20px;font:400 clamp(27px,7vw,38px)/1.15 Georgia,serif;color:#4b351f}
+.letter-body{margin:0;color:#624b31;font:400 15px/1.9 Georgia,serif;text-align:left}
+.letter-signoff{margin:25px 0 0;color:#96703e;font:italic 17px Georgia,serif;text-align:right}
+.letter-close{margin-top:27px;padding:12px 19px;border:1px solid #a98655;border-radius:99px;background:transparent;color:#624b31;font:600 9px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+#gift-scene.magic-complete #christmas-page{opacity:1;visibility:visible}
+@keyframes reveal-rise{from{opacity:0;transform:translateY(17px)}to{opacity:1;transform:translateY(0)}}
+@keyframes reveal-snow-drift{from{transform:translate3d(0,-2%,0)}to{transform:translate3d(-3%,5%,0)}}
+@media(prefers-reduced-motion:reduce){.reveal-kicker,.reveal-title,.reveal-subtitle,.memory-envelope-wrap{animation:none;opacity:1}#christmas-page::after{animation:none}.memory-envelope,#christmas-letter .letter-paper{transition:none}}
 </style>
 </head>
 <body>
 <main id="gift-scene" aria-label="Your Christmas gift">
   <video id="gift-video" playsinline preload="auto" aria-label="Christmas gift opening video" src="/public/models/christmas/Enchanted%20Christmas%20Gift.mp4" muted></video>
   <div class="shade" aria-hidden="true"></div>
-  <section id="christmas-page" class="experience-page" aria-label="The Christmas scene"></section>
+  <section id="christmas-page" class="experience-page" aria-label="The Christmas scene">
+    <div class="reveal-content">
+      <p class="reveal-kicker">A little moment of Christmas magic</p>
+      <h1 class="reveal-title">For someone<br>truly special.</h1>
+      <p class="reveal-subtitle">Some gifts are wrapped in paper. The best ones are wrapped in thought, warmth, and a little bit of magic.</p>
+      <div class="memory-envelope-wrap">
+        <button class="memory-envelope" id="open-letter" type="button" aria-label="Open your Christmas letter">
+          <span class="seal" aria-hidden="true">✦</span>
+        </button>
+        <p class="envelope-caption">A little something, just for you</p>
+      </div>
+    </div>
+    <div id="christmas-letter" aria-hidden="true">
+      <article class="letter-paper" role="dialog" aria-modal="true" aria-labelledby="letter-heading">
+        <p class="letter-eyebrow">A Christmas note</p>
+        <h2 class="letter-heading" id="letter-heading">Dear you,</h2>
+        <p class="letter-body">I wanted to give you something a little different this Christmas — a small moment made with care, just to remind you how much you are appreciated. May your days be filled with genuine happiness, your heart with peace, and the year ahead with beautiful surprises. Whatever this season brings, I hope you know that you make the world a little brighter simply by being in it.</p>
+        <p class="letter-signoff">Merry Christmas ✦</p>
+        <button class="letter-close" id="close-letter" type="button">Keep this moment</button>
+      </article>
+    </div>
+  </section>
   <button id="open-prompt" type="button">Tap anywhere to open your gift <span>✦</span></button>
   <div id="status" role="status" aria-live="polite"></div>
   <div id="gift-light" aria-hidden="true"></div>
@@ -173,6 +222,34 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
       prompt.focus();
     }
   }
+  const letter=document.getElementById('christmas-letter');
+  const openLetter=document.getElementById('open-letter');
+  const closeLetter=document.getElementById('close-letter');
+  openLetter.addEventListener('click',(event)=>{
+    event.stopPropagation();
+    letter.classList.add('open');
+    letter.setAttribute('aria-hidden','false');
+    closeLetter.focus();
+  });
+  closeLetter.addEventListener('click',()=>{
+    letter.classList.remove('open');
+    letter.setAttribute('aria-hidden','true');
+    openLetter.focus();
+  });
+  letter.addEventListener('click',(event)=>{
+    if(event.target===letter){
+      letter.classList.remove('open');
+      letter.setAttribute('aria-hidden','true');
+      openLetter.focus();
+    }
+  });
+  document.addEventListener('keydown',(event)=>{
+    if(event.key==='Escape'&&letter.classList.contains('open')){
+      letter.classList.remove('open');
+      letter.setAttribute('aria-hidden','true');
+      openLetter.focus();
+    }
+  });
   scene.addEventListener('click',openGift);
   // Begin the light transition about seven seconds before the video ends.
   video.addEventListener('timeupdate',()=>{
