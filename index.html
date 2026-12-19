@@ -86,15 +86,15 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
 /* Final scene: lightweight still image, replacing the 3D viewer. */
 #part-two{position:fixed;inset:0;z-index:99999;display:none;place-items:center;overflow:hidden;opacity:0;visibility:hidden;pointer-events:none;background-color:#090b08;background-image:linear-gradient(180deg,rgba(2,5,3,.16),rgba(2,5,3,.38) 65%,rgba(2,5,3,.52)),url('/public/models/christmas/c008da4792f01ef06c3bbfa3d284a31c.jpg');background-position:center;background-size:cover;background-repeat:no-repeat;color:#fff4df;text-align:center;transition:opacity .9s ease,visibility .9s ease}
 #part-two.active{display:grid;opacity:1;visibility:visible;pointer-events:auto}
-.scrapbook-scene{position:relative;z-index:1;width:100%;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2vh,17px);padding:34px 16px calc(34px + env(safe-area-inset-bottom))}
+.scrapbook-scene{position:relative;z-index:1;width:100%;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:16px 16px calc(18px + env(safe-area-inset-bottom))}
 .scrapbook-intro{margin:0;color:#f3dfbb;font:600 9px/1.5 Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase;text-shadow:0 2px 16px #000}
-.scrapbook-message{margin:clamp(22px,4vh,42px) 0 0;color:#fff4df;font:400 clamp(23px,5.7vw,34px)/1.2 Georgia,serif;text-shadow:0 3px 22px #000b;letter-spacing:.01em;max-width:92%;}
-#book-stage{position:relative;top:0;width:min(76vw,450px);height:min(56svh,500px);display:grid;place-items:center;animation:book-shake 1s ease-in-out .8s both}
+.scrapbook-message{margin:4px 0 0;color:#fff4df;font:400 clamp(23px,5.7vw,34px)/1.2 Georgia,serif;text-shadow:0 3px 22px #000b;letter-spacing:.01em;max-width:92%;}
+#book-stage{position:relative;top:0;width:min(72vw,420px);height:min(49svh,450px);display:grid;place-items:center;animation:book-shake 1s ease-in-out .8s both}
 #book-image{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 22px 35px rgba(0,0,0,.55));animation:book-arrive .8s cubic-bezier(.2,.75,.2,1) both}
-.album-instruction{margin:0;color:#f3dfbb;font:600 10px/1.5 Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-shadow:0 2px 16px #000;opacity:.95}
+.album-instruction{display:inline-flex;align-items:center;justify-content:center;margin:0;padding:12px 22px;border:1px solid rgba(232,201,141,.8);border-radius:999px;background:rgba(16,39,29,.82);color:#fff0cf;font:600 10px/1.2 Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;text-shadow:0 2px 12px #000;box-shadow:0 8px 24px #0007, inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(8px);}
 @keyframes book-arrive{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes book-shake{0%,100%{transform:translateX(0) rotate(0)}12%{transform:translateX(-5px) rotate(-1deg)}24%{transform:translateX(5px) rotate(1deg)}36%{transform:translateX(-4px) rotate(-.8deg)}48%{transform:translateX(4px) rotate(.8deg)}60%{transform:translateX(-3px) rotate(-.5deg)}72%{transform:translateX(3px) rotate(.5deg)}84%{transform:translateX(-1px) rotate(-.2deg)}}
-@media(max-width:600px){#book-stage{width:94vw;height:70svh}}
+@media(max-width:600px){#book-stage{width:82vw;height:49svh}}
 @media(prefers-reduced-motion:reduce){#part-two,#book-image{transition:none;animation:none}}
 /* The first note is a handwritten-style page resting on a book. */
 #christmas-letter .letter-paper{width:min(100%,480px);max-height:min(82svh,700px);overflow:auto;position:relative;padding:clamp(35px,8vw,55px) clamp(27px,8vw,55px);border:1px solid #d8c69e;border-radius:2px;background:repeating-linear-gradient(to bottom,rgba(106,139,151,0) 0,rgba(106,139,151,0) 30px,rgba(106,139,151,.17) 31px,rgba(106,139,151,.17) 32px),linear-gradient(135deg,#fff9e9,#f0e4c9);color:#49351f;box-shadow:0 0 0 8px #4c3825,0 0 0 10px #b89560,0 25px 90px #000b;transform:translateY(18px) scale(.97) rotate(-.7deg);transition:transform .65s cubic-bezier(.2,.75,.2,1)}
