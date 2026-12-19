@@ -8,7 +8,7 @@
 <title>A Christmas Gift</title>
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:#f7e6c2;font-family:Georgia,serif}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:#f7e6c2;font-family:Georgia,serif}\n:root{--christmas-scene-background:url('/public/models/christmas/c008da4792f01ef06c3bbfa3d284a31c.jpg')}\n/* Shared visual system for every scene/page after the intro. Reuse .experience-page on each new page. */\n.experience-page{position:absolute;inset:0;overflow:hidden;background-color:#090b08;background-image:var(--christmas-scene-background);background-position:center;background-size:cover;background-repeat:no-repeat}\n.experience-page::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(2,5,3,.24),rgba(2,5,3,.48) 55%,rgba(2,5,3,.78)),radial-gradient(ellipse at 50% 55%,transparent 20%,rgba(0,0,0,.38) 100%)}
 #gift-scene{position:relative;width:100%;height:100%;height:100svh;min-height:100%;overflow:hidden;background:#050907;isolation:isolate}
 #gift-scene::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity 1.8s ease;background:radial-gradient(ellipse at 50% 48%,rgba(183,132,54,.16),transparent 48%),radial-gradient(ellipse at 0% 100%,rgba(17,55,38,.34),transparent 42%),radial-gradient(ellipse at 100% 0%,rgba(17,55,38,.25),transparent 42%),linear-gradient(145deg,#030504 0%,#090b08 52%,#020302 100%);box-shadow:inset 0 0 120px 35px #000}
 #gift-scene::after{content:"✦     ❄       ✧          ❄      ✦";position:absolute;inset:0;z-index:4;display:flex;align-items:flex-start;justify-content:space-around;padding:12vh 5vw 0;color:rgba(232,190,111,.5);font:clamp(14px,3vw,26px) Georgia,serif;letter-spacing:1.3em;pointer-events:none;opacity:0;transition:opacity 2.4s ease .35s;text-shadow:0 0 14px rgba(220,169,81,.55)}
@@ -42,8 +42,8 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
 @media(prefers-reduced-motion:reduce){#gift-video,#magic-transition,#gift-light{transition:none;animation-duration:.01ms!important;animation-delay:0ms!important}}
 
 /* The second scene sits underneath the golden reveal. */
-#christmas-page{position:absolute;inset:0;z-index:2;display:grid;place-items:center;overflow:hidden;opacity:0;visibility:hidden;background:#090b08 url('/models/christmas/c008da4792f01ef06c3bbfa3d284a31c.jpg') center/cover no-repeat;transition:opacity 2.2s ease,visibility 2.2s}
-#christmas-page::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,5,3,.24),rgba(2,5,3,.48) 55%,rgba(2,5,3,.78)),radial-gradient(ellipse at 50% 55%,transparent 20%,rgba(0,0,0,.38) 100%)}
+#christmas-page{z-index:2;display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity 2.2s ease,visibility 2.2s}
+#christmas-page::before{z-index:0}
 #christmas-page .open-gift{position:relative;z-index:1;width:clamp(150px,28vw,230px);height:clamp(130px,24vw,190px);filter:drop-shadow(0 18px 35px rgba(0,0,0,.55));animation:gift-arrive 1.8s cubic-bezier(.2,.75,.25,1) both}
 .open-gift .gift-base{position:absolute;left:12%;right:12%;bottom:0;height:62%;background:linear-gradient(110deg,#8a5b2b,#e4c17a 45%,#9b6c36);border:1px solid #f4d99d;box-shadow:inset 0 0 25px #fff3}
 .open-gift .gift-ribbon{position:absolute;left:46%;top:38%;bottom:0;width:9%;background:linear-gradient(90deg,#fff0c2,#b88b4c,#f9e3ad)}
@@ -61,7 +61,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
 <main id="gift-scene" aria-label="Your Christmas gift">
   <video id="gift-video" playsinline preload="auto" aria-label="Christmas gift opening video" src="/public/models/christmas/Enchanted%20Christmas%20Gift.mp4" muted autoplay></video>
   <div class="shade" aria-hidden="true"></div>
-  <section id="christmas-page" aria-label="The Christmas scene"><div class="open-gift" aria-hidden="true"><div class="gift-glow"></div><div class="gift-base"></div><div class="gift-ribbon"></div><div class="gift-lid"></div></div></section>
+  <section id="christmas-page" class="experience-page" aria-label="The Christmas scene"><div class="open-gift" aria-hidden="true"><div class="gift-glow"></div><div class="gift-base"></div><div class="gift-ribbon"></div><div class="gift-lid"></div></div></section>
   <button id="open-prompt" type="button">Tap anywhere to open your gift <span>✦</span></button>
   <div id="status" role="status" aria-live="polite"></div>
   <div id="gift-light" aria-hidden="true"></div>
