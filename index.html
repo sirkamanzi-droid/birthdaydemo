@@ -27,11 +27,11 @@
 .cover{background:#050907}
 .cover .inner{padding:0;min-height:100%;justify-content:center}
 .cover .eyebrow,.cover .title,.cover .lead,.cover .actions,.cover .hint,.cover-art{display:none!important}
-.cover-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:radial-gradient(ellipse at 50% 45%,#203b2b,#07100b 72%)}
+.cover-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:radial-gradient(ellipse at 50% 45%,#203b2b,#07100b 72%);opacity:0;transition:opacity 1.2s ease}.cover-video.visible{opacity:1}
 .cover-shade{position:absolute;inset:0;background:linear-gradient(180deg,#02060422,#02060420 55%,#02060477);pointer-events:none}
-.box-arrival{position:absolute;z-index:4;left:0;right:0;bottom:8%;height:min(76vh,690px);display:grid;place-items:center;opacity:0;transform:translateY(115vh) scale(.88);filter:drop-shadow(0 32px 35px #000b);pointer-events:none}
+.box-arrival{position:absolute;z-index:4;left:0;right:0;bottom:8%;height:min(76vh,690px);display:grid;place-items:center;opacity:0;transform:translateY(115vh) scale(.88);filter:drop-shadow(0 32px 35px #000b);pointer-events:none;transition:opacity .8s ease,filter .8s ease}.box-arrival.ready{pointer-events:auto}.box-arrival.opening{filter:drop-shadow(0 0 55px #f8d98b)}.box-arrival.gone{opacity:0;transform:translateY(-3vh) scale(1.12);pointer-events:none}
 .box-arrival.ready{animation:box-rise 1.55s cubic-bezier(.18,.82,.22,1) forwards}
-.box-arrival model-viewer{width:min(88vw,590px);height:min(74vh,650px);background:transparent;--poster-color:transparent;--progress-bar-color:transparent;pointer-events:none}
+.box-arrival model-viewer{width:min(88vw,590px);height:min(74vh,650px);background:transparent;--poster-color:transparent;--progress-bar-color:transparent;pointer-events:none;transition:transform 1s ease;transform-origin:50% 75%}.box-arrival.opening model-viewer{transform:translateY(-20px) scale(1.06) rotate(-3deg)}.open-gift{position:absolute;z-index:6;left:50%;bottom:7%;transform:translateX(-50%);padding:13px 24px;border:1px solid #f0d9a7;border-radius:99px;background:#10271dcc;color:#f7e6c2;font-size:10px;letter-spacing:.18em;text-transform:uppercase;box-shadow:0 8px 35px #0008;opacity:0;pointer-events:none;transition:opacity .5s}.open-gift.visible{opacity:1;pointer-events:auto}.open-gift:active{transform:translateX(-50%) scale(.97)}.magic-flash{position:absolute;z-index:5;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 58%,#fff8d9 0%,#f6cf7caa 12%,#d8a64a44 32%,transparent 65%);mix-blend-mode:screen}.magic-flash.burst{animation:magic-burst 1.65s ease-out forwards}@keyframes magic-burst{0%{opacity:0;transform:scale(.2)}28%{opacity:1}100%{opacity:0;transform:scale(2.8)}}.cover.opened .cover-shade{opacity:.25;transition:opacity 1s}
 @keyframes box-rise{0%{opacity:0;transform:translateY(115vh) scale(.88)}72%{opacity:1;transform:translateY(-2.5vh) scale(1.015)}100%{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.box-arrival.ready{animation:none;opacity:1;transform:none}}
 .globe-stage{position:relative;width:min(480px,88vw);height:min(390px,45vh);min-height:250px;margin:14px auto 0;display:grid;place-items:center}
@@ -73,9 +73,11 @@ model-viewer{width:100%;height:100%;background:transparent;--poster-color:transp
     <div class="inner">
       <video class="cover-video" id="coverVideo" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
       <div class="cover-shade" aria-hidden="true"></div>
+      <div class="magic-flash" id="magicFlash" aria-hidden="true"></div>
       <div class="box-arrival" id="boxArrival" aria-label="A 3D Christmas gift box">
         <model-viewer id="openingGift" src="/public/models/christmas/gift-boxes.glb" alt="A wrapped Christmas gift box" interaction-prompt="none" shadow-intensity="1.2" exposure="1.05" environment-image="neutral" disable-zoom></model-viewer>
       </div>
+      <button class="open-gift" id="openGift" type="button">Open your gift ✦</button>
     </div>
   </section>
 
@@ -200,9 +202,12 @@ const back=document.getElementById('back');
 function show(n){current=Math.max(0,Math.min(ids.length-1,n));scenes.forEach((s,i)=>s.classList.toggle('active',i===current));progress.forEach((p,i)=>p.classList.toggle('active',i===Math.min(current,5)));stepLabel.textContent=steps[current];back.classList.toggle('hidden',current===0||current===6);if(current===1)document.getElementById('globeStage').classList.remove('model-ready');if(current===2)document.querySelector('.tree-stage').classList.remove('model-ready');}
 function toast(message){const t=document.getElementById('toast');t.textContent=message;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2400);}
 const boxArrival=document.getElementById('boxArrival');
-setTimeout(()=>boxArrival.classList.add('ready'),2000);
+setTimeout(()=>{boxArrival.classList.add('ready');document.getElementById('openGift').classList.add('visible');},2000);
 const openingGift=document.getElementById('openingGift');
 openingGift.addEventListener('load',()=>{openingGift.cameraOrbit='0deg 70deg 2.5m';openingGift.fieldOfView='30deg';});
+const openGiftButton=document.getElementById('openGift');
+let giftOpened=false;
+openGiftButton.addEventListener('click',()=>{if(giftOpened)return;giftOpened=true;openGiftButton.classList.remove('visible');boxArrival.classList.add('opening');const clips=openingGift.availableAnimations||[];if(clips.length){openingGift.animationName=clips[0];openingGift.play();}else{openingGift.cameraOrbit='0deg 52deg 2.15m';openingGift.fieldOfView='25deg';}document.getElementById('cover').classList.add('opened');setTimeout(()=>document.getElementById('magicFlash').classList.add('burst'),450);setTimeout(()=>{boxArrival.classList.add('gone');const video=document.getElementById('coverVideo');video.src='/public/models/christmas/Enchanted%20Christmas%20Gift.mp4';video.loop=false;video.muted=true;video.classList.add('visible');video.play().catch(()=>toast('Tap to play the Christmas video'));},1350);});
 
 document.getElementById('toTree').addEventListener('click',()=>show(2));
 document.getElementById('toPhotos').addEventListener('click',()=>show(3));
