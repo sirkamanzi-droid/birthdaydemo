@@ -83,17 +83,16 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
 @keyframes reveal-snow-drift{from{transform:translate3d(0,-2%,0)}to{transform:translate3d(-3%,5%,0)}}
 @media(prefers-reduced-motion:reduce){.reveal-kicker,.reveal-title,.reveal-subtitle,.memory-envelope-wrap{animation:none;opacity:1}#christmas-page::after{animation:none}.memory-envelope,#christmas-letter .letter-paper{transition:none}}
 
-/* Final scene: use the actual 3D book model supplied in the repository. */
+/* Final scene: lightweight still image, replacing the 3D viewer. */
 #part-two{position:fixed;inset:0;z-index:99999;display:none;place-items:center;overflow:hidden;opacity:0;visibility:hidden;pointer-events:none;background-color:#090b08;background-image:linear-gradient(180deg,rgba(2,5,3,.16),rgba(2,5,3,.38) 65%,rgba(2,5,3,.52)),url('/public/models/christmas/c008da4792f01ef06c3bbfa3d284a31c.jpg');background-position:center;background-size:cover;background-repeat:no-repeat;color:#fff4df;text-align:center;transition:opacity .9s ease,visibility .9s ease}
 #part-two.active{display:grid;opacity:1;visibility:visible;pointer-events:auto}
-.scrapbook-scene{position:relative;z-index:1;width:100%;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px 16px calc(24px + env(safe-area-inset-bottom))}
+.scrapbook-scene{position:relative;z-index:1;width:100%;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.5vh,22px);padding:24px 16px calc(24px + env(safe-area-inset-bottom))}
 .scrapbook-intro{margin:0;color:#f3dfbb;font:600 9px/1.5 Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase;text-shadow:0 2px 16px #000}
-#book-stage{position:relative;width:min(94vw,620px);height:min(72svh,650px);min-height:340px;display:grid;place-items:center}
-#book-canvas{display:block;width:100%;height:100%;outline:none}
-#book-loading{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#f3dfbb;font:10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;text-shadow:0 2px 12px #000;pointer-events:none}
-#book-loading.hidden{display:none}
-@media(max-width:600px){#book-stage{width:100vw;height:68svh;min-height:300px}}
-@media(prefers-reduced-motion:reduce){#part-two{transition:none}}
+#book-stage{width:min(88vw,560px);height:min(74svh,660px);display:grid;place-items:center}
+#book-image{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 22px 35px rgba(0,0,0,.55));animation:book-arrive .8s cubic-bezier(.2,.75,.2,1) both}
+@keyframes book-arrive{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:600px){#book-stage{width:94vw;height:70svh}}
+@media(prefers-reduced-motion:reduce){#part-two,#book-image{transition:none;animation:none}}
 /* The first note is a handwritten-style page resting on a book. */
 #christmas-letter .letter-paper{width:min(100%,480px);max-height:min(82svh,700px);overflow:auto;position:relative;padding:clamp(35px,8vw,55px) clamp(27px,8vw,55px);border:1px solid #d8c69e;border-radius:2px;background:repeating-linear-gradient(to bottom,rgba(106,139,151,0) 0,rgba(106,139,151,0) 30px,rgba(106,139,151,.17) 31px,rgba(106,139,151,.17) 32px),linear-gradient(135deg,#fff9e9,#f0e4c9);color:#49351f;box-shadow:0 0 0 8px #4c3825,0 0 0 10px #b89560,0 25px 90px #000b;transform:translateY(18px) scale(.97) rotate(-.7deg);transition:transform .65s cubic-bezier(.2,.75,.2,1)}
 #christmas-letter .letter-paper:before{content:"";position:absolute;left:20px;top:0;bottom:0;width:1px;background:rgba(178,104,88,.25)}
@@ -104,7 +103,6 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
 .letter-signoff{font:italic 19px "Segoe Print","Bradley Hand","Comic Sans MS",cursive;color:#705638}
 .letter-close{border:1px solid #a98655;background:rgba(255,250,235,.55)}
 </style>
-  <link rel="preload" href="/models/christmas/arunangshubanerjee-red-book-2062.glb" as="fetch" crossorigin="anonymous">
 </head>
 <body>
 <audio id="christmas-music" preload="auto" loop playsinline src="/public/models/christmas/florews-for-christmas-175793.mp3"></audio>
@@ -146,36 +144,13 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
     <div class="scrapbook-scene">
       <p class="scrapbook-intro">A little something to keep</p>
       <div id="book-stage" aria-label="The book you added">
-        <canvas id="book-canvas" aria-label="Three-dimensional red book"></canvas>
-        <p id="book-loading" aria-live="polite"></p>
+        <img id="book-image" src="/models/christmas/1000072983.png" alt="A red Christmas memory book">
       </div>
     </div>
   </section>
 
 
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
-const stage=document.getElementById('book-stage'),canvas=document.getElementById('book-canvas'),loading=document.getElementById('book-loading');
-try{
- const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(34,1,.1,100);
- const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
- renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.8));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;renderer.setClearColor(0x000000,0);
- scene.add(new THREE.HemisphereLight(0xfff0d8,0x29201b,2.1));
- const key=new THREE.DirectionalLight(0xffe4b8,3.2);key.position.set(-4,7,6);scene.add(key);
- const fill=new THREE.DirectionalLight(0xffffff,1.35);fill.position.set(5,2,4);scene.add(fill);
- let book=null;
- new GLTFLoader().load('/models/christmas/arunangshubanerjee-red-book-2062.glb',g=>{
-   book=g.scene;const bounds=new THREE.Box3().setFromObject(book),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
-   book.position.sub(center);book.scale.setScalar(4.15/Math.max(size.x,size.y,size.z,1));book.rotation.y=-.22;scene.add(book);
-   const fitted=new THREE.Box3().setFromObject(book),s=fitted.getSize(new THREE.Vector3()),d=Math.max(s.x,s.y,s.z)*2.35;
-   camera.position.set(d*.72,d*.42,d*1.55);camera.lookAt(0,0,0);loading.classList.add('hidden');
- },undefined,e=>{console.error('Book model failed to load',e);loading.textContent='';});
- function resize(){const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
- new ResizeObserver(resize).observe(stage);resize();
- const clock=new THREE.Clock();function render(){requestAnimationFrame(render);if(book)book.position.y=Math.sin(clock.elapsedTime*.8)*.025;renderer.render(scene,camera);}render();
-}catch(e){console.error('3D book viewer failed',e);loading.textContent='';}
-</script>
+
 
 <script>
 (()=>{
