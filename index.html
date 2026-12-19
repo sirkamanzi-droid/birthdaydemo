@@ -88,10 +88,15 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
 #part-two.active{display:grid;opacity:1;visibility:visible;pointer-events:auto}
 .scrapbook-scene{position:relative;z-index:1;width:100%;min-height:100svh;display:grid;place-items:center;padding:28px 22px calc(28px + env(safe-area-inset-bottom))}
 .scrapbook-intro{position:absolute;top:clamp(28px,9vh,76px);left:20px;right:20px;margin:0;color:#f3dfbb;font:600 9px/1.5 Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase;text-shadow:0 2px 16px #000}
-.scrapbook-wrap{position:relative;width:min(76vw,340px);aspect-ratio:.78;perspective:1200px;filter:drop-shadow(0 28px 35px rgba(0,0,0,.52));animation:scrapbook-arrive 1.15s cubic-bezier(.2,.75,.2,1) both}
-.scrapbook-book{position:absolute;inset:0;border-radius:8px 15px 15px 8px;background:linear-gradient(115deg,#182c20 0%,#284632 17%,#1a3325 52%,#10251a 100%);border:1px solid rgba(226,196,139,.78);box-shadow:inset 8px 0 13px rgba(0,0,0,.34),inset -3px 0 7px rgba(255,255,255,.08),0 0 0 5px rgba(17,31,22,.82),0 0 0 6px rgba(224,190,128,.42);overflow:hidden}
-.scrapbook-book:before{content:"";position:absolute;inset:10px;border:1px solid rgba(222,190,128,.58);border-radius:4px 10px 10px 4px;box-shadow:inset 0 0 0 4px rgba(255,255,255,.025)}
-.scrapbook-book:after{content:"";position:absolute;left:17px;top:0;bottom:0;width:9px;background:linear-gradient(90deg,rgba(0,0,0,.36),rgba(255,255,255,.12),rgba(0,0,0,.12));box-shadow:2px 0 5px rgba(0,0,0,.25)}
+.scrapbook-wrap{position:relative;width:min(76vw,340px);aspect-ratio:.78;perspective:1200px;filter:drop-shadow(0 28px 35px rgba(0,0,0,.52));animation:scrapbook-arrive 1.15s cubic-bezier(.2,.75,.2,1) both;transform-style:preserve-3d}
+.scrapbook-wrap:before{content:"";position:absolute;inset:9px -8px -9px 13px;border-radius:5px 13px 13px 5px;background:repeating-linear-gradient(to bottom,#fff8e8 0,#fff8e8 2px,#e4d6b9 2px,#e4d6b9 3px);box-shadow:3px 5px 9px #0006;transform:translateZ(-8px)}
+.scrapbook-wrap:after{content:"";position:absolute;inset:4px -4px -4px 8px;border-radius:6px 14px 14px 6px;background:repeating-linear-gradient(to bottom,#f8efd9 0,#f8efd9 3px,#d9c9a8 3px,#d9c9a8 4px);box-shadow:2px 3px 6px #0005;transform:translateZ(-4px)}
+.scrapbook-book{position:absolute;inset:0;border-radius:9px 16px 16px 9px;background:radial-gradient(ellipse at 52% 25%,rgba(255,255,255,.10),transparent 48%),linear-gradient(112deg,#102319 0%,#31563c 16%,#23442f 42%,#1a3425 76%,#102319 100%);border:1px solid rgba(226,196,139,.86);box-shadow:inset 9px 0 15px rgba(0,0,0,.38),inset -5px -2px 9px rgba(0,0,0,.24),inset 2px 2px 5px rgba(255,255,255,.13),0 0 0 3px #172d20,0 0 0 4px rgba(224,190,128,.58);overflow:hidden;transform:rotateY(-5deg) rotateX(2deg);transform-origin:left center}
+.scrapbook-book:before{content:"";position:absolute;inset:11px 12px 11px 23px;border:1px solid rgba(222,190,128,.7);border-radius:4px 11px 11px 4px;box-shadow:inset 0 0 0 4px rgba(255,255,255,.035),inset 0 0 30px rgba(0,0,0,.08)}
+.scrapbook-book:after{content:"";position:absolute;left:17px;top:0;bottom:0;width:13px;background:linear-gradient(90deg,#09170f 0%,#4a6548 35%,#1a3021 70%,#0b1a11 100%);box-shadow:2px 0 7px rgba(0,0,0,.38),inset -1px 0 rgba(235,207,159,.35)}
+.scrapbook-spine{position:absolute;z-index:3;left:3px;top:7px;bottom:7px;width:18px;border-radius:7px 2px 2px 7px;background:linear-gradient(90deg,#0b1b11,#34543a 48%,#122519);box-shadow:inset 2px 0 3px #ffffff18,inset -2px 0 4px #0008}
+.scrapbook-ribbon{position:absolute;z-index:4;right:36px;bottom:-13px;width:18px;height:57px;background:linear-gradient(90deg,#8d2830,#d45a52 48%,#7e2029);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);filter:drop-shadow(0 2px 3px #0008)}
+
 .scrapbook-corner{position:absolute;width:34px;height:34px;border-color:#d9bd83;border-style:solid;opacity:.85}
 .scrapbook-corner.tl{top:22px;left:24px;border-width:1px 0 0 1px}
 .scrapbook-corner.tr{top:22px;right:24px;border-width:1px 1px 0 0}
@@ -157,6 +162,8 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
       <p class="scrapbook-intro">A little something to keep</p>
       <div class="scrapbook-wrap" aria-label="A closed Christmas scrapbook">
         <div class="scrapbook-book">
+          <span class="scrapbook-spine" aria-hidden="true"></span>
+          <span class="scrapbook-ribbon" aria-hidden="true"></span>
           <span class="scrapbook-corner tl" aria-hidden="true"></span>
           <span class="scrapbook-corner tr" aria-hidden="true"></span>
           <span class="scrapbook-corner bl" aria-hidden="true"></span>
