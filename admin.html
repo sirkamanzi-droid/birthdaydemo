@@ -76,6 +76,7 @@ h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.04em;margin:8px 0 4px}.sub{co
   const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   const $ = (id) => document.getElementById(id);
   let records = [];
+  const ADMIN_EMAIL = "sirkamanzi@gmail.com";
 
   function showDashboard(show) {
     $("loginPanel").classList.toggle("hidden", show);
@@ -135,6 +136,10 @@ h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.04em;margin:8px 0 4px}.sub{co
     event.preventDefault();
     const email = $("email").value.trim().toLowerCase();
     const password = $("password").value;
+    if (email !== ADMIN_EMAIL) {
+      status("loginStatus","This admin page is restricted to the designated account.","error");
+      return;
+    }
     $("loginBtn").disabled = true;
     status("loginStatus","Signing in…");
     try {
@@ -150,6 +155,10 @@ h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.04em;margin:8px 0 4px}.sub{co
   $("createBtn").addEventListener("click", async () => {
     const email = $("email").value.trim().toLowerCase();
     const password = $("password").value;
+    if (email !== ADMIN_EMAIL) {
+      status("loginStatus","Account creation is restricted to the designated admin account.","error");
+      return;
+    }
     if (!email || password.length < 8) {
       status("loginStatus","Enter your admin email and a password with at least 8 characters.","error");
       return;
