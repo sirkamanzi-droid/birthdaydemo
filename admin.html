@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101914">
+<title>Moments Admin · Promoters</title>
+<style>
+:root{color-scheme:dark;--bg:#101914;--panel:#19251e;--line:#2c3b31;--muted:#9eafa3;--text:#f4f7f2;--accent:#d6b978;--danger:#f0a29a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#24372b 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.wrap{width:min(1100px,calc(100% - 32px));margin:0 auto;padding:36px 0 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:32px}.brand{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700}.tag{color:var(--muted);font-size:13px}
+h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.04em;margin:8px 0 4px}.sub{color:var(--muted);margin:0 0 26px}.panel{background:rgba(25,37,30,.94);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 18px 55px #0003}
+.login{max-width:460px;margin:8vh auto}.field{display:block;margin:16px 0 6px;color:#dce6dd;font-size:13px}.input{width:100%;background:#101914;border:1px solid var(--line);border-radius:10px;padding:14px;color:var(--text);font:inherit;outline:none}.input:focus{border-color:var(--accent)}
+.btn{border:0;border-radius:10px;background:var(--accent);color:#1a211a;padding:12px 18px;font:700 14px inherit;cursor:pointer}.btn:disabled{opacity:.55;cursor:wait}.btn.secondary{background:#29372e;color:var(--text);border:1px solid var(--line)}.btn.small{padding:7px 10px;font-size:12px}
+.note,.status{color:var(--muted);font-size:13px;margin-top:14px}.error{color:var(--danger)}.success{color:#b8d9bd}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0}.search{max-width:360px;flex:1}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.stat{background:#111b15;border:1px solid var(--line);border-radius:12px;padding:16px}.stat strong{display:block;font-size:25px;letter-spacing:-.03em}.stat span{font-size:12px;color:var(--muted)}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;min-width:680px}th,td{text-align:left;padding:14px 15px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:600;background:#111b15}td{color:#e8eee8}tr:last-child td{border-bottom:0}.phone{font-variant-numeric:tabular-nums;white-space:nowrap}.empty{text-align:center;color:var(--muted);padding:28px}.code{font-family:ui-monospace,monospace;color:#d8c58f;font-size:12px}.hidden{display:none!important}
+@media(max-width:620px){.wrap{width:calc(100% - 22px);padding-top:22px}.panel{padding:17px}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}.top{align-items:flex-start}.tag{max-width:120px;text-align:right}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><div class="brand">Moments / Admin</div><div class="tag">Private workspace</div></div>
+  <section id="loginPanel" class="panel login">
+    <div class="brand">Secure sign in</div>
+    <h1>Promoter records</h1>
+    <p class="sub">Sign in with the authorised admin email to view promoter details.</p>
+    <form id="loginForm">
+      <label class="field" for="email">Admin email</label>
+      <input class="input" id="email" type="email" autocomplete="email" placeholder="Enter your admin email" required>
+      <div style="height:16px"></div>
+      <button class="btn" id="loginBtn" type="submit">Email me a sign-in link</button>
+    </form>
+    <p id="loginStatus" class="status" aria-live="polite">Only approved admin accounts can access this page.</p>
+  </section>
+
+  <section id="dashboard" class="hidden">
+    <div class="brand">Overview</div>
+    <h1>Promoters</h1>
+    <p class="sub">Registered promoters and their private contact details.</p>
+    <div class="panel">
+      <div class="stats">
+        <div class="stat"><strong id="totalCount">0</strong><span>Total promoters</span></div>
+        <div class="stat"><strong id="todayCount">0</strong><span>Registered today</span></div>
+        <div class="stat"><strong id="shownCount">0</strong><span>Records shown</span></div>
+      </div>
+      <div class="toolbar">
+        <input class="input search" id="search" type="search" placeholder="Search name, phone or referral code">
+        <div style="display:flex;gap:8px">
+          <button class="btn secondary" id="refreshBtn" type="button">Refresh</button>
+          <button class="btn secondary" id="logoutBtn" type="button">Sign out</button>
+        </div>
+      </div>
+      <div id="loadStatus" class="status" aria-live="polite"></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Name</th><th>Phone number</th><th>Referral code</th><th>Registered</th><th></th></tr></thead>
+          <tbody id="promoterRows"><tr><td colspan="5" class="empty">Loading records…</td></tr></tbody>
+        </table>
+      </div>
+      <p class="note">Phone numbers are private. Keep this page and its records accessible only to authorised staff.</p>
+    </div>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+  const SUPABASE_URL = "https://zcrjlpkossweawxytuqt.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_YaFPmSPSNkfMomgWiOUglw_WwN_R7R_";
+  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  const $ = (id) => document.getElementById(id);
+  let records = [];
+
+  function showDashboard(show) {
+    $("loginPanel").classList.toggle("hidden", show);
+    $("dashboard").classList.toggle("hidden", !show);
+  }
+  function status(id, message, type="") {
+    $(id).textContent = message;
+    $(id).className = "status " + type;
+  }
+  function safe(value) {
+    return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  }
+  function dateLabel(value) {
+    const d = new Date(value);
+    return Number.isNaN(d.getTime()) ? "—" : d.toLocaleDateString("en-UG",{day:"numeric",month:"short",year:"numeric"});
+  }
+  function render() {
+    const q = $("search").value.trim().toLowerCase();
+    const filtered = records.filter(p => [p.name,p.phone,p.referral_code].some(v => String(v ?? "").toLowerCase().includes(q)));
+    $("shownCount").textContent = filtered.length;
+    if (!filtered.length) {
+      $("promoterRows").innerHTML = '<tr><td colspan="5" class="empty">No matching promoters.</td></tr>';
+      return;
+    }
+    $("promoterRows").innerHTML = filtered.map(p => '<tr><td>'+safe(p.name)+'</td><td class="phone">'+safe(p.phone)+'</td><td class="code">'+safe(p.referral_code)+'</td><td>'+safe(dateLabel(p.created_at))+'</td><td><button class="btn secondary small" type="button" data-copy="'+safe(p.phone)+'">Copy number</button></td></tr>').join("");
+    document.querySelectorAll("[data-copy]").forEach(btn => btn.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = "Copied"; }
+      catch { btn.textContent = "Copy unavailable"; }
+    }));
+  }
+  async function loadRecords() {
+    $("refreshBtn").disabled = true;
+    status("loadStatus","Loading promoter records…");
+    try {
+      const { data: { session } } = await client.auth.getSession();
+      if (!session) { showDashboard(false); return; }
+      const { data, error } = await client.functions.invoke("moments-admin-promoters", { method:"GET" });
+      if (error) throw error;
+      if (!data?.success) throw new Error(data?.error || "Could not load records.");
+      records = Array.isArray(data.promoters) ? data.promoters : [];
+      $("totalCount").textContent = records.length;
+      const today = new Date().toLocaleDateString("en-CA");
+      $("todayCount").textContent = records.filter(p => new Date(p.created_at).toLocaleDateString("en-CA") === today).length;
+      render();
+      status("loadStatus", records.length ? "Records loaded successfully." : "No promoters have registered yet.", "success");
+    } catch (e) {
+      status("loadStatus", e.message || "Could not load records. Please sign in again.", "error");
+      if (/authorised|session|JWT|token/i.test(e.message || "")) {
+        await client.auth.signOut();
+        showDashboard(false);
+      }
+    } finally {
+      $("refreshBtn").disabled = false;
+    }
+  }
+  $("loginForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const email = $("email").value.trim().toLowerCase();
+    $("loginBtn").disabled = true;
+    status("loginStatus","Sending your secure sign-in link…");
+    try {
+      const { error } = await client.auth.signInWithOtp({
+        email,
+        options: { emailRedirectTo: location.origin + location.pathname, shouldCreateUser: false }
+      });
+      if (error) throw error;
+      status("loginStatus","Check your inbox for the sign-in link. Open it on this device to access the dashboard.","success");
+    } catch (e) {
+      status("loginStatus",e.message || "Could not send sign-in link.","error");
+    } finally {
+      $("loginBtn").disabled = false;
+    }
+  });
+  $("search").addEventListener("input",render);
+  $("refreshBtn").addEventListener("click",loadRecords);
+  $("logoutBtn").addEventListener("click",async()=>{await client.auth.signOut();records=[];showDashboard(false);status("loginStatus","You have signed out.");});
+  client.auth.onAuthStateChange((_event,session)=>{ if(session){showDashboard(true);loadRecords();}else{showDashboard(false);} });
+  client.auth.getSession().then(({data})=>{if(data.session){showDashboard(true);loadRecords();}});
+})();
+</script>
+</body>
+</html>
