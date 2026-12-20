@@ -25,14 +25,19 @@ h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.04em;margin:8px 0 4px}.sub{co
   <section id="loginPanel" class="panel login">
     <div class="brand">Secure sign in</div>
     <h1>Promoter records</h1>
-    <p class="sub">Sign in with the authorised admin email to view promoter details.</p>
+    <p class="sub">Create your admin account with a password, then sign in. Only approved admin emails can view promoter details.</p>
     <form id="loginForm">
       <label class="field" for="email">Admin email</label>
       <input class="input" id="email" type="email" autocomplete="email" placeholder="Enter your admin email" required>
+      <label class="field" for="password">Password</label>
+      <input class="input" id="password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" required>
       <div style="height:16px"></div>
-      <button class="btn" id="loginBtn" type="submit">Email me a sign-in link</button>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn" id="loginBtn" type="submit">Sign in</button>
+        <button class="btn secondary" id="createBtn" type="button">Create account</button>
+      </div>
     </form>
-    <p id="loginStatus" class="status" aria-live="polite">Only approved admin accounts can access this page.</p>
+    <p id="loginStatus" class="status" aria-live="polite">Use the approved admin email. Your password is never shown to staff.</p>
   </section>
 
   <section id="dashboard" class="hidden">
@@ -129,19 +134,42 @@ h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.04em;margin:8px 0 4px}.sub{co
   $("loginForm").addEventListener("submit", async (event) => {
     event.preventDefault();
     const email = $("email").value.trim().toLowerCase();
+    const password = $("password").value;
     $("loginBtn").disabled = true;
-    status("loginStatus","Sending your secure sign-in link…");
+    status("loginStatus","Signing in…");
     try {
-      const { error } = await client.auth.signInWithOtp({
-        email,
-        options: { emailRedirectTo: location.origin + location.pathname, shouldCreateUser: false }
-      });
+      const { error } = await client.auth.signInWithPassword({ email, password });
       if (error) throw error;
-      status("loginStatus","Check your inbox for the sign-in link. Open it on this device to access the dashboard.","success");
+      status("loginStatus","Signed in. Loading your dashboard…","success");
     } catch (e) {
-      status("loginStatus",e.message || "Could not send sign-in link.","error");
+      status("loginStatus",e.message || "Could not sign in.","error");
     } finally {
       $("loginBtn").disabled = false;
+    }
+  });
+  $("createBtn").addEventListener("click", async () => {
+    const email = $("email").value.trim().toLowerCase();
+    const password = $("password").value;
+    if (!email || password.length < 8) {
+      status("loginStatus","Enter your admin email and a password with at least 8 characters.","error");
+      return;
+    }
+    $("createBtn").disabled = true;
+    status("loginStatus","Creating your account…");
+    try {
+      const { data, error } = await client.auth.signUp({ email, password });
+      if (error) throw error;
+      if (data.session) {
+        status("loginStatus","Account created. Opening dashboard…","success");
+        showDashboard(true);
+        await loadRecords();
+      } else {
+        status("loginStatus","Account created, but email confirmation is enabled in Supabase. Turn off Confirm email in Supabase Authentication settings to allow password-only access.","error");
+      }
+    } catch (e) {
+      status("loginStatus",e.message || "Could not create account.","error");
+    } finally {
+      $("createBtn").disabled = false;
     }
   });
   $("search").addEventListener("input",render);
