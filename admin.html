@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101914">
+<meta name="robots" content="noindex,nofollow,noarchive">
 <title>Moments Admin · Promoters</title>
 <style>
 :root{color-scheme:dark;--bg:#101914;--panel:#19251e;--line:#2c3b31;--muted:#9eafa3;--text:#f4f7f2;--accent:#d6b978;--danger:#f0a29a}
@@ -25,7 +26,7 @@ h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.04em;margin:8px 0 4px}.sub{co
   <section id="loginPanel" class="panel login">
     <div class="brand">Secure sign in</div>
     <h1>Promoter records</h1>
-    <p class="sub">Create your admin account with a password, then sign in. Only approved admin emails can view promoter details.</p>
+    <p class="sub">Sign in with the approved admin account. Only authorised accounts can view promoter details.</p>
     <form id="loginForm">
       <label class="field" for="email">Admin email</label>
       <input class="input" id="email" type="email" autocomplete="email" placeholder="Enter your admin email" required>
@@ -34,7 +35,6 @@ h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.04em;margin:8px 0 4px}.sub{co
       <div style="height:16px"></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <button class="btn" id="loginBtn" type="submit">Sign in</button>
-        <button class="btn secondary" id="createBtn" type="button">Create account</button>
       </div>
     </form>
     <p id="loginStatus" class="status" aria-live="polite">Use the approved admin email. Your password is never shown to staff.</p>
@@ -107,8 +107,13 @@ h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.04em;margin:8px 0 4px}.sub{co
       catch { btn.textContent = "Copy unavailable"; }
     }));
   }
+  let loadingRecords = false;
   async function loadRecords() {
+    if (loadingRecords) return;
+    loadingRecords = true;
+    showDashboard(false);
     $("refreshBtn").disabled = true;
+    status("loginStatus","Verifying admin access…");
     status("loadStatus","Loading promoter records…");
     try {
       const { data: { session } } = await client.auth.getSession();
@@ -117,19 +122,22 @@ h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.04em;margin:8px 0 4px}.sub{co
       if (error) throw error;
       if (!data?.success) throw new Error(data?.error || "Could not load records.");
       records = Array.isArray(data.promoters) ? data.promoters : [];
+      showDashboard(true);
+      status("loginStatus","Admin access verified.","success");
       $("totalCount").textContent = records.length;
       const today = new Date().toLocaleDateString("en-CA");
       $("todayCount").textContent = records.filter(p => new Date(p.created_at).toLocaleDateString("en-CA") === today).length;
       render();
       status("loadStatus", records.length ? "Records loaded successfully." : "No promoters have registered yet.", "success");
     } catch (e) {
-      status("loadStatus", e.message || "Could not load records. Please sign in again.", "error");
-      if (/authorised|session|JWT|token/i.test(e.message || "")) {
-        await client.auth.signOut();
-        showDashboard(false);
-      }
+      records = [];
+      showDashboard(false);
+      await client.auth.signOut();
+      status("loginStatus", e.message || "Admin access could not be verified. Please sign in again.", "error");
+      status("loadStatus", "Access denied or service unavailable.", "error");
     } finally {
       $("refreshBtn").disabled = false;
+      loadingRecords = false;
     }
   }
   $("loginForm").addEventListener("submit", async (event) => {
@@ -152,40 +160,11 @@ h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.04em;margin:8px 0 4px}.sub{co
       $("loginBtn").disabled = false;
     }
   });
-  $("createBtn").addEventListener("click", async () => {
-    const email = $("email").value.trim().toLowerCase();
-    const password = $("password").value;
-    if (email !== ADMIN_EMAIL) {
-      status("loginStatus","Account creation is restricted to the designated admin account.","error");
-      return;
-    }
-    if (!email || password.length < 8) {
-      status("loginStatus","Enter your admin email and a password with at least 8 characters.","error");
-      return;
-    }
-    $("createBtn").disabled = true;
-    status("loginStatus","Creating your account…");
-    try {
-      const { data, error } = await client.auth.signUp({ email, password });
-      if (error) throw error;
-      if (data.session) {
-        status("loginStatus","Account created. Opening dashboard…","success");
-        showDashboard(true);
-        await loadRecords();
-      } else {
-        status("loginStatus","Account created, but email confirmation is enabled in Supabase. Turn off Confirm email in Supabase Authentication settings to allow password-only access.","error");
-      }
-    } catch (e) {
-      status("loginStatus",e.message || "Could not create account.","error");
-    } finally {
-      $("createBtn").disabled = false;
-    }
-  });
   $("search").addEventListener("input",render);
   $("refreshBtn").addEventListener("click",loadRecords);
   $("logoutBtn").addEventListener("click",async()=>{await client.auth.signOut();records=[];showDashboard(false);status("loginStatus","You have signed out.");});
-  client.auth.onAuthStateChange((_event,session)=>{ if(session){showDashboard(true);loadRecords();}else{showDashboard(false);} });
-  client.auth.getSession().then(({data})=>{if(data.session){showDashboard(true);loadRecords();}});
+  client.auth.onAuthStateChange((_event,session)=>{ if(session){loadRecords();}else{records=[];showDashboard(false);} });
+  client.auth.getSession().then(({data})=>{if(data.session){loadRecords();}else{showDashboard(false);}});
 })();
 </script>
 </body>
