@@ -470,16 +470,20 @@ body.promoter-modal-open{overflow:hidden}
   const prompt=document.getElementById('open-prompt');
   const status=document.getElementById('status');
   const canvas=document.getElementById('magic-transition');
-  const ctx=canvas.getContext('2d',{alpha:true});
+  let ctx=null;
+  try{ctx=canvas.getContext('2d',{alpha:true})||canvas.getContext('2d');}catch(error){}
   let started=false,magicStarted=false,raf=0,particles=[],w=0,h=0,dpr=1,startTime=0,playbackWatchdog=0;
-  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduceMotion=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const canAnimateCanvas=!!(ctx&&typeof window.requestAnimationFrame==='function');
+  const lowPowerDevice=(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||(navigator.deviceMemory&&navigator.deviceMemory<=4);
+  const particleCount=lowPowerDevice?140:560;
 
   function resize(){
     dpr=Math.min(window.devicePixelRatio||1,2);
     w=window.innerWidth;h=window.innerHeight;
     canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
     canvas.style.width=w+'px';canvas.style.height=h+'px';
-    ctx.setTransform(dpr,0,0,dpr,0,0);
+    if(ctx)ctx.setTransform(dpr,0,0,dpr,0,0);
   }
   window.addEventListener('resize',resize,{passive:true});
   resize();
@@ -546,18 +550,18 @@ body.promoter-modal-open{overflow:hidden}
     magicStarted=true;
     // A soft golden glow slowly emerges, expands across the whole page,
     // holds briefly, then contracts to reveal the black-and-gold Christmas scene.
-    if(reduceMotion){
+    if(reduceMotion||!canAnimateCanvas){
       scene.classList.add('light-expanding');
-      window.setTimeout(()=>scene.classList.add('magic-started'),1200);
-      window.setTimeout(()=>scene.classList.add('light-contracting'),1500);
-      window.setTimeout(()=>scene.classList.add('magic-complete'),4400);
+      window.setTimeout(()=>scene.classList.add('magic-started'),500);
+      window.setTimeout(()=>scene.classList.add('light-contracting'),900);
+      window.setTimeout(()=>scene.classList.add('magic-complete'),2600);
       return;
     }
     scene.classList.add('light-expanding');
     window.setTimeout(()=>scene.classList.add('magic-started'),2900);
     window.setTimeout(()=>scene.classList.add('light-contracting'),3900);
     window.setTimeout(()=>scene.classList.add('magic-complete'),6900);
-    particles=Array.from({length:560},makeParticle);
+    particles=Array.from({length:particleCount},makeParticle);
     startTime=performance.now();
     raf=requestAnimationFrame(animate);
   }
