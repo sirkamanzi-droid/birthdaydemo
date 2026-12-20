@@ -686,7 +686,29 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
     window.history.back();
   });
 
-  // Moments promoter application form
+
+  // Referral attribution: preserve the promoter code and carry it into WhatsApp enquiries.
+  const referralParams=new URLSearchParams(window.location.search);
+  const referralCode=(referralParams.get('ref')||'').trim().toUpperCase();
+  if(/^MOM-[A-F0-9]{8}$/.test(referralCode)){
+    try{
+      const seenKey='moments_ref_seen_'+referralCode;
+      if(!sessionStorage.getItem(seenKey)){
+        fetch('https://zcrjlpkossweawxytuqt.supabase.co/functions/v1/moments-track-click',{
+          method:'POST',
+          headers:{'Content-Type':'application/json','apikey':'sb_publishable_YaFPmSPSNkfMomgWiOUglw_WwN_R7R_'},
+          body:JSON.stringify({referral_code:referralCode,landing_path:window.location.pathname})
+        }).catch(()=>{});
+        sessionStorage.setItem(seenKey,'1');
+      }
+    }catch(_){}
+    const momentsWhatsApp=document.querySelector('.moments-whatsapp');
+    if(momentsWhatsApp){
+      const enquiryText="Hi! I'd love to create a personalised digital experience. Referral code: "+referralCode;
+      momentsWhatsApp.href='https://wa.me/256700977099?text='+encodeURIComponent(enquiryText);
+    }
+  }
+\n  // Moments promoter application form
   const promoterModal=document.getElementById('promoter-modal');
   const promoterForm=document.getElementById('promoter-application-form');
   const promoterStatus=document.getElementById('promoter-status');
