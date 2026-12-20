@@ -245,6 +245,22 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
 @media(min-width:700px){.moments-wrap{padding-left:42px;padding-right:42px}.moments-grid{gap:20px}.moment-card{min-height:380px}.moment-copy{left:25px;bottom:27px}.moments-gallery{padding-top:48px}}
 @media(max-width:390px){.moments-wrap{padding-left:17px;padding-right:17px}.moments-grid{gap:10px}.moment-card{min-height:225px}.moment-copy{left:12px;right:10px;bottom:13px}.moment-copy p{font-size:10px}.moment-copy h2{font-size:23px}}
 @media(prefers-reduced-motion:reduce){#anha-page,.moment-card img,.moments-whatsapp{transition:none}}
+
+/* Moments promoter application */
+.moments-promoter-link{display:inline-flex;align-items:center;justify-content:center;margin:18px 0 0;padding:12px 17px;border:1px solid #d9d3c8;background:#fff;color:#41413b;font:700 9px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+#promoter-modal{position:fixed;inset:0;z-index:100010;display:none;place-items:center;padding:18px;background:rgba(20,22,18,.72);backdrop-filter:blur(8px);overflow:auto}
+#promoter-modal.open{display:grid}
+.promoter-panel{position:relative;width:min(100%,480px);max-height:90svh;overflow:auto;padding:27px 22px;background:#fff;color:#292923;border:1px solid #e7e2d8;box-shadow:0 24px 80px #0005}
+.promoter-panel h2{margin:0 0 8px;font:400 30px Georgia,serif}
+.promoter-panel>p{margin:0 0 20px;color:#77746b;font:13px/1.6 Arial,sans-serif}
+.promoter-close{position:absolute;top:12px;right:14px;border:0;background:none;color:#555;font:24px Arial;cursor:pointer}
+.promoter-field{display:block;margin:0 0 13px;color:#5d5a52;font:700 9px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.promoter-field input,.promoter-field textarea,.promoter-field select{display:block;width:100%;margin-top:7px;padding:12px;border:1px solid #dedbd3;border-radius:0;background:#fff;color:#292923;font:14px Arial,sans-serif}
+.promoter-field textarea{min-height:75px;resize:vertical}
+.promoter-submit{width:100%;margin-top:5px;padding:15px;border:0;background:#263b2e;color:#fff;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;cursor:pointer}
+.promoter-submit:disabled{opacity:.55;cursor:wait}
+#promoter-status{min-height:20px;margin:12px 0 0;color:#4b624e;font:12px/1.5 Arial,sans-serif}
+.promoter-honeypot{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 </style>
 </head>
 <body>
@@ -377,10 +393,34 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
       <h2>Tell us the moment. We'll turn it into something they'll want to experience again.</h2>
       <a class="moments-whatsapp" href="https://wa.me/256700977099?text=Hi%21%20I%27d%20love%20to%20create%20a%20personalised%20digital%20experience." target="_blank" rel="noopener">Create your moment <span>↗</span></a>
       <p class="moments-number">WhatsApp · +256 700 977 099</p>
+      <button class="moments-promoter-link" id="open-promoter-form" type="button">Become a Moments promoter ↗</button>
     </section>
     <footer class="moments-footer"><span>MADE TO BE REMEMBERED</span><button class="moments-end" id="end-experience" type="button">End experience <span>↗</span></button></footer>
   </div>
 </section>
+
+<div id="promoter-modal" aria-hidden="true">
+  <section class="promoter-panel" role="dialog" aria-modal="true" aria-labelledby="promoter-title">
+    <button class="promoter-close" id="close-promoter-form" type="button" aria-label="Close">×</button>
+    <p class="moments-eyebrow">GROW WITH MOMENTS</p>
+    <h2 id="promoter-title">Become a promoter.</h2>
+    <p>Introduce people to personalised digital experiences. Apply below; we'll review your application and contact you.</p>
+    <form id="promoter-application-form">
+      <label class="promoter-field">Your name *<input name="full_name" autocomplete="name" required maxlength="100"></label>
+      <label class="promoter-field">WhatsApp / phone number *<input name="phone" type="tel" autocomplete="tel" required maxlength="32" placeholder="+256..."></label>
+      <label class="promoter-field">Email (optional)<input name="email" type="email" autocomplete="email" maxlength="254"></label>
+      <label class="promoter-field">Preferred contact
+        <select name="preferred_contact"><option value="whatsapp">WhatsApp</option><option value="email">Email</option></select>
+      </label>
+      <label class="promoter-field">Social media username (optional)<input name="social_handle" maxlength="100" placeholder="@username"></label>
+      <label class="promoter-field">Why would you like to promote Moments? (optional)<textarea name="reason" maxlength="500"></textarea></label>
+      <label class="promoter-honeypot" aria-hidden="true">Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label>
+      <button class="promoter-submit" id="promoter-submit" type="submit">Send application</button>
+      <p id="promoter-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</div>
+
 <script>
 (()=>{
   const scene=document.getElementById('gift-scene');
@@ -645,6 +685,52 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
   document.getElementById('end-experience').addEventListener('click',()=>{
     window.history.back();
   });
+
+  // Moments promoter application form
+  const promoterModal=document.getElementById('promoter-modal');
+  const promoterForm=document.getElementById('promoter-application-form');
+  const promoterStatus=document.getElementById('promoter-status');
+  const promoterSubmit=document.getElementById('promoter-submit');
+  document.getElementById('open-promoter-form').addEventListener('click',()=>{
+    promoterModal.classList.add('open');
+    promoterModal.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+  });
+  function closePromoterModal(){
+    promoterModal.classList.remove('open');
+    promoterModal.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+  }
+  document.getElementById('close-promoter-form').addEventListener('click',closePromoterModal);
+  promoterModal.addEventListener('click',(event)=>{if(event.target===promoterModal)closePromoterModal();});
+  promoterForm.addEventListener('submit',async(event)=>{
+    event.preventDefault();
+    if(!promoterForm.reportValidity())return;
+    promoterSubmit.disabled=true;
+    promoterSubmit.textContent='SENDING…';
+    promoterStatus.textContent='';
+    const payload=Object.fromEntries(new FormData(promoterForm).entries());
+    try{
+      const response=await fetch('https://zcrjlpkossweawxytuqt.supabase.co/functions/v1/moments-apply',{
+        method:'POST',
+        headers:{
+          'Content-Type':'application/json',
+          'apikey':'sb_publishable_YaFPmSPSNkfMomgWiOUglw_WwN_R7R_'
+        },
+        body:JSON.stringify(payload)
+      });
+      const result=await response.json().catch(()=>({}));
+      if(!response.ok)throw new Error(result.error||'We could not send your application. Please try again.');
+      promoterStatus.textContent='Application received. We will review it and contact you.';
+      promoterForm.reset();
+    }catch(error){
+      promoterStatus.textContent=error.message||'Something went wrong. Please try again.';
+    }finally{
+      promoterSubmit.disabled=false;
+      promoterSubmit.textContent='Send application';
+    }
+  });
+
   const noButton=document.getElementById('invitation-no');
   function safeNoButtonPosition(event){
     const margin=14, gap=22;
