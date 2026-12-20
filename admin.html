@@ -100,7 +100,7 @@
     e.preventDefault();const email=$('email').value.trim().toLowerCase();
     if(email!==ADMIN_EMAIL){$('login-message').textContent='This email is not on the administrator list.';return;}
     $('login-button').disabled=true;$('login-button').textContent='Sending…';$('login-message').textContent='';
-    try{const {error}=await client.auth.signInWithOtp({email,options:{emailRedirectTo:window.location.href,shouldCreateUser:true}});if(error)throw error;$('login-message').textContent='Sign-in link sent. Open the email on this device, then return here.';}
+    try{const {error}=await client.auth.signInWithOtp({email,options:{emailRedirectTo:window.location.origin,shouldCreateUser:true}});if(error)throw error;$('login-message').textContent='Sign-in link sent. Open the email on this device, then return here.';}
     catch(err){$('login-message').textContent=err.message;}
     finally{$('login-button').disabled=false;$('login-button').textContent='Send sign-in link';}
   });
