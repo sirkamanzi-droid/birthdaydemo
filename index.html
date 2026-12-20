@@ -252,6 +252,28 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
 @media(max-width:390px){.moments-wrap{padding-left:17px;padding-right:17px}.moments-grid{gap:10px}.moment-card{min-height:225px}.moment-copy{left:12px;right:10px;bottom:13px}.moment-copy p{font-size:10px}.moment-copy h2{font-size:23px}}
 @media(prefers-reduced-motion:reduce){#anha-page,.moment-card img,.moments-whatsapp{transition:none}}
 
+
+/* Compact promoter registration popup */
+.referral-cta{font-family:Arial,sans-serif;cursor:pointer}
+.promoter-modal{position:fixed;inset:0;z-index:100100;display:grid;place-items:center;padding:18px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease,visibility .25s ease}
+.promoter-modal.open{opacity:1;visibility:visible;pointer-events:auto}
+.promoter-modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(7px)}
+.promoter-dialog{position:relative;width:min(100%,420px);max-height:90svh;overflow:auto;padding:30px 24px 24px;border:1px solid rgba(232,201,141,.38);border-radius:18px;background:linear-gradient(145deg,#14251c,#080e0b);color:#f7e6c2;box-shadow:0 24px 80px #000b;transform:translateY(12px);transition:transform .25s ease}
+.promoter-modal.open .promoter-dialog{transform:translateY(0)}
+.promoter-modal-close{position:absolute;top:10px;right:13px;width:34px;height:34px;border:0;border-radius:50%;background:#ffffff12;color:#f7e6c2;font:26px/1 Arial,sans-serif;cursor:pointer}
+.promoter-dialog .referral-kicker{margin:0 35px 12px 0;font-size:9px}
+.promoter-dialog h2{margin:0 0 9px;font:400 clamp(27px,7vw,36px)/1.12 Georgia,serif}
+.promoter-form-copy{margin:0 0 22px;color:#c7b99d;font:14px/1.6 Arial,sans-serif}
+#promoter-registration-form{display:flex;flex-direction:column;gap:9px}
+#promoter-registration-form label{margin-top:5px;color:#e8c98d;font:600 10px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+#promoter-registration-form input{width:100%;min-height:48px;padding:0 14px;border:1px solid #ffffff2b;border-radius:9px;background:#ffffff0c;color:#fff4df;font:14px Arial,sans-serif;outline:none}
+#promoter-registration-form input:focus{border-color:#d8b879}
+#promoter-registration-form input::placeholder{color:#a99b83}
+.promoter-submit{min-height:49px;margin-top:12px;padding:12px 16px;border:1px solid #e8c98d;border-radius:99px;background:#d8b879;color:#172116;font:700 11px Arial,sans-serif;letter-spacing:.06em;cursor:pointer}
+.promoter-form-note,.promoter-form-status{margin:5px 0 0;color:#b9ad98;font:11px/1.5 Arial,sans-serif;text-align:center}
+body.promoter-modal-open{overflow:hidden}
+@media(max-width:420px){.promoter-dialog{padding:28px 20px 21px}}
+
 </style>
 </head>
 <body>
@@ -389,8 +411,27 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
       <p class="referral-kicker">SHARE THE MOMENT. EARN A REWARD.</p>
       <h3 id="referral-title">Get UGX 5,000 for every paying customer you refer.</h3>
       <p>Know someone who would love a personalised digital experience? Refer them to Moments. <strong>Once they pay for their order, you earn UGX 5,000.</strong> Message us before they contact us so we can record your referral.</p>
-      <a class="referral-cta" href="https://wa.me/256700977099?text=Hi%21%20I%27d%20like%20to%20become%20a%20Moments%20promoter%20and%20earn%20UGX%205%2C000%20for%20each%20paying%20customer%20I%20refer." target="_blank" rel="noopener">Promote &amp; Earn UGX 5,000 ↗</a>
+      <button class="referral-cta" id="open-promoter-form" type="button">Promote &amp; Earn UGX 5,000 ↗</button>
     </section>
+
+<div class="promoter-modal" id="promoter-modal" aria-hidden="true">
+  <div class="promoter-modal-backdrop" data-close-promoter></div>
+  <section class="promoter-dialog" role="dialog" aria-modal="true" aria-labelledby="promoter-form-title">
+    <button class="promoter-modal-close" type="button" aria-label="Close" data-close-promoter>×</button>
+    <p class="referral-kicker">JOIN THE MOMENTS REFERRAL TEAM</p>
+    <h2 id="promoter-form-title">Start earning UGX 5,000</h2>
+    <p class="promoter-form-copy">Enter your details to get your personal referral link.</p>
+    <form id="promoter-registration-form">
+      <label for="promoter-name">Your name</label>
+      <input id="promoter-name" name="name" type="text" autocomplete="name" placeholder="Enter your full name" required>
+      <label for="promoter-phone">Your phone number</label>
+      <input id="promoter-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 07XXXXXXXX" required>
+      <button class="promoter-submit" type="submit">Create my referral link</button>
+      <p class="promoter-form-note">UGX 5,000 is earned for each referred customer who pays.</p>
+      <p class="promoter-form-status" id="promoter-form-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</div>
     <footer class="moments-footer"><span>MADE TO BE REMEMBERED</span><button class="moments-end" id="end-experience" type="button">End experience <span>↗</span></button></footer>
   </div>
 </section>
@@ -658,6 +699,31 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
     anhaPage.setAttribute('aria-hidden','false');
     anhaPage.scrollTop=0;
   });
+
+  const promoterModal=document.getElementById('promoter-modal');
+  const promoterOpen=document.getElementById('open-promoter-form');
+  const promoterForm=document.getElementById('promoter-registration-form');
+  function closePromoterModal(){
+    promoterModal.classList.remove('open');
+    promoterModal.setAttribute('aria-hidden','true');
+    document.body.classList.remove('promoter-modal-open');
+  }
+  promoterOpen.addEventListener('click',()=>{
+    promoterModal.classList.add('open');
+    promoterModal.setAttribute('aria-hidden','false');
+    document.body.classList.add('promoter-modal-open');
+    document.getElementById('promoter-name').focus();
+  });
+  promoterModal.querySelectorAll('[data-close-promoter]').forEach(el=>el.addEventListener('click',closePromoterModal));
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&promoterModal.classList.contains('open'))closePromoterModal();
+  });
+  promoterForm.addEventListener('submit',event=>{
+    event.preventDefault();
+    if(!promoterForm.reportValidity())return;
+    document.getElementById('promoter-form-status').textContent='Your details are ready. Referral-link registration will be connected in the next step.';
+  });
+
   document.getElementById('end-experience').addEventListener('click',()=>{
     // End the gift experience reliably, even when it was opened directly.
     window.location.assign('/');
