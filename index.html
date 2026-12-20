@@ -271,6 +271,11 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
 #promoter-registration-form input::placeholder{color:#a99b83}
 .promoter-submit{min-height:49px;margin-top:12px;padding:12px 16px;border:1px solid #e8c98d;border-radius:99px;background:#d8b879;color:#172116;font:700 11px Arial,sans-serif;letter-spacing:.06em;cursor:pointer}
 .promoter-form-note,.promoter-form-status{margin:5px 0 0;color:#b9ad98;font:11px/1.5 Arial,sans-serif;text-align:center}
+#promoter-success label{display:block;margin:10px 0 7px;color:#e8c98d;font:600 10px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+#promoter-link{width:100%;min-height:46px;padding:0 11px;border:1px solid #ffffff2b;border-radius:8px;background:#ffffff0c;color:#fff4df;font:12px Arial,sans-serif}
+.promoter-modal-close-action{display:block;width:100%;min-height:42px;margin-top:12px;border:1px solid #ffffff35;border-radius:99px;background:transparent;color:#f7e6c2;font:600 11px Arial,sans-serif;cursor:pointer}
+#promoter-success[hidden]{display:none}
+.promoter-submit:disabled{opacity:.6;cursor:wait}
 body.promoter-modal-open{overflow:hidden}
 @media(max-width:420px){.promoter-dialog{padding:28px 20px 21px}}
 
@@ -428,8 +433,18 @@ body.promoter-modal-open{overflow:hidden}
       <input id="promoter-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 07XXXXXXXX" required>
       <button class="promoter-submit" type="submit">Create my referral link</button>
       <p class="promoter-form-note">UGX 5,000 is earned for each referred customer who pays.</p>
+      <p class="promoter-form-note">Your number is kept private and used to identify you, contact you about referrals and arrange rewards.</p>
       <p class="promoter-form-status" id="promoter-form-status" role="status" aria-live="polite"></p>
     </form>
+    <div id="promoter-success" hidden>
+      <p class="promoter-form-copy">Your personal referral link is ready. Share it with friends and customers.</p>
+      <label for="promoter-link">Your referral link</label>
+      <input id="promoter-link" type="text" readonly>
+      <button class="promoter-submit" id="copy-promoter-link" type="button">Copy link</button>
+      <button class="promoter-submit" id="share-promoter-link" type="button">Share link</button>
+      <p class="promoter-form-status" id="promoter-share-status" role="status" aria-live="polite"></p>
+      <button class="promoter-modal-close-action" id="promoter-done" type="button">Done</button>
+    </div>
   </section>
 </div>
     <footer class="moments-footer"><span>MADE TO BE REMEMBERED</span><button class="moments-end" id="end-experience" type="button">End experience <span>↗</span></button></footer>
@@ -709,6 +724,13 @@ body.promoter-modal-open{overflow:hidden}
     document.body.classList.remove('promoter-modal-open');
   }
   promoterOpen.addEventListener('click',()=>{
+    promoterForm.hidden=false;
+    promoterSuccess.hidden=true;
+    promoterSubmit.disabled=false;
+    promoterSubmit.textContent='Create my referral link';
+    promoterStatus.textContent='';
+    shareStatus.textContent='';
+    document.getElementById('promoter-form-title').textContent='Start earning UGX 5,000';
     promoterModal.classList.add('open');
     promoterModal.setAttribute('aria-hidden','false');
     document.body.classList.add('promoter-modal-open');
@@ -718,11 +740,101 @@ body.promoter-modal-open{overflow:hidden}
   document.addEventListener('keydown',event=>{
     if(event.key==='Escape'&&promoterModal.classList.contains('open'))closePromoterModal();
   });
-  promoterForm.addEventListener('submit',event=>{
+  const promoterSubmit=promoterForm.querySelector('button[type="submit"]');
+  const promoterStatus=document.getElementById('promoter-form-status');
+  const promoterSuccess=document.getElementById('promoter-success');
+  const promoterLinkInput=document.getElementById('promoter-link');
+  const copyPromoterLink=document.getElementById('copy-promoter-link');
+  const sharePromoterLink=document.getElementById('share-promoter-link');
+  const shareStatus=document.getElementById('promoter-share-status');
+  const supabaseUrl='https://zcrjlpkossweawxytuqt.supabase.co';
+  const supabasePublishableKey='sb_publishable_YaFPmSPSNkfMomgWiOUglw_WwN_R7R_';
+  let createdReferralLink='';
+
+  // Carry the opaque referral code into the Moments WhatsApp enquiry.
+  // Promoter phone numbers and names are never placed in the public URL.
+  const incomingReferralCode=new URLSearchParams(window.location.search).get('ref');
+  if(incomingReferralCode&&/^[a-f0-9]{16}$/i.test(incomingReferralCode)){
+    const enquiryLink=document.querySelector('.moments-whatsapp');
+    if(enquiryLink){
+      const enquiryMessage="Hi! I'd love to create a personalised digital experience.\nReferral code: "+incomingReferralCode;
+      enquiryLink.href='https://wa.me/256700977099?text='+encodeURIComponent(enquiryMessage);
+    }
+  }
+
+  promoterForm.addEventListener('submit',async event=>{
     event.preventDefault();
     if(!promoterForm.reportValidity())return;
-    document.getElementById('promoter-form-status').textContent='Your details are ready. Referral-link registration will be connected in the next step.';
+    const name=document.getElementById('promoter-name').value.trim();
+    const phone=document.getElementById('promoter-phone').value.trim();
+    promoterSubmit.disabled=true;
+    promoterSubmit.textContent='Creating your link…';
+    promoterStatus.textContent='';
+
+    try{
+      const response=await fetch(supabaseUrl+'/functions/v1/moments-register-promoter',{
+        method:'POST',
+        headers:{
+          'Content-Type':'application/json',
+          'apikey':supabasePublishableKey
+        },
+        body:JSON.stringify({name,phone})
+      });
+      const result=await response.json();
+      if(!response.ok||!result.success)throw new Error(result.error||'We could not create your link.');
+      createdReferralLink=result.link;
+      promoterLinkInput.value=createdReferralLink;
+      promoterForm.hidden=true;
+      promoterSuccess.hidden=false;
+      document.getElementById('promoter-form-title').textContent=result.alreadyRegistered?'Welcome back!':'Your link is ready!';
+      shareStatus.textContent=result.alreadyRegistered?'We found your existing referral link.':'You are registered. Share this link with your contacts.';
+      promoterLinkInput.focus();
+      promoterLinkInput.select();
+    }catch(error){
+      promoterStatus.textContent=error.message||'Something went wrong. Please try again.';
+      promoterSubmit.disabled=false;
+      promoterSubmit.textContent='Create my referral link';
+    }
   });
+
+  async function copyReferralLink(){
+    if(!createdReferralLink)return;
+    try{
+      if(navigator.clipboard&&window.isSecureContext){
+        await navigator.clipboard.writeText(createdReferralLink);
+      }else{
+        promoterLinkInput.focus();
+        promoterLinkInput.select();
+        const copied=document.execCommand('copy');
+        if(!copied)throw new Error('Copy is not available on this browser.');
+      }
+      shareStatus.textContent='Link copied. Now paste it into WhatsApp or anywhere you share.';
+    }catch(error){
+      shareStatus.textContent='Select the link above and copy it to share.';
+      promoterLinkInput.focus();
+      promoterLinkInput.select();
+    }
+  }
+  copyPromoterLink.addEventListener('click',copyReferralLink);
+  sharePromoterLink.addEventListener('click',async()=>{
+    if(!createdReferralLink)return;
+    const shareData={
+      title:'Earn UGX 5,000 with Moments',
+      text:'Share Moments with someone who needs a personalised digital experience. Earn UGX 5,000 when they pay:',
+      url:createdReferralLink
+    };
+    try{
+      if(navigator.share){
+        await navigator.share(shareData);
+        shareStatus.textContent='Share sheet opened.';
+      }else{
+        await copyReferralLink();
+      }
+    }catch(error){
+      if(error.name!=='AbortError')shareStatus.textContent='Use Copy link to share your referral link.';
+    }
+  });
+  document.getElementById('promoter-done').addEventListener('click',closePromoterModal);
 
   document.getElementById('end-experience').addEventListener('click',()=>{
     // End the gift experience reliably, even when it was opened directly.
